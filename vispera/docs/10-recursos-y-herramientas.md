@@ -1,212 +1,120 @@
 # 10 · Recursos, herramientas e instalación
 
-## Decisión de motor: three.js, no Unity, Unreal ni Godot
+## Decisión de motor: Unreal Engine 5.8, juego para PC
 
-El juego es **para navegador**, tiene que cargar rápido y debe funcionar en el móvil. Con esas condiciones:
+*(Diciembre de 2026. Sustituye a la decisión anterior de usar three.js en el navegador, que se tomó cuando la dirección de arte era tierna y estilizada.)*
 
-| Opción | Veredicto | Por qué |
-|---|---|---|
-| **three.js + Vite + TypeScript** | ✅ **Recomendado** | Es la web nativa: carga en segundos, pesa poco y funciona en el móvil. Ya lo conoces del portfolio. El santuario del gato de musgo de uno de los vídeos de referencia está hecho con three.js. Además, Claude puede compilarlo, ejecutarlo y hacerle capturas en la nube, sin tu PC |
-| Godot 4 (exportación web) | Alternativa válida | Tiene un editor visual cómodo y su exportación web funciona, pero solo con GDScript (C# no se exporta a web, al menos hasta donde llega mi información). Carga más lenta que three.js y requiere cabeceras especiales en el servidor para los hilos |
-| Unity 6 | ⚠️ Solo si renuncias al navegador | Los artículos de Kensei usan Unity 6 con su plugin oficial para agentes, y funciona muy bien. Pero el editor tiene que correr en tu PC (no en la nube), y la versión web de Unity sigue pesando decenas de MB y cargando lenta en el móvil. Para un juego de PC/Steam sería una buena opción; para navegador, no |
-| Unreal | ❌ No | Dejó de exportar a HTML5 hace años |
-| **Blender** | ✅ **Imprescindible** | No es un motor: es para modelar, texturizar y animar. Exporta en GLB, que three.js lee directamente |
+Al pasar a una dirección **cruda y realista** (gótico oscuro, escala monumental y niebla, como Bloodborne o Dark Souls), Unreal es el motor que más se acerca al arte conceptual:
+- **Iluminación y escala:** Lumen (iluminación global en tiempo real) y Nanite (millones de polígonos de arquitectura detallada sin hacer versiones de menor detalle a mano). La 5.8 añade un Lumen más ligero para 60 fps y MegaLights para muchas luces a la vez, justo lo que pide una ciudad con miles de farolas de gas.
+- **Recursos gratuitos:** la biblioteca completa de **Quixel Megascans** (unos 23.000 escaneos de piedra, adoquines, ruinas, escombros y vegetación) vuelve a ser gratuita en Fab desde noviembre de 2026, y su licencia permite usarla en cualquier motor. Para la exploración, el **Game Animation Sample** de Epic es gratuito e incluye cientos de animaciones de movimiento con *motion matching*.
+- **Trabajo con Claude:** la 5.8 incluye **Unreal MCP**, un plugin oficial (todavía experimental) que deja que Claude Code controle el editor: crear actores, montar escenas, ejecutar Python, hacer capturas.
+- **Licencia:** gratuita para desarrollar. Epic cobra regalías solo a partir de cierta facturación bruta del juego (el umbral actual está en los términos de su web).
+- **Unreal Engine 6** está anunciado, con acceso anticipado previsto para finales de 2027. Empezamos en la 5.8 y decidiremos más adelante si migrar.
 
-**Lo que sí copiamos de los artículos:** el flujo de recursos (fichas de referencia → generador 3D → Blender sin ventana con scripts de Python → GLB). No depende del motor: la última salida es un GLB, que three.js carga directamente.
+**Lo que cambia respecto al navegador:** el juego se descarga e instala (en Steam o en itch.io), no se juega con un enlace. Se desarrolla en tu PC.
 
-El portfolio carga three.js desde un CDN en un solo `index.html`. Para el juego conviene un proyecto con **npm + Vite + TypeScript**, para poder dividir el código en módulos, tener recarga instantánea y optimizar los recursos al compilar.
+## Cómo nos repartimos el trabajo
 
-### Decisión final del motor (diciembre de 2026)
+Unreal no puede ejecutarse en esta sesión en la nube, así que el trabajo se reparte en dos sitios:
 
-**three.js r186 con `WebGPURenderer`**, que pasa a WebGL2 solo si el navegador no tiene WebGPU. Motivos:
-- **Calidad:** para un estilo *toon* pintado, la calidad la dan el arte, la luz y los *shaders*, no el motor. Con WebGPU y los materiales de nodos (TSL) hay *shaders* propios, posprocesado y miles de objetos instanciados sin límite práctico. Babylon.js 9 está al mismo nivel técnico, pero three.js tiene más ejemplos y es lo que ya conoces.
-- **Peso:** unos 300 kB comprimido, frente a 8–11 MB de una compilación web vacía de Unity.
-- **Productividad con Claude:** se compila, se ejecuta y se captura todo en la nube, sin tu PC. Cada iteración es más rápida, y eso se nota en la calidad final.
-- **Ningún motor de pago mejora esto para navegador.** Unity 6.6 ya soporta WebGPU en web, pero sigue pesando más y su editor tiene que estar en tu PC. Unreal no exporta a web.
-- Si algún día quieres el juego en Steam, se empaqueta con Tauri o Electron sin rehacer nada.
-
-## Presupuesto: 30 € al mes
-
-Después de comparar precios y reseñas de diciembre de 2026, la recomendación es **no pagar suscripciones este mes y meter el dinero en créditos de pago por uso de fal**:
-
-| Opción | Precio | Por qué sí o por qué no |
-|---|---|---|
-| **Créditos de fal** (pago por uso) | **20–25 $** | ✅ Ya está conectado y lo puedo usar yo directamente desde la nube. Desde un solo saldo se accede a Tripo, Hunyuan3D v3, Rodin, Trellis y Meshy, además de imagen (Nano Banana, de Google, y GPT Image, de OpenAI), sonido y música. Permite probar la misma ficha en 3–4 generadores y quedarse con el mejor. Orientativo: imagen ≈ 0,04–0,15 $, Tripo ≈ 0,20–0,60 $, Rodin ≈ 0,40 $, Hunyuan3D v3 ≈ 0,38 $, Trellis ≈ 0,02 $ |
-| Tripo Studio Pro | 20 $/mes (3.000 créditos) | ⚠️ Muy buen precio por modelo y tiene segmentación en partes y rig en la web, pero sus créditos **no sirven para la API**: tendrías que usarlo tú a mano. Interesante el mes que toque producir todos los personajes |
-| Meshy Pro | 20 $/mes (1.000 créditos) | ⚠️ El flujo más completo (rig y 500 animaciones), pero también es manual en la web, y el rig y las animaciones ya los hacemos gratis en Blender |
-| Hyper3D Rodin Creator | ≈ 30 $/mes | ❌ El más detallado, pero da modelos de ~500.000 triángulos y a veces se aparta de la referencia. Por fal se puede probar suelto (≈ 0,40 $) sin suscribirse |
-| Higgsfield | 9–19 $/mes | ❌ Este mes no: es para vídeo e imagen (tráileres y cinemáticas). Útil al final, para el tráiler |
-| Motor de pago | — | ❌ No hay ninguno que mejore el resultado en navegador |
-
-**Reparto propuesto para este mes:** 25 $ de créditos de fal (≈ 60 imágenes de concepto y fichas + ≈ 25 modelos 3D, con pruebas comparativas incluidas), y el resto de reserva. Si tienes suscripción a Gemini o ChatGPT, las imágenes de ambiente se pueden hacer ahí sin gastar del presupuesto.
-
-**Fuentes:** comparativas de precios de [Tripo](https://affmaven.com/tripo-pricing/), [Meshy](https://www.meshy.ai/pricing), [Rodin](https://costbench.com/software/ai-3d-generation/rodin-hyper3d/), [Higgsfield](https://www.krea.ai/blog/higgsfield-pricing-explained-2026-unlimited-credits-and-real-monthly-costs) y [fal](https://apitariff.com/models/fal-ai-hunyuan3d-v3-image-to-3d/); reseñas comparativas de [generadores 3D para juegos](https://zeroatoms.com/blog/ai-3d-model-generators-for-games) y de [motores web](https://app.cinevva.com/blog/2026-06-09-web-game-engines-2026-comparison).
-
-## Librerías (pila propuesta)
-
-| Para qué | Librería | Notas |
-|---|---|---|
-| Motor 3D | `three` (r186) | Con `WebGPURenderer` (y WebGL2 como respaldo automático) |
-| Posprocesado (el *look* acogedor) | El posprocesado propio de three.js para WebGPU (nodos TSL) | Bloom suave para las farolas, viñeta, grano, gradación de color, contorno de tinta y profundidad de campo. (La librería `postprocessing` de pmndrs solo funciona con WebGL, así que no la usamos) |
-| Colisiones y suelo | `three-mesh-bvh` | Para caminar por la ciudad y para los rayos de la lámpara sin motor de física. Suficiente para un juego sin combate |
-| Física (solo si hace falta) | `@dimforge/rapier3d-compat` | Para objetos que caen, telas o carruajes. Probablemente no haga falta al principio |
-| Diálogos y ramas | `inkjs` (lenguaje **Ink** de inkle) | Se escriben los diálogos como texto con decisiones y variables, en el editor gratuito **Inky**. Perfecto para una historia con cuatro finales |
-| Animación de interfaz y cámara | `gsap` | Transiciones suaves, aparición de textos, movimiento de la lámpara |
-| Cinemáticas | `@theatre/core` + `@theatre/studio` | Editor visual con línea de tiempo para las escenas del reloj y de los finales |
-| Audio | `howler` | Música, ambientes en bucle y sonido posicional sencillo. Para la decadencia acústica (desafinar en tiempo real), Web Audio directo o `tone` |
-| Texto 3D | `troika-three-text` | Letreros, etiquetas de frascos y páginas de libros dentro del mundo |
-| Herramientas de depuración | `lil-gui` o `tweakpane` | Ajustar luces y colores en vivo |
-| Optimización de modelos | `@gltf-transform/cli` | Comprime los GLB (meshopt, Draco y texturas KTX2): de MB a KB |
-| Guardado | `localStorage` o IndexedDB (`idb-keyval`) | Sin servidor |
-
-Los posts de X no mencionan librerías de código: hablan del flujo de recursos 3D (ver más abajo).
-
-## Recursos gráficos y sonoros
-
-### Ya disponibles en esta sesión
-- **fal.ai está conectado.** Puedo generar arte conceptual, texturas, sprites, modelos 3D a partir de imágenes, efectos de sonido y música sin que configures nada. Lo ideal es empezar con 4–6 imágenes conceptuales (el salón de té, el callejón con el reloj, la Ópera parasitaria y la Costa Blanca) para fijar el estilo antes de modelar nada. Cada generación tiene un coste en tu cuenta de fal.
-- **Habilidades de Blender, three.js y diseño de juego** instaladas en el repositorio (art bible, especificaciones de recursos, exportación a GLB, etc.).
-
-### Gratuitos y con licencia libre
-- **Poly Haven** (CC0): texturas, HDRI y modelos. Ya lo usas en el portfolio.
-- **ambientCG** (CC0): texturas PBR.
-- **Quaternius** y **Kenney** (CC0): modelos *low poly* y personajes con animaciones.
-- **Mixamo** (gratuito con cuenta de Adobe): animaciones de captura de movimiento para personajes humanoides.
-- **Freesound**: efectos de sonido. Revisa la licencia de cada uno (CC0 o CC-BY con atribución).
-- Fuentes tipográficas: **Google Fonts**, por ejemplo IM Fell English (victoriana) o Cormorant Garamond.
-
-### Dirección de arte propuesta (para la *art bible*)
-- **Referencias de los vídeos:** la isla flotante con el globo de diente de león (texturas pintadas a mano, nubes como pinceladas, contorno de tinta suave y cámara cenital en diagonal) y el santuario del gato de musgo hecho con three.js (sombreado *toon* con pocas bandas, verdes saturados, luz que se filtra, personajes pequeños y monumentos grandes). Las dos son exactamente el *comfy* que buscamos.
-- **Estilo:** sombreado *toon* pintado, con un contorno de tinta fino, como un diorama de porcelana. Luz de gas muy cálida y mucha niebla. Formas redondeadas y suaves.
-- **Cámara:** en tercera persona, alta y en diagonal, como en los dos vídeos. Así se ve mucho escenario, el jugador se siente pequeño y es más cómodo en el móvil.
-- **Personajes:** proporciones ligeramente estilizadas (cabezas un poco grandes, manos expresivas). Sin realismo, para que el horror sea sugerido y nunca desagradable.
-- **Dos materiales por cosa:** cada objeto importante necesita su versión «sueño» y su versión «real». Es la clave técnica de toda la producción.
-
-## Flujo de modelos 3D (adaptado de los artículos de Kensei)
-
-La regla de oro de los artículos: **código para lo que se mide con regla, generador para lo que hay que esculpir.** Blender se ejecuta sin ventana, con scripts de Python que escribe Claude, y no necesita ningún plugin.
-
-### Qué va por cada vía en Víspera
-
-| Vía | Coste | Recursos del juego |
-|---|---|---|
-| **Python en Blender** (gratis) | 0 € | Edificios victorianos (un generador `buildings.py` con fachadas, ventanas, tejados y chimeneas por parámetros), farolas, adoquines, la Torre del Reloj, el Puente de Varolio, el Palacio de Porcelana, las cunas de porcelana, tazas y teteras sencillas, muebles, el **reloj de arena** (es una forma de torno: se modela perfecta por código, y el cristal se resuelve en el *shader*), la lámpara de ángulo, los frascos del Archivo y las cabañas de la Costa |
-| **Generador 3D a partir de fichas** (≈ 0,20–0,60 $ por modelo) | ≈ 10–15 $ en total | Fórnix, Svapna (la del sueño y la real), Ínsula, Morrow, Vey, el Tálamo, Ignatius, Mrs. Bramble, Pip, Baku, la muñeca de porcelana de Ashby, Ashby dentro del reloj, las Polvaredas y los detalles orgánicos de la Ópera (costillas, nervios, tubos-tráquea) |
-| **Poly Haven y otros CC0** (gratis) | 0 € | Texturas, plantas, sillas, juegos de té, lámparas y relleno de escenario |
-
-### Los pasos
-
-1. **Fichas de referencia** (con fal, que ya está conectado, o con cualquier generador de imágenes): cada personaje en 4 vistas (frente, derecha, espalda e izquierda) en pose A, fondo blanco, luz uniforme y **las manos vacías**. La lámpara de Fórnix y la tetera de Svapna van en una ficha de objetos aparte; si no, el generador las suelda a la mano.
-2. **Generar el 3D desde 3 o 4 vistas, nunca desde una** (con una sola, el generador se inventa la espalda). Hay dos opciones:
-   - **Tripo API** (lo que usan los artículos): ≈ 0,60 $ por personaje con textura detallada. Necesita una clave de API de su web para desarrolladores.
-   - **fal**, ya conectado: ofrece modelos de imagen a 3D (entre ellos Tripo y Hunyuan3D) sin configurar nada más. Hay que comprobar el precio exacto de cada modelo antes de lanzar la tanda.
-3. **Aligerar** (Blender sin ventana, gratis): de ~2 millones de triángulos a ≈ 15.000–40.000 por personaje (en navegador conviene menos que en Unity), con el detalle cocido en un mapa de normales. El color se cuece como *emit*, no como *diffuse*.
-4. **Separar en partes y riggear** (gratis): etiquetar cabeza, torso, brazos, manos, piernas y ropa larga (abrigos y faldas victorianas, con huesos propios); esqueleto con nombres de Mixamo; pesos por reglas (el torso no se mueve con los huesos del brazo, la mano 100 % en su hueso). Prueba de poses midiendo el estiramiento.
-5. **Animar en código** (gratis): reposo, andar, servir té, levantar la lámpara, kanashibari (quedarse rígido), sentarse. Medir el deslizamiento de los pies y que el último fotograma coincida con el primero en los bucles.
-6. **Exportar a GLB** y comprimir con `gltf-transform` (meshopt + texturas KTX2) para que el navegador cargue rápido.
-7. **Mirar y medir:** cada paso termina con una captura y con números (alturas, distancias, triángulos). La mayoría de los errores se ven en los números, no en la imagen.
-
-### Lo especial de Víspera: dos versiones de cada cosa
-Los objetos y personajes importantes tienen **versión de sueño** y **versión real** (Svapna joven y anciana, la calle dorada y la calle en ruinas). Se generan como dos modelos con **el mismo esqueleto y las mismas proporciones**, para poder cambiar de uno a otro con un fundido del *shader* sin que el personaje «salte».
-
-### Dónde se ejecuta Blender
-- **En la nube, en esta sesión:** el contenedor no puede descargar Blender de blender.org, pero sí instalar **Blender como módulo de Python** (`pip install bpy`, versión 5.x). Con eso puedo ejecutar aquí mismo los scripts de limpieza, rig, animación y exportación, sin tu PC.
-- **En tu PC:** lo mismo, pero con la interfaz de Blender para que tú veas y retoques los modelos. Pasos 2 y 4 de la sección siguiente.
-
-### Herramientas de la lista de Kensei y si nos sirven
-
-| Herramienta | ¿La usamos? |
+| Dónde | Qué hago |
 |---|---|
-| Tripo Studio MCP / Tripo MCP / ComfyUI-Tripo | Solo si eliges Tripo y trabajas en tu PC. Desde la nube basta con la API |
-| TripoSR (código abierto, local) | No: da caras blandas y manos fundidas, y necesita GPU |
-| Blender MCP (el oficial de Blender Lab) | Opcional, para trabajar en tu PC con la ventana de Blender abierta |
-| QuadriFlow / Instant Meshes (retopología a quads) | Solo para personajes que se deformen mucho. Para el resto basta con *decimate* |
-| Robust Weight Transfer | Sí, si los pesos automáticos fallan con la ropa victoriana |
-| Dem Bones, Bone Widget, Principled Baker, Magic UV | No hacen falta: lo hacemos por script |
+| **En la nube** (sesiones como esta) | La biblia y el guion, el arte conceptual y las fichas, la generación 3D con fal, la limpieza, el rig y las animaciones en Blender (como módulo de Python), los diálogos en Ink, y los scripts de Python y C++ del proyecto, que se suben al repositorio |
+| **En tu PC** (sesión de Claude Code abierta en la carpeta del proyecto, con Unreal MCP) | Montar los niveles en el editor, importar recursos, configurar materiales y luz, probar el juego y hacer capturas para revisarlas |
 
-## Qué tienes que instalar en tu PC
+Hay dos formas de que yo trabaje en tu PC:
+1. **Claude Code en tu ordenador:** abres una sesión en la carpeta del proyecto de Unreal y trabajo ahí directamente.
+2. **Remote Control:** en la app de escritorio de Claude activas *Settings → Claude Code → Remote Control* y compartes la carpeta del proyecto. Así una sesión en la nube como esta puede pedir permiso para conectarse a ella.
 
-Las instrucciones valen para Windows (con `winget`) y macOS (con Homebrew). Si usas Linux, dímelo y te las adapto.
+## Qué instalar en tu PC
 
-### 1. Lo básico para programar (obligatorio)
+### Requisitos recomendados
+Windows 11, procesador de 4 núcleos o más, **32 GB de RAM**, tarjeta gráfica con **8 GB de VRAM o más** (con soporte de DirectX 12) y un SSD con unos 150 GB libres. Con 16 GB de RAM funciona, pero va justo. Dime qué PC tienes y te digo si llega.
 
-| Programa | Para qué |
-|---|---|
-| **Node.js LTS** | Ejecutar Vite y las librerías |
-| **Git** | Control de versiones |
-| **Visual Studio Code** | Editor de código |
-| **Chrome o Edge** | Probar el juego (las herramientas de desarrollo de WebGL son mejores) |
+### Pasos (en orden)
 
-En Windows, abre PowerShell y ejecuta:
+**1. Epic Games Launcher y Unreal Engine 5.8.** Descarga el lanzador desde https://www.unrealengine.com/download, inicia sesión, entra en la pestaña **Unreal Engine → Biblioteca**, pulsa **+** e instala la **5.8** (la versión más reciente).
+
+**2. Visual Studio 2022** (versión 17.14), necesario para el código C++ del proyecto. Instala la Community, que es gratuita, y en el instalador marca las cargas de trabajo **«Desarrollo de juegos con C++»** y **«Desarrollo para el escritorio con C++»**. En PowerShell:
 
 ```bash
-winget install OpenJS.NodeJS.LTS Git.Git Microsoft.VisualStudioCode
+winget install Microsoft.VisualStudio.2022.Community
 ```
 
-En macOS (con Homebrew instalado):
+**3. Git y Git LFS**, para guardar el proyecto con historial. Los archivos `.uasset` de Unreal son binarios y necesitan LFS:
 
 ```bash
-brew install node git && brew install --cask visual-studio-code
+winget install Git.Git GitHub.GitLFS
 ```
 
-### 2. Blender (obligatorio para los modelos)
+**4. Claude Code en tu PC.** Instala la app de escritorio de Claude (https://claude.ai/download) o Claude Code desde la terminal, siguiendo https://code.claude.com/docs.
 
-Descárgalo gratis de https://www.blender.org/download/ (la última versión estable), o en Windows:
+**5. Activar Unreal MCP en el editor.** Con el proyecto abierto:
+1. **Edit → Plugins**, busca **Unreal MCP** y **Editor Toolset**, actívalos y reinicia el editor.
+2. **Edit → Editor Preferences → Unreal MCP**, activa **Auto Start Server**.
+3. Abre Claude Code en la carpeta del proyecto: el plugin publica un servidor local y la documentación de Epic explica cómo registrarlo en `.mcp.json`. Epic también publica un plugin para Claude Code con habilidades de Unreal; las guías indican que se instala con `/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official` (compruébalo en su documentación, porque es experimental y cambia rápido).
+
+**6. Blender** (opcional para ti; yo lo uso en la nube):
 
 ```bash
 winget install BlenderFoundation.Blender
 ```
 
-### 3. Inky, el editor de diálogos (recomendado)
+**7. Remote Control** (opcional): en la app de escritorio de Claude, *Settings → Claude Code → Remote Control*, y comparte la carpeta del proyecto.
 
-Descárgalo de https://github.com/inkle/inky/releases. Sirve para escribir y probar los diálogos ramificados.
+## Recursos
 
-### 4. Conectar Blender conmigo (opcional, pero muy útil)
+### Entornos: la ciudad gótica
+- **Megascans** (gratis): piedra, adoquines, ladrillo, escombros, ruinas, hierro forjado y vegetación muerta. Es la base de casi todas las superficies.
+- **Kit modular victoriano y gótico:** fachadas, ventanas, arcos, cornisas, chimeneas y tejados como piezas que encajan. Dos opciones:
+  - **Generado por código** en Blender (gratis): un script que crea las piezas con medidas exactas y las texturas de Megascans. Da coherencia y control total.
+  - **Un kit de pago de Fab** (suelen costar entre 20 y 60 €): ahorra semanas de trabajo. Es buen candidato para el presupuesto de un mes, una vez fijado el estilo.
+- **PCG de Unreal** (gratis): el sistema de generación procedimental llena calles de farolas, escombros, cajas y cables siguiendo reglas.
+- **La capa del sueño y la capa real:** cada material tiene un parámetro que mezcla la versión dorada (el sueño) con la oxidada (la realidad). El envés, las sombras verdaderas y la Lucidez se hacen con ese parámetro y con capas de material.
 
-Esta sesión se ejecuta en la nube, así que no puedo abrir el Blender de tu PC por mi cuenta. Hay dos formas de trabajar juntos con Blender:
+### Personajes
+Mismo flujo que en los artículos de Kensei, adaptado a Unreal:
+1. **Ficha de 4 vistas** (frente, derecha, espalda e izquierda), pose A, **manos vacías**, fondo blanco. La lámpara y los objetos van en una ficha aparte.
+2. **Generar el 3D desde 3–4 vistas** con Tripo a través de fal (≈ 0,40–0,60 $ por personaje). Se puede comparar con Rodin o Hunyuan3D v3 en el mismo saldo.
+3. **Limpieza en Blender:** reducir a 60.000–100.000 triángulos por personaje principal (Unreal aguanta mucho más que el navegador) y cocer el detalle en mapas de normales.
+4. **Rig:** el esqueleto se monta con la misma jerarquía que el maniquí de Unreal, para que el **IK Retargeter** traslade las animaciones del Game Animation Sample (andar, correr, saltar, trepar) sin trabajo manual.
+5. **Animaciones propias en código:** levantar la lámpara, inspeccionar, servir té, el kanashibari.
+6. **Exportar en FBX** e importarlo en Unreal.
 
-**Opción A (sencilla): tú modelas y yo reviso.** Me mandas los `.blend` o los `.glb` (subiéndolos al repositorio o al chat) y yo los optimizo, los integro en el juego y te digo qué cambiar.
+**Regla general:** código para lo que se mide con regla; generador para lo que hay que esculpir; **Megascans** para cualquier superficie realista.
 
-**Opción B: que yo controle Blender en tu PC.** Hace falta una sesión de Claude Code que se ejecute en tu ordenador y el complemento Blender MCP:
+### Diálogos
+**Ink** (de inkle) con el plugin **Inkpot**, que es de código abierto y lleva Ink a Unreal. Los diálogos se escriben como texto con decisiones y variables, en el editor gratuito **Inky**.
 
-1. Instala `uv`, el gestor de Python que usa el servidor MCP:
-   - Windows: `winget install astral-sh.uv`
-   - macOS: `brew install uv`
-2. Descarga el complemento `addon.py` del repositorio https://github.com/ahujasid/blender-mcp.
-3. En Blender: **Edit → Preferences → Add-ons → Install from Disk…**, elige `addon.py` y actívalo.
-4. En la vista 3D de Blender, pulsa **N**, abre la pestaña **BlenderMCP** y pulsa **Connect**.
-5. Instala Claude Code en tu PC (o usa la app de escritorio de Claude) y registra el servidor en la carpeta del proyecto:
+### Sonido
+- Efectos y ambiente: generados con fal (ElevenLabs) o de **Freesound** (revisando la licencia de cada uno).
+- **MetaSounds**, el sistema de audio de Unreal, permite la decadencia acústica: desafinar y distorsionar la música en tiempo real según la luz de la zona y la Lucidez.
 
-```bash
-claude mcp add blender -- uvx blender-mcp
-```
+## Presupuesto: 30 € al mes
 
-6. Abre una sesión de Claude Code en esa carpeta. Desde ahí puedo crear y modificar escenas en tu Blender. Si quieres seguir usándola desde el móvil o la web, en la app de escritorio de Claude activa **Settings → Claude Code → Remote Control** y comparte la carpeta del proyecto.
+| Qué | Coste |
+|---|---|
+| Unreal Engine, Megascans, Game Animation Sample, Blender, Visual Studio Community, Inkpot | **0 €** |
+| **Créditos de fal** (arte conceptual, fichas, modelos 3D de personajes, sonido) | **20–25 $** este mes |
+| Reserva | ~5 € |
+| *Más adelante:* un kit modular gótico o victoriano de Fab, o un mes de Tripo Studio Pro cuando toque producir todos los personajes | 20–60 € (en otro mes) |
 
-### 5. Godot (solo si prefieres un editor visual)
+Higgsfield (vídeo) queda para el tráiler, al final del proyecto.
 
-No es necesario con la pila recomendada. Si quieres probarlo: https://godotengine.org/download.
+## Plan de producción
 
-### Lo que **no** necesitas
-Unity, Unreal, licencias de pago o una tarjeta gráfica potente: three.js funciona en cualquier ordenador de los últimos años.
+0. **La página del juego** ([`GAME.md`](../GAME.md)). ✅
+1. **Arte conceptual:** primera tanda (estilo tierno) y segunda (estilo crudo, el elegido). ✅ Siguiente: fichas de 4 vistas de los personajes, empezando por Fórnix.
+2. **Instalación en tu PC** (pasos de arriba) y **proyecto base** de Unreal 5.8 (plantilla en tercera persona) en Git con LFS.
+3. **Rebanada vertical del Prólogo:** la calle del Distrito del Té, el Callejón del Herbolario y el salón de Svapna; movimiento con cámara sobre el hombro; la lámpara; la inspección del reloj y su envés; Ignatius y su kanashibari; la campana de las cinco.
+4. **Diálogos con Ink** y la libreta de casos.
+5. **Actos I y II.**
+6. **Actos III a V** y los cuatro finales.
+7. **Fase posterior (decidida aparte):** combate y otras mecánicas.
 
-## Qué necesito que me des o conectes
-
-| Qué | Para qué | Cómo |
-|---|---|---|
-| ~~Texto de los posts de X~~ | ✅ Recibido | — |
-| **Generador 3D: Tripo o fal** | Hacer los personajes | Con **fal** no hace falta nada (ya está conectado). Con **Tripo**, crea una clave en su web para desarrolladores y te pediré que la guardes en un formulario seguro: nunca la pegues en el chat |
-| **Un repositorio propio para el juego** (recomendado) | Separarlo del portfolio | Pídemelo y creo un repositorio privado `vispera` en tu cuenta de GitHub. Mientras tanto, todo está en la carpeta `vispera/` de este repositorio, sin tocar el portfolio |
-| Tu decisión sobre el estilo visual | Hacer el arte conceptual con fal | Elige entre las propuestas de la *art bible* cuando las tenga |
-| (Opcional) Blender conectado | Que yo modele directamente | Paso 4 de arriba |
-
-## Plan de producción propuesto
-
-0. **La página del juego** ([`GAME.md`](../GAME.md)): el juego en una página. Cada encargo a Claude empieza apuntando a ella, como recomiendan los artículos, para que nunca tenga que adivinar de qué va el juego. ✅ Hecha.
-1. **Art bible y arte conceptual** (fal): 3–4 imágenes de ambiente hasta fijar el estilo, y después las fichas de 4 vistas de Fórnix, Svapna y Baku. 1 semana.
-2. **Primeros modelos:** el Distrito del Té por código (edificios, farolas y el reloj de arena) y Fórnix, Svapna y Baku desde sus fichas.
-3. **Rebanada vertical del Prólogo**: el Distrito del Té, el salón de Svapna, el callejón y el reloj con la mecánica de la lámpara y el envés. Es lo que demuestra si el juego funciona. 3–4 semanas.
-4. **Sistema de diálogos con Ink** y la libreta de casos.
-5. **Actos I y II**.
-6. **Actos III a V y los cuatro finales**.
-7. **Pulido, audio, accesibilidad y versión móvil**.
+## Fuentes
+- Unreal Engine 5.8: [anuncio](https://forums.unrealengine.com/t/unreal-engine-5-8-released/2729274), [notas de la versión](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes), [resumen de novedades](https://ludusengine.com/blog/unreal-engine-5-8-whats-new)
+- Unreal MCP: [documentación de Epic](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=en-US), [guía con Claude Code](https://enginewire.dev/claude-unreal-engine), [primera sesión segura](https://gamineai.com/blog/unreal-engine-5-8-mcp-claude-code-first-safe-editor-session-2026)
+- Megascans gratis: [Digital Production](https://digitalproduction.com/2026/11/13/quixel-megascans-free-again/), [GameFromScratch](https://gamefromscratch.com/entire-quixel-megascans-library-goes-free-again/)
+- Requisitos: [especificaciones de Epic](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine)
+- Precios de generadores 3D: [Tripo](https://affmaven.com/tripo-pricing/), [Meshy](https://www.meshy.ai/pricing), [Rodin](https://costbench.com/software/ai-3d-generation/rodin-hyper3d/), [comparativa para juegos](https://zeroatoms.com/blog/ai-3d-model-generators-for-games)

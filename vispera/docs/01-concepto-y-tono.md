@@ -20,30 +20,34 @@ De ahí sale la ironía central, que el jugador descubre poco a poco: **el hechi
 
 La estructura sigue las cinco etapas del duelo (negación, ira, negociación, depresión y aceptación). Cada acto ocurre en un distrito gobernado por uno de los semidioses, y cada uno de ellos lleva el nombre de una parte del cerebro que trabaja con la memoria o el sueño.
 
-## Tono: lo acogedor es el hechizo
+## Tono: crudo, con refugios
 
-El juego tiene que ser agradable de verdad: se queda uno en él por gusto, con una taza de té en la mano. Eso no contradice el horror, porque **la comodidad es la propia trampa del mundo**. Las reglas de tono son:
+*(Diciembre de 2026: la dirección pasa de «acogedora» a **cruda**, en la línea de Bloodborne y Dark Souls. Ver el arte conceptual de `arte/concepto/05` a `08`.)*
 
-1. **Lo acogedor es diegético.** La luz cálida, la lluvia suave, la música de salón y el té son literalmente el hechizo. El jugador disfruta exactamente lo mismo que mantiene dormida a la ciudad, y cuando descubre la verdad entiende por qué nadie quiere despertar.
-2. **El horror se sugiere, no se muestra.** Una sombra que no coincide, un violín que desafina, un muro que respira. Nada de sangre explícita ni sustos repentinos. La revelación más fuerte del juego es un reloj de arena con carne seca dentro, vista con calma, bajo una farola.
-3. **Sin combate.** Los enfrentamientos se resuelven con observación, conversación, música, té y decisiones. Nunca se pierde por reflejos.
-4. **Sin prisas.** No hay temporizador. El bucle del día existe en la historia, pero no castiga al jugador.
-5. **Melancolía, no desesperanza.** Incluso el mundo real tiene ternura: una anciana que guarda té para alguien que no volverá, un niño que cuida el cuerpo dormido de su bisabuelo.
+Æthermoor es una ciudad gótica, monumental y opresiva, de piedra negra por el hollín, niebla y farolas de gas enfermizas. La belleza existe, pero está podrida: el pan de oro se desprende de las fachadas y deja ver óxido y polvo. Las reglas de tono son:
+
+1. **La ciudad es hermosa y está mal.** El sueño no es bonito como un cuento: es grandioso, solemne y decadente. Lo que inquieta no es la fealdad, sino que todo es un poco demasiado perfecto y demasiado quieto.
+2. **El horror se ve, pero no se recrea.** El cuerpo momificado del reloj, la Ópera convertida en carne y hueso o el público cubierto de polvo se muestran sin pudor, pero con seriedad, sin vísceras gratuitas ni sustos fáciles.
+3. **Los refugios son la única calidez.** El salón de té de Svapna y los hornillos de té de las plazas (ver [07](07-mecanicas.md)) son pequeñas islas de luz cálida. Cuanto más dura es la ciudad, más valioso se vuelve el refugio. El té sigue siendo el hechizo: lo único acogedor del mundo es lo que mantiene a todos dormidos.
+4. **Sin combate, por ahora.** La primera versión es de investigación y exploración. El peligro viene del entorno, de la Lucidez y de lo que el jugador descubre. El combate se diseñará más adelante como una fase aparte, y la historia ya lo admite: la Orden de la Cera, las Polvaredas y los Arcontes pueden ser enemigos.
+5. **Melancolía, no desesperanza.** Incluso en la realidad hay ternura: una anciana que guarda té para alguien que no volverá, un niño que cuida el cuerpo dormido de su bisabuelo.
 
 ### Paleta emocional por capa del mundo
 
 | Capa | Sensación | Paleta | Sonido |
 |---|---|---|---|
-| La Ciudad de la Víspera (el sueño) | Calidez, refugio, nostalgia | Ámbar de gas, rosa empolvado, verde té, crema de porcelana, dorado viejo | Violines de salón, lluvia, teteras, campanas lejanas |
-| Las anomalías | Extrañeza suave, *uncanny* | Los mismos colores, desaturados o con una vena gris | La misma música, rayada o desafinada |
+| La Ciudad de la Víspera (el sueño) | Grandeza, solemnidad, decadencia dorada | Piedra negra de hollín, violeta de crepúsculo, ámbar de gas, oro deslustrado | Órgano y cuerdas lejanas, lluvia, campanas, pasos sobre adoquín mojado |
+| Los refugios | Calidez, alivio | Ámbar, cobre, madera, crema de porcelana | Tetera, fuego, un gramófono |
+| Las anomalías | Malestar, *uncanny* | La misma ciudad, con vetas grises y doradas que se desprenden | La música, rayada o convertida en gritos |
 | La realidad (Tibil) | Silencio, tristeza, dignidad | Blanco de sal, negro de brea, óxido, gris ceniza; un único acento cálido: el té | Viento, oleaje lento, casi silencio |
 
 ## Pilares de diseño
 
 1. **Mirar es descubrir.** La herramienta principal es la mirada: girar objetos, cambiar el ángulo de la lámpara, fijarse en las sombras. La verdad está en el lado que nadie miró.
 2. **Recordar tiene un precio.** Cada verdad descubierta sube la Lucidez del protagonista: el mundo se vuelve más extraño y más honesto. El té la baja. El jugador decide cuánto quiere ver.
-3. **Un refugio que se va desmoronando.** El salón de té de Svapna es el hogar del jugador. Se puede decorar y cuidar, y a lo largo del juego cambia según lo que el jugador ha descubierto.
+3. **Un refugio que se va desmoronando.** El salón de té de Svapna es el hogar del jugador, en medio de una ciudad hostil. Se puede cuidar, y a lo largo del juego cambia según lo que el jugador ha descubierto.
 4. **Cada pista tiene su lógica.** Todas las anomalías obedecen a leyes escritas (ver [02](02-cosmologia-y-leyes.md)). El jugador atento puede adelantarse a la historia.
+5. **Una ciudad que se recorre.** Exploración en tercera persona por calles, tejados, alcantarillas y atajos que conectan los distritos entre sí, al estilo de los mundos interconectados de los souls.
 
 ## Influencias: qué tomamos y qué no
 

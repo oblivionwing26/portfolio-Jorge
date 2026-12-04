@@ -1,6 +1,14 @@
 # 07 · Mecánicas
 
-Género: **aventura narrativa de investigación en 3D, en tercera persona, sin combate**, para navegador. Referencias de ritmo: *A Short Hike* y *Unpacking* en lo acogedor; *Return of the Obra Dinn* y *Outer Wilds* en la investigación (deducir leyes).
+Género: **aventura de investigación y exploración en 3D, en tercera persona con cámara sobre el hombro, sin combate (por ahora)**, para PC, hecha en Unreal Engine 5. Referencias: Bloodborne y Dark Souls en el mundo interconectado y la atmósfera; *Return of the Obra Dinn* y *Outer Wilds* en la investigación (deducir leyes).
+
+## Exploración
+
+- **Movimiento:** andar, correr, esprintar, agacharse, saltar huecos cortos, encaramarse a bordes bajos, subir y bajar escaleras de mano, deslizarse por tejados en pendiente. Animaciones del Game Animation Sample de Epic (*motion matching*), adaptadas a Fórnix.
+- **Mundo interconectado:** los distritos están unidos por calles, tejados, alcantarillas y pasadizos. Se abren **atajos** (una verja que solo se abre desde dentro, una escalera que se baja, un puente que vuelve a aparecer cuando alguien lo recuerda) que acortan el camino a los refugios.
+- **Hornillos de té:** en algunas plazas hay pequeños hornillos de té callejeros. Encenderlos crea un punto de descanso: guardar la partida, bajar la Lucidez y viajar al salón de Svapna. Son el equivalente a las hogueras de los souls, pero con té.
+- **Peligro sin combate:** caídas, zonas de penumbra donde el velo es fino (la Lucidez sube sola), las Polvaredas fuera de la ciudad (vuelven gris lo que tocan; hay que esquivarlas) y los sacerdotes de la Orden de la Cera, que patrullan zonas restringidas (hay que evitar que te vean). Si te atrapan o te caes, despiertas en el último hornillo, sin perder lo descubierto.
+- **Verticalidad:** la Torre del Reloj, la catedral y la Ópera se escalan por dentro y por fuera. Desde las alturas se ven los distritos y los lugares por descubrir, sin mapa en pantalla.
 
 ## Bucle principal
 
@@ -17,8 +25,8 @@ Cada acto es un «caso» con un objetivo claro, pistas repartidas por el distrit
 ## La lámpara de ángulo
 
 La herramienta principal. Una linterna de gas de mano.
-- **Inspección de objetos:** el objeto se aísla en un pequeño escenario y se gira con el ratón o el dedo. La lámpara se mueve alrededor como una fuente de luz independiente.
-- **Envés:** las caras de un objeto que nadie miró tienen un segundo material (el real) que solo aparece cuando la luz de la lámpara las alcanza **desde un ángulo concreto**. Técnicamente, es un *shader* que mezcla el material ilusorio con el real según el ángulo entre la luz, la superficie y la cámara.
+- **Inspección de objetos:** el objeto se aísla en un pequeño escenario y se gira con el ratón o el stick. La lámpara se mueve alrededor como una fuente de luz independiente.
+- **Envés:** las caras de un objeto que nadie miró tienen un segundo material (el real) que solo aparece cuando la luz de la lámpara las alcanza **desde un ángulo concreto**. Técnicamente, es un material de Unreal que mezcla la capa del sueño con la real según el ángulo entre la luz, la superficie y la cámara.
 - **Sombras verdaderas:** al acercar la lámpara a una persona o a un objeto, su sombra proyectada usa **otro modelo**: el real. Técnicamente, la sombra se calcula con un modelo invisible distinto del que se ve.
 - **Penumbra:** en los callejones sin farolas, la lámpara es la única luz y el velo es más fino. Ahí se encuentran más anomalías.
 
@@ -62,14 +70,13 @@ El equivalente de la Perspicacia de Bloodborne, pero suave y reversible.
 ## Interfaz
 
 - Mínima: sin barras de vida. La Lucidez se ve como el nivel de té en una tacita, en una esquina.
-- La libreta de casos es un cuaderno dibujado a mano (HTML y CSS encima del canvas 3D).
+- La libreta de casos es un cuaderno dibujado a mano (interfaz de Unreal, con UMG).
 - Texto de diálogos en tipografía con serifa, en bocadillos de papel.
 
 ## Controles
 
-- Teclado y ratón: WASD o clic para moverse, ratón para la cámara, E para interactuar, Q para la lámpara, Tab para la libreta.
-- Táctil: un joystick en pantalla y toques. El juego debe poder jugarse en el móvil desde el principio (por eso no hay combate ni acciones de precisión).
-- Mando: soporte básico con la Gamepad API.
+- **Mando (prioritario):** stick izquierdo para moverse, derecho para la cámara, A/X para saltar, B/Círculo para agacharse, X/Cuadrado para interactuar, gatillo izquierdo para alzar la lámpara, gatillo derecho para inspeccionar, Select para la libreta.
+- **Teclado y ratón:** WASD, ratón para la cámara, Espacio para saltar, Mayúsculas para esprintar, E para interactuar, clic derecho para alzar la lámpara, Tab para la libreta.
 
 ## Accesibilidad
 
