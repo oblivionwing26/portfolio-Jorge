@@ -16,11 +16,37 @@ El juego es **para navegador**, tiene que cargar rápido y debe funcionar en el 
 
 El portfolio carga three.js desde un CDN en un solo `index.html`. Para el juego conviene un proyecto con **npm + Vite + TypeScript**, para poder dividir el código en módulos, tener recarga instantánea y optimizar los recursos al compilar.
 
+### Decisión final del motor (diciembre de 2026)
+
+**three.js r186 con `WebGPURenderer`**, que pasa a WebGL2 solo si el navegador no tiene WebGPU. Motivos:
+- **Calidad:** para un estilo *toon* pintado, la calidad la dan el arte, la luz y los *shaders*, no el motor. Con WebGPU y los materiales de nodos (TSL) hay *shaders* propios, posprocesado y miles de objetos instanciados sin límite práctico. Babylon.js 9 está al mismo nivel técnico, pero three.js tiene más ejemplos y es lo que ya conoces.
+- **Peso:** unos 300 kB comprimido, frente a 8–11 MB de una compilación web vacía de Unity.
+- **Productividad con Claude:** se compila, se ejecuta y se captura todo en la nube, sin tu PC. Cada iteración es más rápida, y eso se nota en la calidad final.
+- **Ningún motor de pago mejora esto para navegador.** Unity 6.6 ya soporta WebGPU en web, pero sigue pesando más y su editor tiene que estar en tu PC. Unreal no exporta a web.
+- Si algún día quieres el juego en Steam, se empaqueta con Tauri o Electron sin rehacer nada.
+
+## Presupuesto: 30 € al mes
+
+Después de comparar precios y reseñas de diciembre de 2026, la recomendación es **no pagar suscripciones este mes y meter el dinero en créditos de pago por uso de fal**:
+
+| Opción | Precio | Por qué sí o por qué no |
+|---|---|---|
+| **Créditos de fal** (pago por uso) | **20–25 $** | ✅ Ya está conectado y lo puedo usar yo directamente desde la nube. Desde un solo saldo se accede a Tripo, Hunyuan3D v3, Rodin, Trellis y Meshy, además de imagen (Nano Banana, de Google, y GPT Image, de OpenAI), sonido y música. Permite probar la misma ficha en 3–4 generadores y quedarse con el mejor. Orientativo: imagen ≈ 0,04–0,15 $, Tripo ≈ 0,20–0,60 $, Rodin ≈ 0,40 $, Hunyuan3D v3 ≈ 0,38 $, Trellis ≈ 0,02 $ |
+| Tripo Studio Pro | 20 $/mes (3.000 créditos) | ⚠️ Muy buen precio por modelo y tiene segmentación en partes y rig en la web, pero sus créditos **no sirven para la API**: tendrías que usarlo tú a mano. Interesante el mes que toque producir todos los personajes |
+| Meshy Pro | 20 $/mes (1.000 créditos) | ⚠️ El flujo más completo (rig y 500 animaciones), pero también es manual en la web, y el rig y las animaciones ya los hacemos gratis en Blender |
+| Hyper3D Rodin Creator | ≈ 30 $/mes | ❌ El más detallado, pero da modelos de ~500.000 triángulos y a veces se aparta de la referencia. Por fal se puede probar suelto (≈ 0,40 $) sin suscribirse |
+| Higgsfield | 9–19 $/mes | ❌ Este mes no: es para vídeo e imagen (tráileres y cinemáticas). Útil al final, para el tráiler |
+| Motor de pago | — | ❌ No hay ninguno que mejore el resultado en navegador |
+
+**Reparto propuesto para este mes:** 25 $ de créditos de fal (≈ 60 imágenes de concepto y fichas + ≈ 25 modelos 3D, con pruebas comparativas incluidas), y el resto de reserva. Si tienes suscripción a Gemini o ChatGPT, las imágenes de ambiente se pueden hacer ahí sin gastar del presupuesto.
+
+**Fuentes:** comparativas de precios de [Tripo](https://affmaven.com/tripo-pricing/), [Meshy](https://www.meshy.ai/pricing), [Rodin](https://costbench.com/software/ai-3d-generation/rodin-hyper3d/), [Higgsfield](https://www.krea.ai/blog/higgsfield-pricing-explained-2026-unlimited-credits-and-real-monthly-costs) y [fal](https://apitariff.com/models/fal-ai-hunyuan3d-v3-image-to-3d/); reseñas comparativas de [generadores 3D para juegos](https://zeroatoms.com/blog/ai-3d-model-generators-for-games) y de [motores web](https://app.cinevva.com/blog/2026-06-09-web-game-engines-2026-comparison).
+
 ## Librerías (pila propuesta)
 
 | Para qué | Librería | Notas |
 |---|---|---|
-| Motor 3D | `three` | Con `WebGLRenderer`; se puede pasar a `WebGPURenderer` más adelante |
+| Motor 3D | `three` (r186) | Con `WebGPURenderer` (y WebGL2 como respaldo automático) |
 | Posprocesado (el *look* acogedor) | `postprocessing` (pmndrs) | Bloom suave para las farolas, viñeta, grano, gradación de color y profundidad de campo. Agrupa los efectos en una sola pasada, así que es rápido |
 | Colisiones y suelo | `three-mesh-bvh` | Para caminar por la ciudad y para los rayos de la lámpara sin motor de física. Suficiente para un juego sin combate |
 | Física (solo si hace falta) | `@dimforge/rapier3d-compat` | Para objetos que caen, telas o carruajes. Probablemente no haga falta al principio |
