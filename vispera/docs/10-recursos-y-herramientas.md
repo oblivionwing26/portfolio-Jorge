@@ -4,7 +4,9 @@
 
 *(Diciembre de 2026. Sustituye a la decisión anterior de usar three.js en el navegador, que se tomó cuando la dirección de arte era tierna y estilizada.)*
 
-Al pasar a una dirección **cruda y realista** (gótico oscuro, escala monumental y niebla, como Bloodborne o Dark Souls), Unreal es el motor que más se acerca al arte conceptual:
+**Actualización:** la dirección de arte final es estilizada (formas a lo Zelda con temática de Bloodborne), no realista. Unreal sigue siendo una buena elección: la luz (Lumen y MegaLights), la niebla volumétrica y los materiales con cel-shading dan un resultado de gran calidad, y el editor con Unreal MCP agiliza mucho el trabajo. Con un estilo estilizado, three.js en el navegador vuelve a ser viable, pero con menos calidad de luz y niebla; seguimos con Unreal salvo que quieras priorizar jugar con un enlace.
+
+Motivos originales para elegir Unreal:
 - **Iluminación y escala:** Lumen (iluminación global en tiempo real) y Nanite (millones de polígonos de arquitectura detallada sin hacer versiones de menor detalle a mano). La 5.8 añade un Lumen más ligero para 60 fps y MegaLights para muchas luces a la vez, justo lo que pide una ciudad con miles de farolas de gas.
 - **Recursos gratuitos:** la biblioteca completa de **Quixel Megascans** (unos 23.000 escaneos de piedra, adoquines, ruinas, escombros y vegetación) vuelve a ser gratuita en Fab desde noviembre de 2026, y su licencia permite usarla en cualquier motor. Para la exploración, el **Game Animation Sample** de Epic es gratuito e incluye cientos de animaciones de movimiento con *motion matching*.
 - **Trabajo con Claude:** la 5.8 incluye **Unreal MCP**, un plugin oficial (todavía experimental) que deja que Claude Code controle el editor: crear actores, montar escenas, ejecutar Python, hacer capturas.
@@ -76,7 +78,7 @@ winget install BlenderFoundation.Blender
 Mismo flujo que en los artículos de Kensei, adaptado a Unreal:
 1. **Ficha de 4 vistas** (frente, derecha, espalda e izquierda), pose A, **manos vacías**, fondo blanco. La lámpara y los objetos van en una ficha aparte.
 2. **Generar el 3D desde 3–4 vistas** con Tripo a través de fal (≈ 0,40–0,60 $ por personaje). Se puede comparar con Rodin o Hunyuan3D v3 en el mismo saldo.
-3. **Limpieza en Blender:** reducir a 60.000–100.000 triángulos por personaje principal (Unreal aguanta mucho más que el navegador) y cocer el detalle en mapas de normales.
+3. **Limpieza en Blender:** reducir a 30.000–60.000 triángulos por personaje principal (el estilo estilizado necesita menos detalle) y cocer el detalle en mapas de normales. El cel-shading se hace con un material de Unreal o un posprocesado, no en la textura.
 4. **Rig:** el esqueleto se monta con la misma jerarquía que el maniquí de Unreal, para que el **IK Retargeter** traslade las animaciones del Game Animation Sample (andar, correr, saltar, trepar) sin trabajo manual.
 5. **Animaciones propias en código:** levantar la lámpara, inspeccionar, servir té, el kanashibari.
 6. **Exportar en FBX** e importarlo en Unreal.

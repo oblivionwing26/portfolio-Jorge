@@ -22,7 +22,7 @@ La estructura sigue las cinco etapas del duelo (negación, ira, negociación, de
 
 ## Tono: crudo, con refugios
 
-*(Diciembre de 2026: la dirección pasa de «acogedora» a **cruda**, en la línea de Bloodborne y Dark Souls. Ver el arte conceptual de `arte/concepto/05` a `08`.)*
+*(Diciembre de 2026. Dirección de arte definitiva: **formas de aventura estilizada a lo Zelda moderno, con el mundo, los personajes y la crueldad de Bloodborne**. Formas grandes y limpias, superficies casi sin ruido de textura, cel-shading suave de dos tonos, proporciones algo de juguete, cielos pintados con pinceladas grandes y colores legibles incluso de noche. El tema es gótico, cruel y melancólico, pero da gusto recorrerlo. Referencias: `arte/concepto/13-estilizado-calle-openai.jpg` y `arte/fichas/fornix-v3-openai.png`. Se descartaron la ilustración tierna (01–04), el realismo crudo (05–08) y el estilo pintado detallado (09–12).)*
 
 Æthermoor es una ciudad gótica, monumental y opresiva, de piedra negra por el hollín, niebla y farolas de gas enfermizas. La belleza existe, pero está podrida: el pan de oro se desprende de las fachadas y deja ver óxido y polvo. Las reglas de tono son:
 

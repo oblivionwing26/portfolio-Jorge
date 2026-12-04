@@ -4,5 +4,8 @@ Fichas de 4 vistas (frente, derecha, espalda e izquierda) en pose A, fondo blanc
 
 | Ficha | Estado |
 |---|---|
-| `fornix-4vistas.png` | Borrador. Fallo: de frente el abrigo está abierto (se ven chaleco y cinturón) y en los perfiles aparece cerrado y abotonado. Corregir antes de pasarla al generador 3D |
-| `lampara-4vistas.png` | Borrador. La lámpara de gas de Fórnix, con pantalla orientable para dirigir el haz |
+| `fornix-v3-openai.png` | **Vigente.** Estilo estilizado; diseño coherente en las 4 vistas |
+| `fornix-v3-google.png` | Descartada: el abrigo cambia entre vistas |
+| `fornix-estilizado-4vistas.png` | Descartada: demasiado detallada |
+| `fornix-4vistas.png` | Descartada: estilo realista. Además, el abrigo cambiaba entre vistas |
+| `lampara-4vistas.png` | Estilo realista; rehacer en estilo estilizado |

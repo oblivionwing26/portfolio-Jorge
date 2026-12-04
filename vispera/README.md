@@ -3,9 +3,9 @@
 > *«Soy hija de la Tierra y del Cielo estrellado. Tengo sed y me muero: dadme a beber del agua fría que mana del lago de la Memoria.»*
 > — Laminilla órfica de Petelia (s. IV a. C.)
 
-Juego en 3D para PC (Unreal Engine 5), **crudo y gótico**, en la línea de Bloodborne y Dark Souls pero sin combate por ahora: un misterio victoriano de farolas de gas, salones de té, ópera y porcelana en una ciudad que, sin saberlo, lleva sesenta y tres años soñando el mismo atardecer.
+Juego en 3D para PC (Unreal Engine 5) con **las formas de una aventura estilizada a lo Zelda y el mundo cruel y gótico de Bloodborne**, sin combate por ahora: un misterio victoriano de farolas de gas, salones de té, ópera y porcelana en una ciudad que, sin saberlo, lleva sesenta y tres años soñando el mismo atardecer.
 
-![La ciudad desde los tejados](arte/concepto/07-crudo-panorama.jpg)
+![La calle del Distrito del Té](arte/concepto/13-estilizado-calle-openai.jpg)
 
 Esta carpeta es independiente del portfolio (el «Valle de los Cerezos» de la raíz del repositorio no se toca).
 

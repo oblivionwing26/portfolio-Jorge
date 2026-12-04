@@ -28,3 +28,10 @@ Tras ver las referencias (Elden Ring, Bloodborne y una ciudad gótica nocturna),
 | `06-crudo-callejon-reloj.jpg` | El reloj de arena con el cuerpo momificado de Ashby; el farolero paralizado |
 | `07-crudo-panorama.jpg` | La ciudad desde los tejados: la Torre del Reloj, la catedral de cera y la Ópera |
 | `08-crudo-opera.jpg` | La Gran Ópera convertida en cuerpo: costillas, cuencas y el Coro de las Nueve |
+
+## Tercera y cuarta tanda: formas estilizadas con temática de Bloodborne (dirección elegida)
+| Imagen | Notas |
+|---|---|
+| `09`–`12-zelda-*.jpg` | Primer intento: aún demasiado pintado y detallado. Descartado |
+| `13-estilizado-calle-openai.jpg` | **Referencia de estilo.** Formas grandes y limpias, cel-shading suave, colores legibles de noche |
+| `13-estilizado-calle-google.jpg` | Demasiado plano, de dibujo animado. Descartado |

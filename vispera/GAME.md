@@ -1,6 +1,6 @@
 # VÍSPERA — el juego en una página
 
-**Qué es.** Aventura de investigación y exploración en 3D para PC, hecha en **Unreal Engine 5.8**, en tercera persona con cámara sobre el hombro. Sin combate por ahora (llegará en una fase posterior). Estética **cruda y gótica**, en la línea de Bloodborne y Dark Souls: ciudad victoriana monumental de piedra negra por el hollín, niebla, farolas de gas, oro deslustrado que se desprende y deja ver óxido. La única calidez está en los refugios: el té.
+**Qué es.** Aventura de investigación y exploración en 3D para PC, hecha en **Unreal Engine 5.8**, en tercera persona con cámara sobre el hombro. Sin combate por ahora (llegará en una fase posterior). Estética: **formas de aventura estilizada a lo Zelda moderno** (formas grandes y limpias, cel-shading suave, proporciones algo de juguete, cielos pintados) **con el mundo, los personajes y la crueldad de Bloodborne**: ciudad victoriana gótica, niebla, farolas de gas, oro deslustrado que se desprende y deja ver óxido. La única calidez está en los refugios: el té.
 
 **Premisa.** La ciudad de Æthermoor lleva 63 años reviviendo la misma tarde: es un sueño pintado sobre unas ruinas. Fórnix, un investigador hecho de arena de reloj, investiga un reloj de arena de oro de 80 kg que, visto desde atrás, tiene un cuerpo momificado dentro.
 
@@ -18,7 +18,7 @@
 
 **Controles.** Pensado para mando. Moverse, cámara, saltar, agacharse, interactuar, alzar la lámpara, inspeccionar y abrir la libreta. También teclado y ratón.
 
-**Rendimiento.** 60 fps a 1080p en una gráfica de gama media (8 GB de VRAM), con Lumen, Nanite y MegaLights. Personajes principales de 60.000–100.000 triángulos.
+**Rendimiento.** 60 fps a 1080p en una gráfica de gama media (8 GB de VRAM), con Lumen, Nanite y MegaLights. Personajes principales de 30.000–60.000 triángulos (el estilo estilizado necesita menos detalle).
 
 **Primera meta (rebanada vertical): el Prólogo.** La calle del Distrito del Té con la fábrica-catedral al fondo, el Callejón del Herbolario y el salón de Svapna; la inspección del reloj y su envés; Ignatius y su kanashibari; los sacerdotes parcheando; la campana de las cinco.
 
