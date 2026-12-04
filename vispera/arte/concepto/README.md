@@ -18,3 +18,13 @@ Generado con fal. Los prompts exactos de cada imagen están en `fal_manifest.jso
 | C · 3D cinematográfico | `01d-distrito-3d-openai.jpg` | Proporciones más reales, mucho detalle, cámara alta y ciudad profunda | La más ambiciosa: más modelos y más detalle por modelo |
 
 Pendiente: elegir dirección. Después vienen las fichas de 4 vistas de Fórnix, Svapna y Baku en ese estilo.
+
+## Segunda tanda: dirección «cruda» (gótico oscuro y realista)
+Tras ver las referencias (Elden Ring, Bloodborne y una ciudad gótica nocturna), el estilo pasa a ser crudo: realismo oscuro, escala monumental, niebla, paleta apagada y cámara sobre el hombro.
+
+| Imagen | Escena |
+|---|---|
+| `05-crudo-calle.jpg` | Calle del Distrito del Té con la fábrica-catedral al fondo; el pan de oro se desprende de las fachadas |
+| `06-crudo-callejon-reloj.jpg` | El reloj de arena con el cuerpo momificado de Ashby; el farolero paralizado |
+| `07-crudo-panorama.jpg` | La ciudad desde los tejados: la Torre del Reloj, la catedral de cera y la Ópera |
+| `08-crudo-opera.jpg` | La Gran Ópera convertida en cuerpo: costillas, cuencas y el Coro de las Nueve |
