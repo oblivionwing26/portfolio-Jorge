@@ -1,0 +1,20 @@
+# Arte conceptual — primera tanda
+
+Generado con fal. Los prompts exactos de cada imagen están en `fal_manifest.jsonl`.
+
+## Ambiente (estilo ilustración pintada)
+| Imagen | Escena |
+|---|---|
+| `01-distrito-del-te.jpg` | La calle del Distrito del Té al atardecer |
+| `02-salon-de-svapna.jpg` | Interior de La Taza de Svapna |
+| `03-callejon-del-reloj.jpg` | El reloj de arena en el Callejón del Herbolario (la sombra del farolero es la de un anciano tumbado) |
+| `04-costa-blanca.jpg` | La realidad: salinas, mar de brea y poblado Velante |
+
+## Tres direcciones de estilo para elegir (la misma calle)
+| Opción | Imagen | Cómo es | Facilidad en 3D |
+|---|---|---|---|
+| A · Ilustración pintada | `01-distrito-del-te.jpg` | Dibujo 2D con contorno, como un libro ilustrado | Difícil: el juego es 3D |
+| B · Diorama 3D tierno | `01c-distrito-3d-google.jpg` | Personajes cabezones, formas redondas y gruesas, maqueta en miniatura | La más fácil: los generadores 3D bordan las formas sólidas y simples |
+| C · 3D cinematográfico | `01d-distrito-3d-openai.jpg` | Proporciones más reales, mucho detalle, cámara alta y ciudad profunda | La más ambiciosa: más modelos y más detalle por modelo |
+
+Pendiente: elegir dirección. Después vienen las fichas de 4 vistas de Fórnix, Svapna y Baku en ese estilo.
