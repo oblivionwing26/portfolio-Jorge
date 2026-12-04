@@ -47,7 +47,7 @@ Después de comparar precios y reseñas de diciembre de 2026, la recomendación 
 | Para qué | Librería | Notas |
 |---|---|---|
 | Motor 3D | `three` (r186) | Con `WebGPURenderer` (y WebGL2 como respaldo automático) |
-| Posprocesado (el *look* acogedor) | `postprocessing` (pmndrs) | Bloom suave para las farolas, viñeta, grano, gradación de color y profundidad de campo. Agrupa los efectos en una sola pasada, así que es rápido |
+| Posprocesado (el *look* acogedor) | El posprocesado propio de three.js para WebGPU (nodos TSL) | Bloom suave para las farolas, viñeta, grano, gradación de color, contorno de tinta y profundidad de campo. (La librería `postprocessing` de pmndrs solo funciona con WebGL, así que no la usamos) |
 | Colisiones y suelo | `three-mesh-bvh` | Para caminar por la ciudad y para los rayos de la lámpara sin motor de física. Suficiente para un juego sin combate |
 | Física (solo si hace falta) | `@dimforge/rapier3d-compat` | Para objetos que caen, telas o carruajes. Probablemente no haga falta al principio |
 | Diálogos y ramas | `inkjs` (lenguaje **Ink** de inkle) | Se escriben los diálogos como texto con decisiones y variables, en el editor gratuito **Inky**. Perfecto para una historia con cuatro finales |
