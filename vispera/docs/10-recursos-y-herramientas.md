@@ -6,11 +6,13 @@ El juego es **para navegador**, tiene que cargar rápido y debe funcionar en el 
 
 | Opción | Veredicto | Por qué |
 |---|---|---|
-| **three.js + Vite + TypeScript** | ✅ **Recomendado** | Es la web nativa: carga en segundos, pesa poco y funciona en el móvil. Ya lo conoces del portfolio. Es lo que usan los juegos de navegador de los enlaces que mandaste |
+| **three.js + Vite + TypeScript** | ✅ **Recomendado** | Es la web nativa: carga en segundos, pesa poco y funciona en el móvil. Ya lo conoces del portfolio. El santuario del gato de musgo de uno de los vídeos de referencia está hecho con three.js. Además, Claude puede compilarlo, ejecutarlo y hacerle capturas en la nube, sin tu PC |
 | Godot 4 (exportación web) | Alternativa válida | Tiene un editor visual cómodo y su exportación web funciona, pero solo con GDScript (C# no se exporta a web, al menos hasta donde llega mi información). Carga más lenta que three.js y requiere cabeceras especiales en el servidor para los hilos |
-| Unity (WebGL) | ❌ No compensa | Las compilaciones web pesan decenas de MB, cargan lentas y van mal en el móvil |
+| Unity 6 | ⚠️ Solo si renuncias al navegador | Los artículos de Kensei usan Unity 6 con su plugin oficial para agentes, y funciona muy bien. Pero el editor tiene que correr en tu PC (no en la nube), y la versión web de Unity sigue pesando decenas de MB y cargando lenta en el móvil. Para un juego de PC/Steam sería una buena opción; para navegador, no |
 | Unreal | ❌ No | Dejó de exportar a HTML5 hace años |
 | **Blender** | ✅ **Imprescindible** | No es un motor: es para modelar, texturizar y animar. Exporta en GLB, que three.js lee directamente |
+
+**Lo que sí copiamos de los artículos:** el flujo de recursos (fichas de referencia → generador 3D → Blender sin ventana con scripts de Python → GLB). No depende del motor: la última salida es un GLB, que three.js carga directamente.
 
 El portfolio carga three.js desde un CDN en un solo `index.html`. Para el juego conviene un proyecto con **npm + Vite + TypeScript**, para poder dividir el código en módulos, tener recarga instantánea y optimizar los recursos al compilar.
 
@@ -31,7 +33,7 @@ El portfolio carga three.js desde un CDN en un solo `index.html`. Para el juego 
 | Optimización de modelos | `@gltf-transform/cli` | Comprime los GLB (meshopt, Draco y texturas KTX2): de MB a KB |
 | Guardado | `localStorage` o IndexedDB (`idb-keyval`) | Sin servidor |
 
-**Cuando me pegues los posts de X** comparo esta lista con las librerías que mencionan y la ajusto.
+Los posts de X no mencionan librerías de código: hablan del flujo de recursos 3D (ver más abajo).
 
 ## Recursos gráficos y sonoros
 
@@ -48,9 +50,53 @@ El portfolio carga three.js desde un CDN en un solo `index.html`. Para el juego 
 - Fuentes tipográficas: **Google Fonts**, por ejemplo IM Fell English (victoriana) o Cormorant Garamond.
 
 ### Dirección de arte propuesta (para la *art bible*)
-- **Estilo:** *low poly* pintado a mano, como un diorama de porcelana. Luz de gas muy cálida y mucha niebla. Formas redondeadas y suaves.
+- **Referencias de los vídeos:** la isla flotante con el globo de diente de león (texturas pintadas a mano, nubes como pinceladas, contorno de tinta suave y cámara cenital en diagonal) y el santuario del gato de musgo hecho con three.js (sombreado *toon* con pocas bandas, verdes saturados, luz que se filtra, personajes pequeños y monumentos grandes). Las dos son exactamente el *comfy* que buscamos.
+- **Estilo:** sombreado *toon* pintado, con un contorno de tinta fino, como un diorama de porcelana. Luz de gas muy cálida y mucha niebla. Formas redondeadas y suaves.
+- **Cámara:** en tercera persona, alta y en diagonal, como en los dos vídeos. Así se ve mucho escenario, el jugador se siente pequeño y es más cómodo en el móvil.
 - **Personajes:** proporciones ligeramente estilizadas (cabezas un poco grandes, manos expresivas). Sin realismo, para que el horror sea sugerido y nunca desagradable.
 - **Dos materiales por cosa:** cada objeto importante necesita su versión «sueño» y su versión «real». Es la clave técnica de toda la producción.
+
+## Flujo de modelos 3D (adaptado de los artículos de Kensei)
+
+La regla de oro de los artículos: **código para lo que se mide con regla, generador para lo que hay que esculpir.** Blender se ejecuta sin ventana, con scripts de Python que escribe Claude, y no necesita ningún plugin.
+
+### Qué va por cada vía en Víspera
+
+| Vía | Coste | Recursos del juego |
+|---|---|---|
+| **Python en Blender** (gratis) | 0 € | Edificios victorianos (un generador `buildings.py` con fachadas, ventanas, tejados y chimeneas por parámetros), farolas, adoquines, la Torre del Reloj, el Puente de Varolio, el Palacio de Porcelana, las cunas de porcelana, tazas y teteras sencillas, muebles, el **reloj de arena** (es una forma de torno: se modela perfecta por código, y el cristal se resuelve en el *shader*), la lámpara de ángulo, los frascos del Archivo y las cabañas de la Costa |
+| **Generador 3D a partir de fichas** (≈ 0,20–0,60 $ por modelo) | ≈ 10–15 $ en total | Fórnix, Svapna (la del sueño y la real), Ínsula, Morrow, Vey, el Tálamo, Ignatius, Mrs. Bramble, Pip, Baku, la muñeca de porcelana de Ashby, Ashby dentro del reloj, las Polvaredas y los detalles orgánicos de la Ópera (costillas, nervios, tubos-tráquea) |
+| **Poly Haven y otros CC0** (gratis) | 0 € | Texturas, plantas, sillas, juegos de té, lámparas y relleno de escenario |
+
+### Los pasos
+
+1. **Fichas de referencia** (con fal, que ya está conectado, o con cualquier generador de imágenes): cada personaje en 4 vistas (frente, derecha, espalda e izquierda) en pose A, fondo blanco, luz uniforme y **las manos vacías**. La lámpara de Fórnix y la tetera de Svapna van en una ficha de objetos aparte; si no, el generador las suelda a la mano.
+2. **Generar el 3D desde 3 o 4 vistas, nunca desde una** (con una sola, el generador se inventa la espalda). Hay dos opciones:
+   - **Tripo API** (lo que usan los artículos): ≈ 0,60 $ por personaje con textura detallada. Necesita una clave de API de su web para desarrolladores.
+   - **fal**, ya conectado: ofrece modelos de imagen a 3D (entre ellos Tripo y Hunyuan3D) sin configurar nada más. Hay que comprobar el precio exacto de cada modelo antes de lanzar la tanda.
+3. **Aligerar** (Blender sin ventana, gratis): de ~2 millones de triángulos a ≈ 15.000–40.000 por personaje (en navegador conviene menos que en Unity), con el detalle cocido en un mapa de normales. El color se cuece como *emit*, no como *diffuse*.
+4. **Separar en partes y riggear** (gratis): etiquetar cabeza, torso, brazos, manos, piernas y ropa larga (abrigos y faldas victorianas, con huesos propios); esqueleto con nombres de Mixamo; pesos por reglas (el torso no se mueve con los huesos del brazo, la mano 100 % en su hueso). Prueba de poses midiendo el estiramiento.
+5. **Animar en código** (gratis): reposo, andar, servir té, levantar la lámpara, kanashibari (quedarse rígido), sentarse. Medir el deslizamiento de los pies y que el último fotograma coincida con el primero en los bucles.
+6. **Exportar a GLB** y comprimir con `gltf-transform` (meshopt + texturas KTX2) para que el navegador cargue rápido.
+7. **Mirar y medir:** cada paso termina con una captura y con números (alturas, distancias, triángulos). La mayoría de los errores se ven en los números, no en la imagen.
+
+### Lo especial de Víspera: dos versiones de cada cosa
+Los objetos y personajes importantes tienen **versión de sueño** y **versión real** (Svapna joven y anciana, la calle dorada y la calle en ruinas). Se generan como dos modelos con **el mismo esqueleto y las mismas proporciones**, para poder cambiar de uno a otro con un fundido del *shader* sin que el personaje «salte».
+
+### Dónde se ejecuta Blender
+- **En la nube, en esta sesión:** el contenedor no puede descargar Blender de blender.org, pero sí instalar **Blender como módulo de Python** (`pip install bpy`, versión 5.x). Con eso puedo ejecutar aquí mismo los scripts de limpieza, rig, animación y exportación, sin tu PC.
+- **En tu PC:** lo mismo, pero con la interfaz de Blender para que tú veas y retoques los modelos. Pasos 2 y 4 de la sección siguiente.
+
+### Herramientas de la lista de Kensei y si nos sirven
+
+| Herramienta | ¿La usamos? |
+|---|---|
+| Tripo Studio MCP / Tripo MCP / ComfyUI-Tripo | Solo si eliges Tripo y trabajas en tu PC. Desde la nube basta con la API |
+| TripoSR (código abierto, local) | No: da caras blandas y manos fundidas, y necesita GPU |
+| Blender MCP (el oficial de Blender Lab) | Opcional, para trabajar en tu PC con la ventana de Blender abierta |
+| QuadriFlow / Instant Meshes (retopología a quads) | Solo para personajes que se deformen mucho. Para el resto basta con *decimate* |
+| Robust Weight Transfer | Sí, si los pesos automáticos fallan con la ropa victoriana |
+| Dem Bones, Bone Widget, Principled Baker, Magic UV | No hacen falta: lo hacemos por script |
 
 ## Qué tienes que instalar en tu PC
 
@@ -122,16 +168,19 @@ Unity, Unreal, licencias de pago o una tarjeta gráfica potente: three.js funcio
 
 | Qué | Para qué | Cómo |
 |---|---|---|
-| **Texto o capturas de los 5 posts de X** | Ver las librerías y los juegos de ejemplo | Pégalos en el chat. x.com está bloqueado en este entorno y, aunque se permita, X no sirve el contenido sin JavaScript |
+| ~~Texto de los posts de X~~ | ✅ Recibido | — |
+| **Generador 3D: Tripo o fal** | Hacer los personajes | Con **fal** no hace falta nada (ya está conectado). Con **Tripo**, crea una clave en su web para desarrolladores y te pediré que la guardes en un formulario seguro: nunca la pegues en el chat |
 | **Un repositorio propio para el juego** (recomendado) | Separarlo del portfolio | Pídemelo y creo un repositorio privado `vispera` en tu cuenta de GitHub. Mientras tanto, todo está en la carpeta `vispera/` de este repositorio, sin tocar el portfolio |
 | Tu decisión sobre el estilo visual | Hacer el arte conceptual con fal | Elige entre las propuestas de la *art bible* cuando las tenga |
 | (Opcional) Blender conectado | Que yo modele directamente | Paso 4 de arriba |
 
 ## Plan de producción propuesto
 
-1. **Art bible y arte conceptual** (fal): fijar paleta, luz, materiales y personajes. 1 semana.
-2. **Rebanada vertical del Prólogo**: el Distrito del Té, el salón de Svapna, el callejón y el reloj con la mecánica de la lámpara y el envés. Es lo que demuestra si el juego funciona. 3–4 semanas.
-3. **Sistema de diálogos con Ink** y la libreta de casos.
-4. **Actos I y II**.
-5. **Actos III a V y los cuatro finales**.
-6. **Pulido, audio, accesibilidad y versión móvil**.
+0. **La página del juego** ([`GAME.md`](../GAME.md)): el juego en una página. Cada encargo a Claude empieza apuntando a ella, como recomiendan los artículos, para que nunca tenga que adivinar de qué va el juego. ✅ Hecha.
+1. **Art bible y arte conceptual** (fal): 3–4 imágenes de ambiente hasta fijar el estilo, y después las fichas de 4 vistas de Fórnix, Svapna y Baku. 1 semana.
+2. **Primeros modelos:** el Distrito del Té por código (edificios, farolas y el reloj de arena) y Fórnix, Svapna y Baku desde sus fichas.
+3. **Rebanada vertical del Prólogo**: el Distrito del Té, el salón de Svapna, el callejón y el reloj con la mecánica de la lámpara y el envés. Es lo que demuestra si el juego funciona. 3–4 semanas.
+4. **Sistema de diálogos con Ink** y la libreta de casos.
+5. **Actos I y II**.
+6. **Actos III a V y los cuatro finales**.
+7. **Pulido, audio, accesibilidad y versión móvil**.

@@ -22,6 +22,7 @@ Esta carpeta es independiente del portfolio (el «Valle de los Cerezos» de la r
 | [09 · Glosario y fuentes reales](docs/09-glosario-y-fuentes.md) | Qué es inventado y qué viene de mitos y neurociencia reales |
 | [10 · Recursos, herramientas e instalación](docs/10-recursos-y-herramientas.md) | Tecnología, librerías, qué instalar en el PC y cómo |
 | [Ideas originales](docs/00-ideas-originales.txt) | Las notas de partida, sin modificar |
+| [GAME.md](GAME.md) | El juego en una página: el encargo base para cualquier sesión de trabajo |
 
 ## En una frase
 
