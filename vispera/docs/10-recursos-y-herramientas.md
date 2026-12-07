@@ -1,17 +1,17 @@
 # 10 · Recursos, herramientas e instalación
 
-## Decisión de motor: Unreal Engine 5.8, juego para PC
+## Decisión de motor: Unreal Engine 5.9, para PC
 
 *(Diciembre de 2026. Sustituye a la decisión anterior de usar three.js en el navegador, que se tomó cuando la dirección de arte era tierna y estilizada.)*
 
 **Actualización:** la dirección de arte final es estilizada (formas a lo Zelda con temática de Bloodborne), no realista. Unreal sigue siendo una buena elección: la luz (Lumen y MegaLights), la niebla volumétrica y los materiales con cel-shading dan un resultado de gran calidad, y el editor con Unreal MCP agiliza mucho el trabajo. Con un estilo estilizado, three.js en el navegador vuelve a ser viable, pero con menos calidad de luz y niebla; seguimos con Unreal salvo que quieras priorizar jugar con un enlace.
 
 Motivos originales para elegir Unreal:
-- **Iluminación y escala:** Lumen (iluminación global en tiempo real) y Nanite (millones de polígonos de arquitectura detallada sin hacer versiones de menor detalle a mano). La 5.8 añade un Lumen más ligero para 60 fps y MegaLights para muchas luces a la vez, justo lo que pide una ciudad con miles de farolas de gas.
+- **Iluminación y escala:** Lumen (iluminación global en tiempo real) y Nanite (millones de polígonos de arquitectura detallada sin hacer versiones de menor detalle a mano). Desde la 5.8 hay un Lumen más ligero para 60 fps y MegaLights para muchas luces a la vez, justo lo que pide una ciudad con miles de farolas de gas.
 - **Recursos gratuitos:** la biblioteca completa de **Quixel Megascans** (unos 23.000 escaneos de piedra, adoquines, ruinas, escombros y vegetación) vuelve a ser gratuita en Fab desde noviembre de 2026, y su licencia permite usarla en cualquier motor. Para la exploración, el **Game Animation Sample** de Epic es gratuito e incluye cientos de animaciones de movimiento con *motion matching*.
-- **Trabajo con Claude:** la 5.8 incluye **Unreal MCP**, un plugin oficial (todavía experimental) que deja que Claude Code controle el editor: crear actores, montar escenas, ejecutar Python, hacer capturas.
+- **Trabajo con Claude:** desde la 5.8 se incluye **Unreal MCP**, un plugin oficial (todavía experimental) que deja que Claude Code controle el editor: crear actores, montar escenas, ejecutar Python, hacer capturas.
 - **Licencia:** gratuita para desarrollar. Epic cobra regalías solo a partir de cierta facturación bruta del juego (el umbral actual está en los términos de su web).
-- **Unreal Engine 6** está anunciado, con acceso anticipado previsto para finales de 2027. Empezamos en la 5.8 y decidiremos más adelante si migrar.
+- **Unreal Engine 6** está anunciado, con acceso anticipado previsto para finales de 2027. Trabajamos en la 5.9 y decidiremos más adelante si migrar.
 
 **Lo que cambia respecto al navegador:** el juego se descarga e instala (en Steam o en itch.io), no se juega con un enlace. Se desarrolla en tu PC.
 
@@ -35,7 +35,7 @@ Windows 11, procesador de 4 núcleos o más, **32 GB de RAM**, tarjeta gráfica 
 
 ### Pasos (en orden)
 
-**1. Epic Games Launcher y Unreal Engine 5.8.** Descarga el lanzador desde https://www.unrealengine.com/download, inicia sesión, entra en la pestaña **Unreal Engine → Biblioteca**, pulsa **+** e instala la **5.8** (la versión más reciente).
+**1. Epic Games Launcher y Unreal Engine 5.9.** Descarga el lanzador desde https://www.unrealengine.com/download, inicia sesión, entra en la pestaña **Unreal Engine → Biblioteca**, pulsa **+** e instala la **5.9** (la que ya tienes).
 
 **2. Visual Studio 2022** (versión 17.14), necesario para el código C++ del proyecto. Instala la Community, que es gratuita, y en el instalador marca las cargas de trabajo **«Desarrollo de juegos con C++»** y **«Desarrollo para el escritorio con C++»**. En PowerShell:
 
@@ -107,7 +107,7 @@ Higgsfield (vídeo) queda para el tráiler, al final del proyecto.
 
 0. **La página del juego** ([`GAME.md`](../GAME.md)). ✅
 1. **Arte conceptual:** primera tanda (estilo tierno) y segunda (estilo crudo, el elegido). ✅ Siguiente: fichas de 4 vistas de los personajes, empezando por Fórnix.
-2. **Instalación en tu PC** (pasos de arriba) y **proyecto base** de Unreal 5.8 (plantilla en tercera persona) en Git con LFS.
+2. **Instalación en tu PC** (pasos de arriba) y **proyecto base** de Unreal 5.9 (plantilla en tercera persona) en Git con LFS.
 3. **Rebanada vertical del Prólogo:** la calle del Distrito del Té, el Callejón del Herbolario y el salón de Svapna; movimiento con cámara sobre el hombro; la lámpara; la inspección del reloj y su envés; Ignatius y su kanashibari; la campana de las cinco.
 4. **Diálogos con Ink** y la libreta de casos.
 5. **Actos I y II.**

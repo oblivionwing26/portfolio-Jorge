@@ -1,6 +1,8 @@
+> **En pausa.** El encargo actual es diseñar el mundo: ver [MUNDO.md](MUNDO.md).
+
 # VÍSPERA — el juego en una página
 
-**Qué es.** Aventura de investigación y exploración en 3D para PC, hecha en **Unreal Engine 5.8**, en tercera persona con cámara sobre el hombro. Sin combate por ahora (llegará en una fase posterior). Estética: **formas de aventura estilizada a lo Zelda moderno** (formas grandes y limpias, cel-shading suave, proporciones algo de juguete, cielos pintados) **con el mundo, los personajes y la crueldad de Bloodborne**: ciudad victoriana gótica, niebla, farolas de gas, oro deslustrado que se desprende y deja ver óxido. La única calidez está en los refugios: el té.
+**Qué es.** Aventura de investigación y exploración en 3D para PC, hecha en **Unreal Engine 5.9**, en tercera persona con cámara sobre el hombro. Sin combate por ahora (llegará en una fase posterior). Estética: **formas de aventura estilizada a lo Zelda moderno** (formas grandes y limpias, cel-shading suave, proporciones algo de juguete, cielos pintados) **con el mundo, los personajes y la crueldad de Bloodborne**: ciudad victoriana gótica, niebla, farolas de gas, oro deslustrado que se desprende y deja ver óxido. La única calidez está en los refugios: el té.
 
 **Premisa.** La ciudad de Æthermoor lleva 63 años reviviendo la misma tarde: es un sueño pintado sobre unas ruinas. Fórnix, un investigador hecho de arena de reloj, investiga un reloj de arena de oro de 80 kg que, visto desde atrás, tiene un cuerpo momificado dentro.
 

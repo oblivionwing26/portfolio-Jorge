@@ -3,9 +3,11 @@
 > *«Soy hija de la Tierra y del Cielo estrellado. Tengo sed y me muero: dadme a beber del agua fría que mana del lago de la Memoria.»*
 > — Laminilla órfica de Petelia (s. IV a. C.)
 
-Juego en 3D para PC (Unreal Engine 5) con **las formas de una aventura estilizada a lo Zelda y el mundo cruel y gótico de Bloodborne**, sin combate por ahora: un misterio victoriano de farolas de gas, salones de té, ópera y porcelana en una ciudad que, sin saberlo, lleva sesenta y tres años soñando el mismo atardecer.
+**Un mundo megarrealista, oscuro y ominoso en Unreal Engine 5.9**, que se recorre con una cápsula: una región entera en ruina (un campo sacroníveo, un valle de adormideras, un mar de polvo con catedrales enterradas, una ciénaga de óxido y una costa de sal junto a un mar de brea) y, en lo alto de una columna de roca, la única ciudad intacta, dominada por un sueño que lleva sesenta y tres años repitiendo el mismo atardecer. Ver **[MUNDO.md](MUNDO.md)**.
 
-![La calle del Distrito del Té](arte/concepto/13-estilizado-calle-openai.jpg)
+![Mapa plantilla del mundo](arte/mapa/03-mapa-plantilla.jpg)
+
+La historia de `docs/` es la base del mundo. El juego completo (`GAME.md`) queda en pausa.
 
 Esta carpeta es independiente del portfolio (el «Valle de los Cerezos» de la raíz del repositorio no se toca).
 
@@ -24,7 +26,8 @@ Esta carpeta es independiente del portfolio (el «Valle de los Cerezos» de la r
 | [09 · Glosario y fuentes reales](docs/09-glosario-y-fuentes.md) | Qué es inventado y qué viene de mitos y neurociencia reales |
 | [10 · Recursos, herramientas e instalación](docs/10-recursos-y-herramientas.md) | Tecnología, librerías, qué instalar en el PC y cómo |
 | [Ideas originales](docs/00-ideas-originales.txt) | Las notas de partida, sin modificar |
-| [GAME.md](GAME.md) | El juego en una página: el encargo base para cualquier sesión de trabajo |
+| [MUNDO.md](MUNDO.md) | **El encargo actual:** el mundo, sus regiones, escalas, alturas y cómo se construye en Unreal |
+| [GAME.md](GAME.md) | El juego en una página (en pausa) |
 
 ## En una frase
 
