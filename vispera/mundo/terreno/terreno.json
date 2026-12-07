@@ -1,0 +1,85 @@
+{
+  "fichero": "altura_4033.png",
+  "lado_px": 4033,
+  "lado_km": 8.0,
+  "escala": {
+    "X": 198.4127,
+    "Y": 198.4127,
+    "Z": 500.0
+  },
+  "posicion_cm": {
+    "X": -400000.0,
+    "Y": -400000.0,
+    "Z": 78000.0
+  },
+  "altura_min_m": -433.7511901855469,
+  "altura_max_m": 1993.3184814453125,
+  "lugares_km": {
+    "ciudad": [
+      4.0,
+      3.9
+    ],
+    "pozo_nueve": [
+      6.3,
+      6.1
+    ],
+    "pilar_fortaleza": [
+      1.3,
+      4.7
+    ],
+    "arbol_seco": [
+      1.0,
+      3.0
+    ],
+    "puente_varolio": {
+      "desde_meseta": [
+        4.585,
+        4.365
+      ],
+      "hasta_cresta": [
+        5.55,
+        5.0
+      ]
+    },
+    "lago_helado": [
+      4.3,
+      0.9
+    ],
+    "poblado_velante": [
+      2.6,
+      7.0
+    ],
+    "cipres_blanco": [
+      3.1,
+      6.85
+    ],
+    "catedrales": [
+      [
+        6.5,
+        2.8
+      ],
+      [
+        7.0,
+        3.6
+      ],
+      [
+        6.1,
+        4.3
+      ]
+    ],
+    "ermitas": [
+      [
+        3.2,
+        1.0
+      ],
+      [
+        5.2,
+        1.3
+      ],
+      [
+        2.6,
+        1.6
+      ]
+    ]
+  }
+}

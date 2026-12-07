@@ -11,19 +11,21 @@
 - `arte/mapa/01-mapa-boceto-openai.jpg`: variante más oscura, como referencia de tono.
 - `arte/mapa/02-vista-aerea-openai.jpg`: vista aérea de ambiente (escala, verticalidad, contraste ciudad/ruina).
 
-El boceto es oblicuo y no tiene escala exacta. Las medidas de abajo mandan; el siguiente paso es convertirlas en un mapa de alturas.
+El boceto es oblicuo y no tiene escala exacta. Las medidas de abajo mandan. **La vista aérea es la referencia visual principal**: el encuadre, la luz y el contraste que buscamos.
+
+El terreno ya está generado a partir de estas medidas: ver [mundo/terreno/](mundo/terreno/README.md).
 
 ---
 
 ## Escala y alturas
 
-- **Tamaño:** terreno de **8 × 8 km** (mapa de alturas de 8129 × 8129, 1 m por píxel) con World Partition. Fuera de ese cuadrado, montañas de fondo como mallas lejanas.
+- **Tamaño:** terreno de **8 × 8 km** (mapa de alturas de 4033 × 4033, 2 m por píxel; se puede subir a 8129 × 8129, 1 m por píxel) con World Partition. Fuera de ese cuadrado, montañas de fondo como mallas lejanas.
 - **Cota 0:** el mar de brea. Todas las alturas son sobre ese nivel.
-- **Verticalidad:** el mundo va de −400 m (fondo del Pozo Nueve) a 1100 m (Campo Sacroníveo), con la Torre del Reloj llegando a 800 m. Casi 1,5 km de desnivel visible.
+- **Verticalidad:** el mundo va de −430 m (fondo del Pozo Nueve) a 1100 m en el Campo Sacroníveo y casi 2000 m en las cumbres del borde. La Torre del Reloj llega a 1000 m. Más de 2 km de desnivel visible.
 
 | # | Región | Posición | Altura | Qué la hace espectacular |
 |---|---|---|---|---|
-| I | **La Ciudad de la Víspera** | Centro | Meseta a 450 m; Torre del Reloj hasta 800 m | Una ciudad gótica victoriana entera sobre una columna de roca aislada, con acantilados verticales de 400 m. La única luz cálida del mundo. |
+| I | **La Ciudad de la Víspera** | Centro | Meseta a 650 m; Torre del Reloj hasta 1000 m | Una ciudad gótica victoriana entera sobre una columna de roca aislada, con acantilados verticales de 600 m. La única luz cálida del mundo. |
 | II | **El Campo Sacroníveo** | Norte | Meseta de 900 a 1100 m | Altiplano blanco sobre paredes de 500 m, lago helado, ermitas en ruina, un acueducto que baja en escalones hasta la ciudad. Cascadas congeladas en el borde. |
 | III | **El Valle de las Adormideras** | Oeste | Valle de 120 a 200 m | Un mar rojo de adormideras bajo el cielo gris. Un árbol muerto gigante de 200 m que se ve desde todo el mapa. La Fortaleza del Anillo sobre un pilar de roca de 300 m. |
 | IV | **El Mar de Polvo** | Este | Dunas de 150 a 300 m | Catedrales góticas de hasta 180 m enterradas en dunas grises y ocres. Tormentas de polvo. Aquí viven las Polvaredas. |
@@ -32,7 +34,7 @@ El boceto es oblicuo y no tiene escala exacta. Las medidas de abajo mandan; el s
 | VII | **La Garganta** | Rodea la ciudad | Fondo a 20 m | El abismo que aísla la meseta. Niebla densa en el fondo; desde abajo la ciudad no se ve, solo un resplandor. |
 
 ### Los pasos entre regiones
-- **Puente de Varolio:** 1,2 km de arcos de piedra que cruzan la Garganta, desde la **Puerta de Marfil** (borde este de la meseta, 450 m) hasta la Cresta de Varolio (400 m). Desde allí, un camino en zigzag baja a la Ciénaga y a la **Puerta de Cuerno**, envuelta en niebla.
+- **Puente de Varolio:** 1,2 km de arcos de piedra que cruzan la Garganta, desde la **Puerta de Marfil** (borde este de la meseta, 650 m) hasta la Cresta de Varolio (560 m). Desde allí, un camino en zigzag baja a la Ciénaga y a la **Puerta de Cuerno**, envuelta en niebla.
 - **Acueducto roto:** une el Campo Sacroníveo con la ciudad. Tramos caídos; el agua de Mnemósine ya no llega (la desviaron hacia las destilerías).
 - **Camino de tablones de los Velantes:** cruza la Ciénaga hasta la Costa Blanca.
 - **Sendas del valle:** el Valle de las Adormideras baja hacia las salinas por el oeste.
@@ -70,8 +72,8 @@ El boceto es oblicuo y no tiene escala exacta. Las medidas de abajo mandan; el s
 
 ## Plan
 
-1. **Ahora:** aprobar este mapa (o cambiar regiones).
-2. **Mapa de alturas:** convertir la plantilla en un heightmap de 8129 × 8129 a 16 bits, con erosión, más máscaras por región (nieve, adormideras, polvo, óxido, sal). Lo hago aquí y lo subo al repositorio.
+1. ~~Aprobar el mapa.~~ Hecho.
+2. ~~**Mapa de alturas**~~ Hecho: 4033 × 4033 a 16 bits con erosión y nueve capas de material, en `mundo/terreno/`. El generador (`tools/mundo/generar_terreno.py`) puede sacarlo a 8129 × 8129 cuando el PC lo aguante.
 3. **Bloqueo en Unreal:** importar el terreno, colocar formas grises para la ciudad, el puente, las catedrales y el árbol, y la cápsula. Comprobar la escala recorriéndolo.
 4. **Región por región:** materiales, Megascans y PCG. Primero la Ciudad y la Garganta, porque son el contraste que define el mundo.
 5. **Luz y atmósfera final** y una cámara cinemática que recorra el mundo (Sequencer) para un vídeo.
