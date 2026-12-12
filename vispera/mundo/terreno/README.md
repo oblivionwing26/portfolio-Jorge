@@ -32,7 +32,7 @@ Cota 0 = mar de brea. Fondo del Pozo Nueve: −430 m. Garganta: 20 m. Meseta de 
 | `ciudad` | Lo alto de la meseta |
 | `paramo` | Tierra muerta y hierba seca: lo que no es de ninguna región |
 
-## Importarlo en Unreal Engine 5.9
+## Importarlo en Unreal Engine 5.8.4
 
 1. Crea el nivel con la plantilla **Open World** (ya trae World Partition), o usa uno vacío y activa World Partition.
 2. Borra el terreno de ejemplo. Entra en el modo **Landscape** (Shift+2) → **Manage** → **New** → **Import from File** y elige `altura_4033.png`.

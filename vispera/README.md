@@ -3,7 +3,7 @@
 > *«Soy hija de la Tierra y del Cielo estrellado. Tengo sed y me muero: dadme a beber del agua fría que mana del lago de la Memoria.»*
 > — Laminilla órfica de Petelia (s. IV a. C.)
 
-**Un mundo megarrealista, oscuro y ominoso en Unreal Engine 5.9**, que se recorre con una cápsula: una región entera en ruina (un campo sacroníveo, un valle de adormideras, un mar de polvo con catedrales enterradas, una ciénaga de óxido y una costa de sal junto a un mar de brea) y, en lo alto de una columna de roca, la única ciudad intacta, dominada por un sueño que lleva sesenta y tres años repitiendo el mismo atardecer. Ver **[MUNDO.md](MUNDO.md)**.
+**Un mundo megarrealista, oscuro y ominoso en Unreal Engine 5.8.4**, que se recorre con una cápsula: una región entera en ruina (un campo sacroníveo, un valle de adormideras, un mar de polvo con catedrales enterradas, una ciénaga de óxido y una costa de sal junto a un mar de brea) y, en lo alto de una columna de roca, la única ciudad intacta, dominada por un sueño que lleva sesenta y tres años repitiendo el mismo atardecer. Ver **[MUNDO.md](MUNDO.md)**.
 
 ![Mapa plantilla del mundo](arte/mapa/03-mapa-plantilla.jpg)
 
@@ -26,6 +26,7 @@ Esta carpeta es independiente del portfolio (el «Valle de los Cerezos» de la r
 | [09 · Glosario y fuentes reales](docs/09-glosario-y-fuentes.md) | Qué es inventado y qué viene de mitos y neurociencia reales |
 | [10 · Recursos, herramientas e instalación](docs/10-recursos-y-herramientas.md) | Tecnología, librerías, qué instalar en el PC y cómo |
 | [Ideas originales](docs/00-ideas-originales.txt) | Las notas de partida, sin modificar |
+| [PASOS-PC.md](PASOS-PC.md) | **Qué hacer en tu PC para continuar:** Git, proyecto de Unreal 5.8.4, MCP y Claude Code local |
 | [MUNDO.md](MUNDO.md) | **El encargo actual:** el mundo, sus regiones, escalas, alturas y cómo se construye en Unreal |
 | [GAME.md](GAME.md) | El juego en una página (en pausa) |
 

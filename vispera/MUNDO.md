@@ -1,6 +1,6 @@
 # Víspera · El Mundo
 
-**Qué es ahora.** Ya no hacemos un juego completo: **diseñamos un mundo** en **Unreal Engine 5.9**, megarrealista, oscuro y ominoso, que se puede recorrer con una **cápsula** (un personaje mínimo que camina, o una cámara libre que vuela). La historia de `docs/` sigue siendo la base: explica qué es cada lugar y por qué está como está. `GAME.md` queda en pausa.
+**Qué es ahora.** Ya no hacemos un juego completo: **diseñamos un mundo** en **Unreal Engine 5.8.4**, megarrealista, oscuro y ominoso, que se puede recorrer con una **cápsula** (un personaje mínimo que camina, o una cámara libre que vuela). La historia de `docs/` sigue siendo la base: explica qué es cada lugar y por qué está como está. `GAME.md` queda en pausa.
 
 **La regla visual que lo ordena todo.** Toda la región está en ruina, salvo **la Ciudad de la Víspera**, que está dominada por el sueño. Fuera hay cielo gris pardo, polvo, óxido, nieve sucia y silencio. Dentro del velo hay un atardecer dorado eterno, farolas encendidas, ventanas con luz y edificios intactos. Desde cualquier punto del mundo, la ciudad se ve en lo alto como un espejismo dorado que no pertenece a lo que la rodea.
 
@@ -51,7 +51,7 @@ El terreno ya está generado a partir de estas medidas: ver [mundo/terreno/](mun
 
 ---
 
-## Cómo se consigue el realismo en Unreal 5.9
+## Cómo se consigue el realismo en Unreal 5.8.4
 
 | Necesidad | Herramienta |
 |---|---|
