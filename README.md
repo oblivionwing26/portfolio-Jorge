@@ -106,10 +106,19 @@ npx playwright install chromium
 node tools/shoot.mjs prueba 1280 720 '[["wait",20000],["shot","inicio"],["eval","window.__valle.goView(11,true)"],["wait",15000],["shot","cielo"]]'
 ```
 
+## Animación: Noche de cacería
+
+`animaciones/bloodborne.html` es una pieza aparte: un homenaje no oficial a Bloodborne de unos tres minutos en bucle, pintado en WebGL solo con puntos y líneas. Tiene trece escenas encadenadas (la sangre, el Sueño del Cazador, Yharnam, el cazador, la plaga de las bestias, la espada de luz de luna, la torre del reloj, el primer cazador, la luna de sangre, lo arcano, la Pesadilla, la Presencia de la Luna y el amanecer) y sonido ambiente generado por código.
+
+- Ratón: mover la cámara · clic: salpicar sangre · ← →: cambiar de escena · espacio: pausa · M: sonido.
+- `?act=N` empieza en la escena N (0–12); `&still` congela el tiempo para hacer capturas.
+- Es un solo archivo sin dependencias (la fuente viene de Google Fonts). Se abre directamente en el navegador.
+
 ## Estructura
 
 ```
 index.html          La escena completa (HTML, CSS y JavaScript)
+animaciones/        Animaciones aparte (bloodborne.html)
 docs/MAPA.md        Zonas, coordenadas, conectividad y API
 docs/capturas/      Capturas reales del renderizado
 assets/tex/         Texturas WebP (≈1,3 MB) y assets/CREDITOS.md
