@@ -46,6 +46,12 @@ Las imágenes y el vídeo están en `animaciones/referencias/`. Esa carpeta **no
 | 39-presencia-lunar | Presencia de la Luna en un campo de flores blancas, luna roja detrás. | XV Presencia (tipo A) |
 | 40-presencia-lunar-2 | Presencia de cuerpo entero, cola-tentáculos, rayos de luz, luna. | XV Presencia (tipo A) |
 | 41-anciano-silla-ruedas | El anciano dormido en una silla de ruedas tallada, con sombrero, bufanda roja y bastón. | XVI Amanecer (tipo A) |
+| 42-ludwig-espada | Portador bestial con la espada: hoja ancha y recta verde-azulada con grabados orgánicos, guarda de hierro oscuro, empuñadura larga. | VI Espada (la hoja) |
+| 43-arena-columnas | Sala subterránea: columnas enormes con basas octogonales y velas, bóveda de crucería, montones de cadáveres, suelo de sangre, escalinata al fondo. | VI Espada (la arena) |
+| 44-arena-plano | Plano cenital de la arena: 5 columnas por lado, escalinata central al fondo, nivel alto con 2 columnas, cadáveres en los bordes, la espada en el muro del fondo. | VI Espada (distribución) |
+| 45-arena-juego | Vista desde la entrada hacia la escalinata, suelo rojo y niebla. | VI Espada (encuadre) |
+| 46-espada-luz-ataque | La hoja desprendiendo luz y partículas turquesa. | VI Espada (efecto) |
+| 47-ludwig-bestia | El portador como bestia (no se usará en la escena). | — |
 
 ## Notas para rehacer escenas
 

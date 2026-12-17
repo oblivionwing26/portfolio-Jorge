@@ -171,13 +171,14 @@ function model(name,o){const A=ASSET[name];if(!A)return;const pa0=PA,s=o.s,pos=o
     if(o.cloth){const w=cl((o.cloth[1]-y)/(o.cloth[1]-o.cloth[0]))*cl((y-.08)/.06);GR=w>0?2:g0;PA=w*w*(o.cloth[2]||1)}
     let col=[A.c[j]/255*g,A.c[j+1]/255*g,A.c[j+2]/255*g];if(o.tint)col=o.tint(col,[A.p[j],y,A.p[j+2]]);
     const lit=!o.nolit&&col[0]>.5&&col[0]>col[1]*1.15&&col[1]>col[2]*1.15,lp=[A.p[j]*th,y,A.p[j+2]*th];
-    if(o.light){const Lt=o.light,w=X(lp),nw=XN([A.nn[j],A.nn[j+1],A.nn[j+2]]),dx=Lt.p[0]-w[0],dy=Lt.p[1]-w[1],dz=Lt.p[2]-w[2],d=Math.hypot(dx,dy,dz)+1e-4,
-      lam=Math.max(0,(nw[0]*dx+nw[1]*dy+nw[2]*dz)/d),att=Lt.i/(1+(d/Lt.r)*(d/Lt.r)),k=att*(.2+.8*lam);
-      pt(lp,lit?sc(col,1.2+att):[col[0]*(Lt.a+k*Lt.c[0]),col[1]*(Lt.a+k*Lt.c[1]),col[2]*(Lt.a+k*Lt.c[2])],sz*(.8+R()*.4))}
+    if(o.light){const LL=Array.isArray(o.light)?o.light:[o.light],w=X(lp),nw=XN([A.nn[j],A.nn[j+1],A.nn[j+2]]);let r0=LL[0].a,g0_=LL[0].a,b0_=LL[0].a,at=0;
+      for(const Lt of LL){const dx=Lt.p[0]-w[0],dy=Lt.p[1]-w[1],dz=Lt.p[2]-w[2],d=Math.hypot(dx,dy,dz)+1e-4,lam=Math.max(0,(nw[0]*dx+nw[1]*dy+nw[2]*dz)/d),att=Lt.i/(1+(d/Lt.r)*(d/Lt.r)),k=att*(.2+.8*lam);
+        r0+=k*Lt.c[0];g0_+=k*Lt.c[1];b0_+=k*Lt.c[2];at+=att}
+      pt(lp,lit?sc(col,1.2+at):[col[0]*r0,col[1]*g0_,col[2]*b0_],sz*(.8+R()*.4))}
     else pt(lp,lit?sc(col,1.5):shade(col,[A.nn[j],A.nn[j+1],A.nn[j+2]],amb),sz*(.8+R()*.4))}
   if(A.e&&o.edge!==false){const ec=o.edge||[.62,.58,.54],ea=o.ea??.16,kp=(o.ke??1)*Math.min(1,Q*1.2);GR=g0;PA=pa0;
     for(let i=0;i<A.ne;i++){if(kp<1&&R()>kp)continue;const j=i*6;if(A.e[j+2]<zc&&A.e[j+5]<zc)continue;const p1=[A.e[j]*th,A.e[j+1],A.e[j+2]*th],p2=[A.e[j+3]*th,A.e[j+4],A.e[j+5]*th];let ak=1;
-      if(o.light){const Lt=o.light,w=X(p1),d=Math.hypot(Lt.p[0]-w[0],Lt.p[1]-w[1],Lt.p[2]-w[2]);ak=Lt.a*1.5+Lt.i/(1+(d/Lt.r)*(d/Lt.r))}
+      if(o.light){const LL=Array.isArray(o.light)?o.light:[o.light],w=X(p1);ak=LL[0].a*1.5;for(const Lt of LL){const d=Math.hypot(Lt.p[0]-w[0],Lt.p[1]-w[1],Lt.p[2]-w[2]);ak+=Lt.i/(1+(d/Lt.r)*(d/Lt.r))}}
       ln(p1,p2,ec,ea*ak*(.7+R()*.6))}}
   TF=null;BF=null;GR=g0;PA=0}
 
@@ -382,44 +383,63 @@ const ACTS=[
     const hp=add([x,-1,z],sc(rotY([0,.72,.3],yw+Math.PI),s1));eyes(hp[0],hp[1],hp[2],yw,s1)}
   a.piv=add(C,[0,1.4,0]);B=0;RIM=[.05,.05,.07]}},
 
-{n:'VI',title:'La espada de luz de luna',sub:'Una luz pálida en la oscuridad.',dur:17,needs:['espada','altar','arbol','ruina','estatua','cazador'],
- cam:{yaw:.03,sw:.12,p:.1,d:3.5,f:1.7,y:-.35,push:1,rp:.05},sky:{top:[0,.006,.01],bot:[.015,.05,.06]},glow:{p:[0,1.2,4.2],r:1.4,c:[.18,.5,.48]},
- fog:{c:[.01,.035,.04],k:.05},wx:{v:[0,.12,0],c:[.55,1,.92],tu:.2,la:0,pa:.8,ps:2.4},wind:.05,ground:-1,tent:0,
+{n:'VI',title:'La espada de luz de luna',sub:'Una luz pálida en la oscuridad.',dur:17,needs:['espada2','columna','muro','cadaveres','altar','cazador'],
+ cam:{yaw:.02,sw:.1,p:.13,d:4.4,f:1.45,y:-.2,push:1.6,rp:.03},sky:{top:[.004,.006,.008],bot:[.02,.02,.025]},glow:{p:[0,4,37],r:3,c:[.15,.5,.45]},
+ fog:{c:[.03,.03,.035],k:.035},wx:{v:[.02,.06,0],c:[.6,.85,.82],tu:.2,la:0,pa:.55,ps:2},wind:0,ground:-1,tent:0,
  snd:{f:73.4,dg:.035,nf:1200,ng:.012,bell:.1},
- build(a){const SB=[0,-1,4.2],AS=1.1,top=-1+AS*.98,SW=3.3,SP=[SB[0],top-SW*.12,SB[2]],face=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z)-Math.PI;
-  // la única luz: la hoja, y un hilo de luna desde arriba
-  const LS={p:[SB[0],top+SW*.3,SB[2]-.1],c:[.42,1,.9],i:2.6,r:2.3,a:.03},att=p=>{const d=Math.hypot(p[0]-LS.p[0],p[1]-LS.p[1],p[2]-LS.p[2]);return LS.i/(1+(d/LS.r)*(d/LS.r))};
-  const fl=(c,p)=>{const k=att(p);return[c[0]*(LS.a+k*LS.c[0]),c[1]*(LS.a+k*LS.c[1]),c[2]*(LS.a+k*LS.c[2])]};
-  RIM=[0,0,0];a.piv=SB;
-  GR=26;moon([9,21,46],3.2,[.92,1,.98],16000,{sz:5,gs:80});B=1;gp([9,21,45.9],[.5,.8,.8],300,.06);B=0;GR=0;
-  // claro del bosque: hierba, musgo y niebla baja
-  BF=byZ(0,1.5,-1.5,14,.5);
-  ground(70000,[-9,9,-1.5,16],()=>-1,p=>fl(mix([.12,.16,.15],[.26,.32,.3],R()),p),1.9);
-  {const g0=GR;GR=1;for(let i=0;i<N(9000);i++){const x=rr(-7,7),z=rr(-.5,13),p=[x,-1,z],k=Math.min(1,att(p));ln(p,add(p,[rr(-.03,.03),rr(.04,.14),rr(-.03,.03)]),mix([.06,.12,.11],[.5,1,.9],k),.08+.25*k)}GR=g0}
-  for(let i=0;i<N(4000);i++){const an=R()*TAU,q=Math.sqrt(R())*2.4,p=[SB[0]+Math.cos(an)*q,-.997,SB[2]+Math.sin(an)*q];pt(p,sc([.5,1,.9],Math.min(1,att(p)*.45)),1.8,1)}
-  // ruinas de una capilla al fondo y a los lados
-  model('ruina',{pos:[0,-1,10.5],s:6.2,yaw:0,front:.6,n:200000,b0:.4,bs:2,gain:1.4,sz:2,ea:.2,ke:.8,edge:[.5,.95,.88],light:{...LS,i:LS.i*2.4,r:LS.r*2.6}});
-  model('ruina',{pos:[-6.8,-1,8],s:5.2,yaw:face(-6.8,8,0,4),front:.6,n:110000,b0:.6,bs:2,gain:1.4,sz:2.1,ea:.16,ke:.6,edge:[.5,.95,.88],light:{...LS,i:LS.i*2.4,r:LS.r*2.6}});
-  model('ruina',{pos:[7,-1,8.6],s:5.6,yaw:face(7,8.6,0,4),front:.6,n:110000,b0:.7,bs:2,gain:1.4,sz:2.1,ea:.16,ke:.6,edge:[.5,.95,.88],light:{...LS,i:LS.i*2.4,r:LS.r*2.6}});
-  // árboles muertos alrededor del claro
-  for(const[x,z,h,yw]of[[-3.6,6.6,6.2,.4],[3.9,5.2,5.6,2.1],[-5.4,2.8,6.8,1.2],[5.6,2.4,6.4,-.8],[-2.4,12,7,2.6],[2.8,12.6,6.6,-2],[-8,11,7.4,.9],[8.4,12,7,1.7]])
-    model('arbol',{pos:[x,-1,z],s:h,yaw:yw,n:Math.round(lerp(110000,60000,cl((z-2)/10))),b0:.6,bs:2.5,gain:1,sz:1.9,ea:.12,ke:.8,edge:[.4,.85,.78],light:{...LS,i:LS.i*1.5,r:LS.r*1.8}});
-  // dos estatuas encapuchadas velan la espada
-  for(const x of[-1.9,1.9])model('estatua',{pos:[x,-1,SB[2]+.5],s:2.4,yaw:face(x,SB[2]+.5,SB[0],SB[2]),n:70000,b0:1.4,bs:2,gain:1.3,sz:1.9,ea:.16,ke:.7,edge:[.5,.95,.88],light:{...LS,i:LS.i*1.6}});
-  // altar y espada clavada
-  model('altar',{pos:SB,s:AS,yaw:0,n:160000,b0:1,bs:2,gain:1.3,sz:1.8,ea:.18,ke:.8,edge:[.5,.95,.88],light:{...LS,i:LS.i*1.8,r:LS.r*.9}});
-  B=0;model('espada',{pos:SP,s:SW,yaw:0,n:120000,b0:2.2,bs:1.6,gain:1.25,sz:1.9,ea:.25,edge:[.6,1,.95],tint:(c,p)=>p[1]<.6?[c[0]*.6+.25,c[1]*.6+.55,c[2]*.6+.5]:c});
-  // resplandor de la hoja
-  const bl=t=>[SP[0],SP[1]+SW*t*.6,SP[2]];B=2.6;
-  for(let i=0;i<N(1400);i++){const t=R();gp(add(bl(t),[rr(-.09,.09),0,rr(-.04,.04)]),[.35,.95,.85],rr(20,50),rr(.04,.09))}
-  gp(bl(.5),[.3,.9,.82],420,.06);gp(bl(.5),[.25,.8,.75],900,.025);
-  GR=5;PA=1.8;for(let i=0;i<N(2400);i++){const t=R();pt(add(bl(t),[rr(-.25,.25),0,rr(-.2,.2)]),[.55,1,.92],rr(1.6,2.8),.9)}
-  // hilo de luna que cae sobre la espada
-  GR=16;PA=0;B=1.5;for(let i=0;i<N(5000);i++){const t=R(),r=.18+t*1.1,an=R()*TAU,q=Math.sqrt(R())*r;pt([SB[0]+1.1*t+Math.cos(an)*q,top+.2+t*9,SB[2]+2.5*t+Math.sin(an)*q],[.5,.85,.85],rr(1.4,2.4),.25*(1-t))}
-  GR=14;for(let k=0;k<3;k++){PA=k/3;for(let i=0;i<N(600);i++){const an=R()*TAU;pt([SB[0]+Math.cos(an)*2.2,-.99,SB[2]+Math.sin(an)*2.2],[.5,1,.9],2,.6)}}
-  GR=0;PA=0;B=0;
-  // el cazador, de espaldas, ante la espada
-  model('cazador',{pos:[-.35,-1,1.7],s:1.15,th:.82,yaw:Math.PI+.1,n:80000,b0:3,bs:2,gain:1.1,ea:.07,edge:[.6,.95,.88],light:{...LS,i:LS.i*1.4,r:LS.r*1.2}});
+ build(a){
+  // la arena: sala subterránea de 5 columnas por lado, escalinata al fondo y la espada en el altar del nivel alto
+  const HX=6.9,ZC=[3,8.6,14.2,19.8,25.4],Z0=27.4,Z1=31.4,UH=3.2,UY=-1+UH,ZB=38.6,CH=13.5,SWP=[0,UY+.9*.98,37.1];
+  const LS={p:[0,UY+2.4,37],c:[.35,1,.88],i:3.6,r:7.5,a:.045},LF={p:[0,9,13],c:[.75,.62,.64],i:.75,r:10,a:0},LC=[];
+  for(const sx of[-1,1])for(const z of ZC)LC.push({p:[sx*HX,-1+1.1,z],c:[1,.62,.3],i:.9,r:1.6,a:0});
+  for(const sx of[-1,1])LC.push({p:[sx*HX,UY+1.1,34.6],c:[1,.62,.3],i:.9,r:1.6,a:0});
+  const near=p=>LC.filter(L=>Math.hypot(L.p[0]-p[0],L.p[2]-p[2])<6),
+    lit=(c,p,n=[0,1,0])=>{let r=LS.a,g=LS.a,b=LS.a;for(const L of[LS,LF,...near(p)]){const dx=L.p[0]-p[0],dy=L.p[1]-p[1],dz=L.p[2]-p[2],d=Math.hypot(dx,dy,dz)+1e-4,k=L.i/(1+(d/L.r)*(d/L.r))*(.25+.75*Math.max(0,(n[0]*dx+n[1]*dy+n[2]*dz)/d));r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[c[0]*r,c[1]*g,c[2]*b]};
+  RIM=[0,0,0];a.piv=SWP;
+  // suelo encharcado de sangre, con piedras y vetas
+  BF=byZ(0,1.6,-2,ZB,.5);
+  ground(140000,[-HX-2,HX+2,-3,Z0],()=>-1,p=>lit(R()<.08?[1.6,.4,.36]:mix([.55,.07,.06],[1.1,.16,.13],R()*R()),p),1.8);
+  for(let i=0;i<N(9000);i++){const x=rr(-HX,HX),z=rr(-2,Z0),p=[x,-.998,z],L=lit([1,1,1],p);ln(p,add(p,[rr(-.25,.25),0,rr(-.25,.25)]),[.55*L[0],.08*L[1],.06*L[2]],.25)}
+  for(let i=0;i<N(5000);i++){const x=rr(-3,3),z=rr(10,Z0),p=[x,-.997,z];pt(p,lit([.5,.8,.78],p),1.6,1)}
+  // escalinata ancha con muros tachonados a los lados
+  const SN=16,sw=2.7;for(let k=0;k<SN;k++){const z=Z0+(Z1-Z0)*k/SN,y=-1+UH*(k+1)/SN,dz=(Z1-Z0)/SN;
+    for(let i=0;i<N(1500);i++){const p=[rr(-sw,sw),y,z+R()*dz];pt(p,lit(mix([.16,.15,.16],[.3,.28,.3],R()),p),1.9)}
+    for(let i=0;i<N(700);i++){const p=[rr(-sw,sw),y-R()*UH/SN,z];pt(p,lit(mix([.12,.11,.12],[.24,.22,.24],R()),p,[0,0,-1]),1.9)}
+    const L=lit([1,1,1],[0,y,z]);ln([-sw,y,z],[sw,y,z],[.5*L[0],.6*L[1],.6*L[2]],.35)}
+  const wall=(x0,z0,x1,z1,y0,h,n)=>{const nx=[z1-z0,0,-(x1-x0)],nl=Math.hypot(nx[0],nx[2]),nn=[nx[0]/nl,0,nx[2]/nl];
+    for(let i=0;i<N(n);i++){const t=R(),p=[lerp(x0,x1,t),y0+R()*h,lerp(z0,z1,t)];pt(p,lit(mix([.12,.11,.13],[.27,.25,.28],R()),p,nn),1.9)}
+    const L=Math.hypot(x1-x0,z1-z0);for(let t=.03;t<1;t+=.42/L){const p=[lerp(x0,x1,t),y0+h*.82,lerp(z0,z1,t)],c=lit([1,1,1],p,nn);pt(add(p,sc(nn,.03)),[.8*c[0],.8*c[1],.8*c[2]],3)}
+    for(const yy of[y0+h,y0+h*.95]){const c=lit([1,1,1],[lerp(x0,x1,.5),yy,lerp(z0,z1,.5)],nn);ln([x0,yy,z0],[x1,yy,z1],[.5*c[0],.55*c[1],.55*c[2]],.4)}};
+  for(const sx of[-1,1]){wall(sx*sw,Z0,sx*sw,Z1,-1,UH+.5,9000);wall(sx*sw,Z0,sx*(sw+.5),Z0,-1,UH+.5,1200);wall(sx*(sw+.4),Z1,sx*HX*1.25,Z1,-1,UH+.5,12000)}
+  // nivel alto
+  ground(26000,[-HX-1.5,HX+1.5,Z1,ZB],()=>UY,p=>lit(mix([.16,.04,.04],[.32,.08,.07],R()),p),1.9);
+  // muro del fondo y muros laterales
+  model('muro',{pos:[0,UY,ZB+2.4],s:16,yaw:0,front:.4,n:220000,b0:.3,bs:2,gain:1.25,sz:2.2,ea:.16,ke:.8,edge:[.45,.8,.75],light:LS});
+  for(const sx of[-1,1])for(const z of[6,20])model('muro',{pos:[sx*(HX+3.6),-1,z],s:15,yaw:sx*Math.PI/2,front:.4,n:90000,b0:.2,bs:2,gain:1.1,sz:2.4,ea:.1,ke:.5,edge:[.45,.6,.6],light:[LS,LF,...LC]});
+  // columnas colosales con velas en la basa
+  for(const sx of[-1,1]){for(const z of ZC)model('columna',{pos:[sx*HX,-1,z],s:CH,yaw:sx*Math.PI/2,n:Math.round(lerp(130000,90000,z/26)),b0:.4,bs:2,gain:1.15,sz:2,ea:.15,ke:.8,edge:[.55,.6,.6],light:[LS,LF,...near([sx*HX,0,z])]});
+    model('columna',{pos:[sx*HX,UY,34.6],s:CH-UH,yaw:sx*Math.PI/2,n:90000,b0:.5,bs:2,gain:1.15,sz:2,ea:.15,ke:.8,edge:[.55,.6,.6],light:[LS,LF,...near([sx*HX,0,34.6])]})}
+  B=1.2;for(const L of LC){gp(L.p,[1,.55,.22],90,.13);for(let i=0;i<N(160);i++){const q=R()*TAU;pt(add(L.p,[Math.cos(q)*1.1,rr(-.25,.15),Math.sin(q)*1.1]),[1,.75,.4],2.2)}}B=0;
+  // bóveda de crucería: arcos apuntados entre columnas y nervios cruzados
+  const top=-1+CH*.93,arc=(p1,p2,rise,col,al)=>{let pv=p1;for(let i=1;i<=28;i++){const t=i/28,h=Math.sin(Math.PI*t),pk=1-Math.abs(2*t-1),pp=[lerp(p1[0],p2[0],t),lerp(p1[1],p2[1],t)+rise*(h*.7+pk*.3),lerp(p1[2],p2[2],t)];ln(pv,pp,col,al);pv=pp}};
+  BF=()=>3+R();for(let k=0;k<ZC.length;k++){const z=ZC[k];arc([-HX,top,z],[HX,top,z],5,[.35,.5,.5],.3);
+    for(const sx of[-1,1])if(k<ZC.length-1){arc([sx*HX,top,z],[sx*HX,top,ZC[k+1]],2.4,[.35,.5,.5],.3);arc([sx*HX,top,z],[-sx*HX,top,ZC[k+1]],5.4,[.3,.42,.42],.2)}}
+  // montones de huesos y cadáveres junto a las columnas y en el nivel alto
+  for(const[x,y,z,s1,yw]of[[-5.2,-1,4.6,1,.3],[5.4,-1,10.6,1.1,1.2],[-5.6,-1,16.4,.9,2],[5.1,-1,21.4,1,.7],[-5,-1,23.6,.8,2.6],[5.6,-1,1.6,.8,1.9],[4.6,UY,35.4,1.2,.4],[2.6,UY,37,1,1.5],[-4.8,UY,33.2,.9,2.2]])
+    model('cadaveres',{pos:[x,y,z],s:s1,yaw:yw,n:42000,b0:1,bs:2,gain:1.2,sz:1.9,ea:.12,ke:.6,edge:[.55,.6,.58],light:[LS,LF,...near([x,0,z])]});
+  // la espada en el altar del fondo
+  model('altar',{pos:[0,UY,37.1],s:.9,yaw:0,n:90000,b0:1.5,bs:2,gain:1.2,sz:1.9,ea:.14,ke:.7,edge:[.45,.9,.8],light:{...LS,p:[0,UY+2.2,36],i:3.2,r:2}});
+  const SW=4.6,SP=[0,UY+.9*.98-SW*.1,37.1];
+  model('espada2',{pos:SP,s:SW,yaw:0,n:140000,b0:2,bs:1.8,gain:1.3,sz:1.8,ea:.3,edge:[.5,1,.9],tint:(c,p)=>p[1]<.66?[c[0]*.5+.2,c[1]*.6+.55,c[2]*.6+.45]:c});
+  const bl=t=>[SP[0],SP[1]+SW*t*.66,SP[2]];B=2.4;
+  for(let i=0;i<N(1600);i++){const t=R();gp(add(bl(t),[rr(-.2,.2),0,rr(-.06,.06)]),[.3,.95,.8],rr(22,55),rr(.05,.1))}
+  gp(bl(.5),[.25,.9,.78],520,.07);gp(bl(.5),[.2,.8,.7],1100,.03);
+  GR=5;PA=2.2;for(let i=0;i<N(3000);i++){const t=R();pt(add(bl(t),[rr(-.35,.35),0,rr(-.3,.3)]),[.5,1,.88],rr(1.6,2.8),.9)}
+  GR=14;for(let k=0;k<3;k++){PA=k/3;for(let i=0;i<N(500);i++){const an=R()*TAU;pt([Math.cos(an)*2.2,UY+.01,37.1+Math.sin(an)*1.4],[.5,1,.9],2,.6)}}GR=0;PA=0;B=0;
+  // niebla baja sobre la sangre
+  for(let i=0;i<N(900);i++){const p=[rr(-HX,HX),-1+R()*.7,rr(-1,Z0)],c=lit([1.4,1.4,1.5],p);gp(p,c,rr(90,220),.025)}
+  // el cazador entra en la arena
+  model('cazador',{pos:[-.3,-1,2.2],s:1.15,th:.82,yaw:Math.PI+.08,n:80000,b0:2.6,bs:2,gain:1.2,ea:.07,edge:[.5,.8,.75],light:[{...LS,i:LS.i*2,r:LS.r*1.5},LF,...near([0,0,2.2])]});
   RIM=[.05,.05,.07]}},
 
 {n:'VII',title:'La torre del reloj',sub:'Una cazadora guarda un secreto.',dur:18,

@@ -55,7 +55,7 @@ El XVI Amanecer queda como respiro justo antes, ahora con el anciano dormido en 
 
 Hechos (escena IV): cazador, cuatro casas góticas (260.000 puntos cada una), catedral (420.000), estatua encapuchada, farola, ataúd con cadenas y carruaje fúnebre.
 Hechos (escena V): pira con bestia crucificada, bestia de la plaga en tres poses (huye a cuatro patas, retrocede cubriéndose, agazapada), vecinos de la turba en seis posturas (antorcha al frente, horca, hacha en alto, antorcha en alto y los dos originales); la luz sale solo del fuego (opción light de model()); reutiliza las cuatro casas teñidas por el fuego.
-Hechos (escena VI): espada de hoja de luz verde-azulada, altar de piedra con escalones, árbol muerto y ruina de capilla gótica; la hoja es la única luz, con un hilo de luna desde arriba.
+Hechos (escena VI): la arena subterránea (referencias 42–46): columna colosal con velas en la basa, muro gótico del fondo, montón de huesos, espada de hoja ancha verde-azulada grabada y altar; escalinata, muros tachonados y bóveda de crucería hechos con código. Luz: la hoja, las velas y un resplandor tenue desde arriba (model() acepta varias luces).
 
 ## Pendiente para más adelante
 
