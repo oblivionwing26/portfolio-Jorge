@@ -174,7 +174,8 @@ function model(name,o){const A=ASSET[name];if(!A)return;const pa0=PA,s=o.s,pos=o
     if(o.light){const LL=Array.isArray(o.light)?o.light:[o.light],w=X(lp),nw=XN([A.nn[j],A.nn[j+1],A.nn[j+2]]);let r0=LL[0].a,g0_=LL[0].a,b0_=LL[0].a,at=0;
       for(const Lt of LL){const dx=Lt.p[0]-w[0],dy=Lt.p[1]-w[1],dz=Lt.p[2]-w[2],d=Math.hypot(dx,dy,dz)+1e-4,lam=Math.max(0,(nw[0]*dx+nw[1]*dy+nw[2]*dz)/d),att=Lt.i/(1+(d/Lt.r)*(d/Lt.r)),k=att*(.2+.8*lam);
         r0+=k*Lt.c[0];g0_+=k*Lt.c[1];b0_+=k*Lt.c[2];at+=att}
-      pt(lp,lit?sc(col,1.2+at):[col[0]*r0,col[1]*g0_,col[2]*b0_],sz*(.8+R()*.4))}
+      pt(lp,lit?sc(col,1.2+at):[col[0]*r0,col[1]*g0_,col[2]*b0_],sz*(.8+R()*.4))
+      if(o.leaf&&y>o.leaf.y0&&R()<o.leaf.p){const lf=o.leaf;GR=1;for(let k=0;k<lf.n;k++){const lc=mix(lf.c[0],lf.c[1],R()),q=[lp[0]+rr(-lf.r,lf.r),y+rr(-lf.r,lf.r*.6),lp[2]+rr(-lf.r,lf.r)];pt(q,[lc[0]*(r0+at*.3),lc[1]*(g0_+at*.3),lc[2]*(b0_+at*.3)],sz*(.9+R()*.5))}GR=g0}}
     else pt(lp,lit?sc(col,1.5):shade(col,[A.nn[j],A.nn[j+1],A.nn[j+2]],amb),sz*(.8+R()*.4))}
   if(A.e&&o.edge!==false){const ec=o.edge||[.62,.58,.54],ea=o.ea??.16,kp=(o.ke??1)*Math.min(1,Q*1.2);GR=g0;PA=pa0;
     for(let i=0;i<A.ne;i++){if(kp<1&&R()>kp)continue;const j=i*6;if(A.e[j+2]<zc&&A.e[j+5]<zc)continue;const p1=[A.e[j]*th,A.e[j+1],A.e[j+2]*th],p2=[A.e[j+3]*th,A.e[j+4],A.e[j+5]*th];let ak=1;
@@ -235,67 +236,93 @@ function beast(o){const s=o.s;TF={t:o.pos,s,a:o.yaw||0};BF=p=>(o.b0||0)+cl((p[1]
 // ---------- las escenas ----------
 const ACTS=[
 {n:'II',title:'El Sueño del Cazador',sub:'Un jardín de flores blancas que nunca se marchitan.',dur:18,needs:['taller','muneca','lapidas','escalera','orante','arbol','farola','cazador'],
- cam:{yaw:.06,sw:.12,p:.2,d:4.8,f:1.5,y:-.55,push:1.1,rp:.05,rf:-.04},sky:{top:[.02,.025,.045],bot:[.11,.12,.16]},glow:{p:[-23,16,64],r:15,c:[.4,.42,.5]},
- fog:{c:[.09,.1,.13],k:.02},wx:{v:[.12,-.04,0],c:[.95,.95,1],tu:.18,la:0,pa:.55,ps:2.6},wind:.08,ground:-1,tent:0,
+ cam:{yaw:.05,sw:.1,p:.24,d:4.8,f:1.45,y:-1.45,push:1.2,rp:.03,rf:-.04},sky:{top:[.018,.028,.06],bot:[.11,.13,.2]},glow:{p:[-24,18,66],r:16,c:[.42,.44,.52]},
+ fog:{c:[.11,.13,.19],k:.02},wx:{v:[.12,-.04,0],c:[.95,.95,1],tu:.18,la:0,pa:.5,ps:2.6},wind:.08,ground:-1,tent:0,
  snd:{f:65.4,dg:.035,nf:900,ng:.02,bell:.12},
  build(a){RIM=[.05,.05,.08];B=0;
-  // el jardín del sueño: sendero entre lápidas, escalinata con estatuas y el taller sobre la terraza, bajo una luna enorme
-  const UY=1.05,ZW=11.35,TX=2.1,TZ=18,SX=1.2;
-  const LM={p:[-14,16,-4],c:[.55,.6,.8],i:1.25,r:34,a:.05},LW={p:[TX-.6,UY+2.6,TZ-4.3],c:[1,.62,.3],i:1.6,r:3.6,a:0},
-    LA={p:[-1.55,-.75,6.2],c:[1,.62,.3],i:1.5,r:1.5,a:0},LP=[{p:[-3.1,1.25,5.4],c:[1,.66,.34],i:1.1,r:2,a:0},{p:[4.4,UY+2.2,12.6],c:[1,.66,.34],i:1.1,r:2,a:0}];
+  // una isla flotante entre la niebla: sendero abajo, colina con hiedra, escalinata en dos tramos y el taller en lo alto
+  const UY=3,L1=1,SX=1.5,Z1a=8.4,Z1b=11.6,ZL=12.9,Z2b=16.1,DX=.7,TX=1,TZ=21,IC=[1.5,9],IR=[13,17.5];
+  const sY=z=>z<Z1a?-1:z<Z1b?lerp(-1,L1,(z-Z1a)/(Z1b-Z1a)):z<ZL?L1:z<Z2b?lerp(L1,UY,(z-ZL)/(Z2b-ZL)):UY,cxs=z=>z<ZL?SX:SX+DX;
+  const inI=(x,z,k=1)=>((x-IC[0])/IR[0])**2+((z-IC[1])/IR[1])**2<k*k;
+  const gy0=(x,z)=>-1+(UY+1)*ss(8.4,16.8,z+.35*Math.sin(x*.5))+1.4*Math.exp(-((x+6.8)**2/5+(z-10.5)**2/7))+1.1*Math.exp(-((x-8.5)**2/6+(z-12)**2/8))+.05*Math.sin(x*1.7+z*1.1);
+  const gy=(x,z)=>{let h=gy0(x,z);if(z>Z1a-.4&&z<Z2b+.4&&Math.abs(x-cxs(z))<1.7)h=Math.min(h,sY(z)-.06);return h};
+  const DP=[-.45,gy(-.45,7.9),7.9],LAp=[-1,gy(-1,7.6)+.12,7.6];
+  const LM={p:[-14,18,-2],c:[.55,.62,.82],i:.95,r:36,a:.04},LW={p:[TX-.7,UY+3.5,TZ-5.6],c:[1,.62,.3],i:1.6,r:4,a:0},LA={p:LAp,c:[1,.62,.3],i:1.6,r:1.7,a:0},
+    LP=[{p:[-2.6,gy(-2.6,4.2)+2.3,4.2],c:[1,.66,.34],i:1,r:2,a:0},{p:[4.4,gy(4.4,5.6)+2.3,5.6],c:[1,.66,.34],i:1,r:2,a:0}];
   const LL=[LM,LW,LA,...LP],lit=(c,p,n=[0,1,0])=>{let r=LM.a,g=LM.a,b=LM.a;for(const L of LL){const dx=L.p[0]-p[0],dy=L.p[1]-p[1],dz=L.p[2]-p[2],d=Math.hypot(dx,dy,dz)+1e-4,k=L.i/(1+(d/L.r)*(d/L.r))*(.25+.75*Math.max(0,(n[0]*dx+n[1]*dy+n[2]*dz)/d));r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[c[0]*r,c[1]*g,c[2]*b]};
-  // luna enorme a la izquierda, fuera de la niebla
-  GR=26;moon([-23,16,64],8.5,[1,.98,.93],26000,{sz:6});B=1;gp([-23,16,63.9],[.72,.74,.85],480,.07);gp([-23,16,63.9],[.55,.58,.72],1000,.03);B=0;GR=0;
-  // terreno: pradera baja con suave ondulación, terraza alta detrás del muro
-  const gy=(x,z)=>z>ZW?UY:-1+.018*Math.sin(x*1.3+z*.7)+.0009*x*x*Math.max(0,z-2),stoneC=()=>R()<.12?[.28,.34,.22]:mix([.16,.16,.17],[.36,.35,.36],R());
-  BF=byZ(0,1.6,-2,ZW,.5);
-  ground(130000,[-11,11,-4.5,ZW],gy,p=>lit(R()<.3?mix([.1,.13,.08],[.2,.25,.16],R()):mix([.06,.07,.06],[.15,.16,.14],R()),p),1.9);
-  grass(18000,[-10,10,-4,ZW],gy,[.16,.2,.15]);
-  // sendero de losas que sube serpenteando hasta la escalinata
-  const px=z=>lerp(-.2,SX,ss(0,8.4,z))+.35*Math.sin(z*.55);
-  for(let i=0;i<N(26000);i++){const z=rr(-4.5,8.4),w=.62+.1*Math.sin(z*1.7),x=px(z)+rr(-w,w),p=[x,gy(x,z)+.004,z],cell=(Math.floor(x/.34+.5*Math.floor(z/.24))+Math.floor(z/.24))%5;
-    pt(p,lit(cell===0?[.16,.15,.15]:mix([.3,.29,.29],[.52,.5,.5],R()),p),1.8)}
-  for(let z=-4.4;z<8.4;z+=.24){const w=.62+.1*Math.sin(z*1.7),p=[px(z),gy(px(z),z)+.006,z],c=lit([1,1,1],p);ln([p[0]-w,p[1],z],[p[0]+w,p[1],z+.01],[.18*c[0],.18*c[1],.2*c[2]],.3)}
-  // muro de contención de la terraza, con hiedra
-  const wall=(x0,x1)=>{for(let i=0;i<N((x1-x0)*5200);i++){const x=rr(x0,x1),y=rr(-1,UY),p=[x,y,ZW],row=Math.floor((y+1)/.28),off=row%2?.25:0,j=Math.abs(((x+off)/.5)%1)<.05||Math.abs(((y+1)/.28)%1)<.08;
-      const ivy=R()<.22+.25*Math.sin(x*1.3)*Math.sin(y*2.1);pt(p,lit(ivy?mix([.06,.1,.05],[.14,.22,.1],R()):j?[.1,.1,.11]:mix([.2,.2,.21],[.38,.37,.38],R()),p,[0,0,-1]),1.9)}
-    for(const yy of[UY,UY-.08]){const c=lit([1,1,1],[(x0+x1)/2,yy,ZW],[0,0,-1]);ln([x0,yy,ZW-.01],[x1,yy,ZW-.01],[.4*c[0],.4*c[1],.45*c[2]],.4)}};
-  wall(-11,SX-1.5);wall(SX+1.5,11);
-  // terraza alta
-  BF=byZ(1.5,2,ZW,30,.5);
-  ground(70000,[-11,11,ZW,30],gy,p=>lit(R()<.3?mix([.1,.13,.08],[.2,.25,.16],R()):mix([.06,.07,.06],[.15,.16,.14],R()),p),2);
-  grass(8000,[-10,10,ZW,26],gy,[.16,.2,.15]);
-  // flores blancas: el manto del sueño (más densas junto al sendero y las tumbas)
-  B=.6;const fl=(n,ar,s)=>{for(let i=0;i<N(n);i++){const x=rr(ar[0],ar[1]),z=rr(ar[2],ar[3]);if(z<8.4&&Math.abs(x-px(z))<.7)continue;if(R()>.25+.75*Math.pow(.5+.5*Math.sin(x*.9+Math.sin(z*.7)*2)*Math.cos(z*.6-x*.35),1.5))continue;const p=[x,gy(x,z),z],c=lit([1,1,1],add(p,[0,.15,0]));
-    BF=()=>.4+Math.max(0,z)*.12+R()*.4;flower(p,s,{col:[.96*c[0],.95*c[1],.93*c[2]],cen:[.8*c[0],.75*c[1],.5*c[2]],stem:[.12*c[0],.18*c[1],.12*c[2]],n:7})}};
-  fl(15000,[-10,10,-3.5,ZW-.3],1.25);
-  for(let k=0;k<1500;k++){const z=rr(-1.5,8.2),x=px(z)+(R()<.5?-1:1)*(.7+Math.pow(R(),.6)*2.6);if(R()<.45+.35*Math.sin(z*1.9+x))continue;const p=[x,gy(x,z),z],c=lit([1,1,1],add(p,[0,.15,0]));BF=()=>.4+Math.max(0,z)*.12+R()*.4;flower(p,1.3,{col:[.96*c[0],.95*c[1],.93*c[2]],cen:[.8*c[0],.75*c[1],.5*c[2]],stem:[.12*c[0],.18*c[1],.12*c[2]],n:7})}
-  fl(4500,[-10,10,ZW+.3,24],1.4);BF=null;B=0;
-  // escalinata con balaustrada y urnas
-  model('escalera',{pos:[SX,-1,ZW-1.45],s:2.55,yaw:0,n:240000,b0:1,bs:2,gain:1.2,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.5],light:LL});
-  // el taller, con sus ventanas encendidas
-  model('taller',{pos:[TX,UY-.15,TZ],s:10.5,yaw:-.12,n:420000,hot:c=>c[0]>.62&&c[0]>c[1]*1.3&&c[1]>c[2]*1.35,b0:1.4,bs:2.4,gain:1.25,sz:2,ea:.07,ke:.35,edge:[.45,.5,.6],light:[LM,{...LW,i:1.3,r:4.5},...LP]});
-  B=1.6;for(const[x,y,z]of[[-1.7,2.4,-4.2],[1.25,2.4,-4.2],[-3.2,2.2,-3.1],[4,2.2,-3.2],[-.25,4.5,-4]]){const p=[TX+x,UY+y,TZ+z];gp(p,[1,.6,.25],160,.06);gp(p,[1,.5,.2],380,.022)}B=0;
-  // árboles secos enormes
-  model('arbol',{pos:[-3.6,UY,25],s:14,yaw:.6,n:160000,b0:.8,bs:2.4,gain:1.15,sz:1.9,ea:.12,ke:.6,edge:[.45,.48,.55],light:LL});
-  model('arbol',{pos:[9.2,UY,21.5],s:10,yaw:2.4,n:120000,b0:.8,bs:2.4,gain:1.15,sz:1.9,ea:.1,ke:.5,edge:[.45,.48,.55],light:LL});
-  model('arbol',{pos:[-8.2,-1,6.2],s:7,yaw:-.9,n:110000,b0:.5,bs:2.4,gain:1.15,sz:1.9,ea:.12,ke:.6,edge:[.45,.48,.55],light:LL});
-  // lápidas entre las flores
-  for(const[x,y,z,s1,yw,n]of[[-3.3,-1,3.6,1.35,.45,80000],[-5.6,-1,8.6,1.4,-.2,70000],[3.9,-1,2.8,1.2,-.55,70000],[6.2,-1,7.2,1.45,-.25,70000],[-2.2,-1,9.6,1.1,.15,50000],[-3.6,UY,14,1.3,.2,50000],[6.4,UY,13.6,1.2,-.4,45000]])
-    model('lapidas',{pos:[x,gy(x,z)-.02,z],s:s1,yaw:yw,n,b0:.8,bs:2,gain:1.2,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.55],light:LL});
-  // estatuas orantes que flanquean la escalinata
-  for(const sx of[-1,1])model('orante',{pos:[SX+sx*2.25,-1,ZW-2.7],s:2.1,yaw:-sx*.25,n:110000,b0:1,bs:2,gain:1.25,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.58],light:LL});
-  // farolas del jardín
-  for(const[x,y,z]of[[-3.1,-1,5.4],[4.4,UY,12.6]]){model('farola',{pos:[x,y,z],s:2.5,th:.6,yaw:0,n:30000,b0:1,bs:2,gain:1.2,sz:1.9,ea:.12,edge:[.5,.45,.4],light:LL});
-    B=1.5;gp([x,y+2.25,z],[1,.62,.3],140,.12);gp([x,y+2.25,z],[1,.55,.25],420,.03);B=0}
-  // la lámpara del mensajero junto a la Muñeca
-  B=1.5;gp([-1.55,-.92,6.2],[1,.6,.25],90,.16);gp([-1.55,-.92,6.2],[1,.55,.25],300,.04);for(let i=0;i<N(200);i++)pt(add([-1.55,-.94,6.2],jit(.03)),[1,.8,.45],2.2);B=0;
-  // la Muñeca espera al pie de la escalinata
-  model('muneca',{pos:[-.95,-1,6.5],s:1.12,yaw:.3,n:200000,b0:2.4,bs:2,gain:1.15,sz:1.7,ea:.06,ke:.5,edge:[.6,.5,.45],nolit:true,light:[{...LM,i:1.6},{...LA,i:1.8,r:1.8},LP[0]]});
+  const nrmG=(x,z)=>{const e=.15,hx=gy(x+e,z)-gy(x-e,z),hz=gy(x,z+e)-gy(x,z-e);return nrm([-hx,2*e,-hz])};
+  // luna enorme, nubes rojizas y pilares lejanos que salen de la niebla
+  GR=26;moon([-24,18,66],9,[1,.98,.93],26000,{sz:6});B=1;gp([-24,18,65.9],[.72,.74,.85],520,.07);gp([-24,18,65.9],[.55,.58,.72],1100,.03);
+  for(let i=0;i<60;i++){const p=[rr(-70,70),rr(18,46),rr(95,120)];gp(p,R()<.4?[.42,.2,.22]:[.3,.36,.5],rr(500,1100),rr(.015,.035))}B=0;
+  GR=27;for(let k=0;k<18;k++){const x=(k%2?1:-1)*rr(14,75),z=rr(28,110),w=rr(1.6,3.6),h=rr(28,60),lean=rr(-.06,.06),y0=-26;BF=()=>.2+R()*1.2;
+    for(let i=0;i<N(h*w*55);i++){const t=R(),sd=R()<.5?1:-1,f=R()<.5,u=rr(-w/2,w/2),p=[x+(f?u:sd*w/2)+lean*t*h,y0+t*h,z+(f?sd*w/2:u)];pt(p,mix([.16,.17,.21],[.3,.31,.36],R())
+      ,2.4)}ln([x-w/2+lean*h,y0+h,z],[x+w/2+lean*h,y0+h-rr(0,2),z],[.35,.36,.42],.2)}GR=0;
+  // mar de niebla bajo la isla
+  B=.3;for(let i=0;i<N(1300);i++){const x=rr(-90,90),z=rr(14,130);if(inI(x,z,1.05))continue;gp([x,rr(-6,-3),z],[.4,.44,.55],rr(150,400)*(z/40),rr(.012,.025))}
+  for(let i=0;i<N(50000);i++){const x=rr(-80,80),z=rr(8,120);if(inI(x,z,1.05))continue;pt([x,-5+rr(-.4,.4),z],mix([.14,.16,.22],[.26,.28,.36],R()),2.6)}B=0;
+  // el terreno de la isla (los puntos con pendiente se vuelven roca)
+  BF=p=>.5+Math.max(0,p[2])*.11+Math.max(0,p[1])*.15+R()*.5;
+  for(let i=0;i<N(190000);i++){const x=rr(-12,15),z=rr(-2.4,27);if(!inI(x,z))continue;const y=gy(x,z),n=nrmG(x,z),rock=n[1]<.8&&R()<.7;
+    pt([x,y,z],lit(rock?mix([.16,.15,.15],[.34,.32,.3],R()):R()<.35?mix([.08,.11,.06],[.18,.23,.13],R()):mix([.07,.07,.06],[.16,.16,.14],R()),[x,y,z],n),1.9)}
+  for(let i=0;i<N(90000);i++){const x=rr(-12,15),z=rr(7,18);if(!inI(x,z))continue;const y=gy(x,z),n=nrmG(x,z);pt([x,y,z],lit(R()<.45?mix([.09,.13,.06],[.2,.27,.13],R()):mix([.1,.09,.08],[.24,.22,.2],R()),[x,y,z],n),2)}
+  grass(15000,[-11,14,-2.2,26],(x,z)=>inI(x,z)?gy(x,z):-30,[.16,.2,.15]);
+  // acantilado: el borde de la isla cae hacia la niebla
+  for(let i=0;i<N(80000);i++){const th=R()*TAU,ex=IC[0]+IR[0]*Math.cos(th),ez=IC[1]+IR[1]*Math.sin(th),d=Math.pow(R(),.8)*(4+2.2*Math.sin(th*3)+1.2*Math.sin(th*7)),k=1-d*.045,
+    x=IC[0]+(ex-IC[0])*k*.995,z=IC[1]+(ez-IC[1])*k*.995,p=[x,gy(ex*.99+IC[0]*.01,ez*.99+IC[1]*.01)-d,z];pt(p,lit(mix([.1,.09,.09],[.26,.24,.23],R()),p,nrm([Math.cos(th),-.3,Math.sin(th)])),2)}
+  // sendero empedrado hasta la escalinata
+  const px=z=>lerp(-.4,SX,ss(0,8.4,z))+.3*Math.sin(z*.5);
+  for(let i=0;i<N(26000);i++){const z=rr(-2.4,Z1a),w=.75+.1*Math.sin(z*1.7),x=px(z)+rr(-w,w),p=[x,gy(x,z)+.004,z],cell=(Math.floor(x/.3+.5*Math.floor(z/.22))+Math.floor(z/.22))%4;
+    pt(p,lit(cell===0?[.14,.13,.13]:mix([.3,.29,.29],[.52,.5,.5],R()),p),1.8)}
+  for(let z=-2.4;z<Z1a;z+=.22){const w=.75+.1*Math.sin(z*1.7),p=[px(z),gy(px(z),z)+.006,z],c=lit([1,1,1],p);ln([p[0]-w,p[1],z],[p[0]+w,p[1],z+.01],[.17*c[0],.17*c[1],.19*c[2]],.3)}
+  // muros de mampostería: piedras redondeadas apiladas
+  const stoneP=(c,r,nn=190)=>{for(let i=0;i<N(nn);i++){const d=sphere(),p=[c[0]+d[0]*r[0],c[1]+d[1]*r[1],c[2]+d[2]*r[2]];if(d[1]<-.6)continue;pt(p,lit(R()<.15?[.18,.24,.14]:mix([.2,.19,.19],[.42,.4,.38],R()),p,d),1.9)}};
+  const rubble=(x0,z0,x1,z1,top,bot)=>{const L=Math.hypot(x1-x0,z1-z0);for(let t=0;t<=1;t+=.3/L){const x=lerp(x0,x1,t),z=lerp(z0,z1,t),y0=bot(x,z),y1=top(x,z);
+    for(let y=y0;y<y1;y+=.2){const r=rr(.15,.22);stoneP([x+rr(-.05,.05),y+r*.6,z+rr(-.05,.05)],[r,r*.65,r*.9])}}};
+  rubble(SX-1.75,Z1a-.3,SX-1.75,ZL,(x,z)=>sY(z)+.45,(x,z)=>Math.min(gy0(x,z),sY(z))-.1);
+  rubble(SX+DX-1.75,ZL,SX+DX-1.75,Z2b,(x,z)=>sY(z)+.45,(x,z)=>Math.min(gy0(x,z),sY(z))-.1);
+  rubble(SX+1.75,Z1a-.3,SX+1.75,ZL,(x,z)=>sY(z)+.45,(x,z)=>Math.min(gy0(x,z),sY(z))-.1);
+  rubble(-5.5,Z1a-.2,SX-1.8,Z1a-.3,(x,z)=>gy(x,z)+.85,(x,z)=>gy(x,z)-.1);
+  rubble(-9,16.6,SX+DX-1.8,16.4,(x,z)=>UY+.5,(x,z)=>gy(x,z-.6)-.2);
+  for(const sd of[-1,1])for(let z=-2.2;z<Z1a-.5;z+=.32){const w=.82+.1*Math.sin(z*1.7),x=px(z)+sd*w;stoneP([x,gy(x,z),z],[.1,.07,.12],50)}
+  // rellano entre los dos tramos
+  for(let i=0;i<N(9000);i++){const x=rr(SX-1.55,SX+DX+1.55),z=rr(Z1b-.2,ZL+.15),p=[x,L1,z];pt(p,lit(mix([.22,.21,.21],[.42,.4,.4],R()),p),1.9)}
+  // escalinata en dos tramos
+  model('escalera',{pos:[SX,-1,Z1a+1.6],s:2.55,yaw:0,n:200000,b0:1,bs:2,gain:1.2,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.5],light:LL});
+  model('escalera',{pos:[SX+DX,L1,ZL+1.6],s:2.55,yaw:0,n:170000,b0:1.4,bs:2,gain:1.2,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.5],light:LL});
+  // hiedra y matorrales sobre la colina, salpicados de flores
+  for(let k=0;k<150;k++){const x=rr(-10,13),z=rr(7,18);if(!inI(x,z,.95)||Math.abs(x-cxs(z))<2.1||Math.hypot(x-DP[0],z-DP[2])<1.4)continue;const y=gy(x,z),r=rr(.5,1.2);
+    for(let i=0;i<N(r*r*1800);i++){const d=sphere();if(d[1]<-.2)continue;const p=[x+d[0]*r,y+d[1]*r*.7,z+d[2]*r];pt(p,lit(R()<.25?mix([.26,.28,.1],[.42,.4,.16],R()):mix([.06,.12,.04],[.16,.28,.1],R()),p,d),2.1)}}
+  // flores blancas en manchas: junto al sendero, en la colina y en la terraza
+  B=.6;const fl=(n,ar,s)=>{for(let i=0;i<N(n);i++){const x=rr(ar[0],ar[1]),z=rr(ar[2],ar[3]);if(!inI(x,z,.97))continue;if(z<Z1a&&Math.abs(x-px(z))<.85)continue;if(Math.abs(x-cxs(z))<1.75&&z>Z1a-.4&&z<Z2b)continue;
+    if(R()>.2+.8*Math.pow(.5+.5*Math.sin(x*.9+Math.sin(z*.7)*2)*Math.cos(z*.6-x*.35),1.4))continue;const p=[x,gy(x,z),z],c=lit([1,1,1],add(p,[0,.15,0]));
+    BF=()=>.4+Math.max(0,z)*.12+Math.max(0,p[1])*.15+R()*.4;flower(p,s,{col:[.96*c[0],.95*c[1],.93*c[2]],cen:[.8*c[0],.75*c[1],.5*c[2]],stem:[.12*c[0],.18*c[1],.12*c[2]],n:7})}};
+  fl(8000,[-11,14,-2,Z1a],1.25);fl(7000,[-11,14,Z1a,17],1.35);fl(2500,[-11,14,17,26],1.4);BF=null;B=0;
+  // el taller en lo alto, con sus ventanas encendidas
+  model('taller',{pos:[TX,UY-.15,TZ],s:13,yaw:-.12,n:400000,hot:c=>c[0]>.62&&c[0]>c[1]*1.3&&c[1]>c[2]*1.35,b0:1.6,bs:2.4,gain:1.25,sz:2,ea:.07,ke:.35,edge:[.45,.5,.6],light:[LM,{...LW,i:1.3,r:4.8},...LP]});
+  B=1.6;for(const[x,y,z]of[[-1.8,2.5,-4.4],[1.3,2.5,-4.4],[-3.4,2.3,-3.3],[4.2,2.3,-3.4],[-.25,4.7,-4.2]]){const p=[TX+x*1.18,UY+y*1.18,TZ+z*1.18];gp(p,[1,.6,.25],160,.06);gp(p,[1,.5,.2],380,.022)}B=0;
+  // árboles con hojas escasas y amarillentas que enmarcan el jardín
+  const LF={y0:.4,p:.07,n:5,r:.04,c:[[.5,.46,.16],[.95,.85,.38]]};
+  for(const[x,z,s1,yw,n]of[[-10.4,9,9.5,.8,110000],[11.6,10.5,10,2.2,110000],[10,29,16,.3,140000],[-8,28.5,14,1.4,120000]])
+    model('arbol',{pos:[x,gy(x,z),z],s:s1,yaw:yw,n,b0:.8,bs:2.4,gain:1.15,sz:1.9,ea:.11,ke:.5,edge:[.45,.48,.55],light:LL,leaf:LF});
+  // espadas clavadas en la loma izquierda, lápidas y estatuas
+  for(let k=0;k<14;k++){const x=rr(-9,-3.6),z=rr(6.5,13),y=gy(x,z),h=rr(1.6,2.6),lx=rr(-.22,.22),lz=rr(-.18,.18),top=[x+lx,y+h,z+lz],c=lit([1,1,1],top);BF=()=>.8+z*.1+R()*.4;
+    for(let i=0;i<N(160);i++){const t=R();pt([x+lx*t,y+h*t,z+lz*t],[.09*c[0]+.03,.09*c[1]+.03,.1*c[2]+.03],1.7)}
+    ln([x,y,z],top,[.3*c[0],.32*c[1],.36*c[2]],.35);const cg=[x+lx*.82,y+h*.82,z+lz*.82];ln(add(cg,[-.14,0,0]),add(cg,[.14,0,0]),[.35*c[0],.35*c[1],.4*c[2]],.4);
+    for(const sd of[-1,1])ln(add(top,[0,-.12,0]),add(top,[sd*.06,-.05,0]),[.35*c[0],.35*c[1],.4*c[2]],.35);ln(top,add(top,[0,.12,0]),[.4*c[0],.4*c[1],.45*c[2]],.4)}BF=null;
+  for(const[x,z,s1,yw,n]of[[-6.2,9.4,1.3,.5,60000],[-4.4,11.8,1.1,.2,45000],[7.4,9,1.3,-.5,55000],[-2.2,19,1.2,.3,40000]])
+    model('lapidas',{pos:[x,gy(x,z)-.03,z],s:s1,yaw:yw,n,b0:.8,bs:2,gain:1.2,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.55],light:LL});
+  model('orante',{pos:[SX+2.35,gy(SX+2.35,Z1a+.1),Z1a+.1],s:2.1,yaw:-.3,n:90000,b0:1,bs:2,gain:1.25,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.58],light:LL});
+  model('orante',{pos:[-4.5,UY,18.6],s:2.1,yaw:.4,n:70000,b0:1.4,bs:2,gain:1.25,sz:1.9,ea:.12,ke:.6,edge:[.5,.55,.58],light:LL});
+  // farolas del sendero
+  for(const L of LP){const x=L.p[0],z=L.p[2],y=gy(x,z);model('farola',{pos:[x,y,z],s:2.5,th:.6,yaw:0,n:30000,b0:1,bs:2,gain:1.2,sz:1.9,ea:.12,edge:[.5,.45,.4],light:LL});
+    B=1.5;gp(L.p,[1,.62,.3],140,.12);gp(L.p,[1,.55,.25],420,.03);B=0}
+  // el farol de la Muñeca y la Muñeca al pie del muro, junto a la escalinata
+  B=1.5;gp(LAp,[1,.6,.25],90,.16);gp(LAp,[1,.55,.25],320,.04);for(let i=0;i<N(200);i++)pt(add(LAp,jit(.03)),[1,.8,.45],2.2);B=0;
+  model('muneca',{pos:DP,s:1.12,yaw:.15,n:200000,b0:2.4,bs:2,gain:1.15,sz:1.7,ea:.06,ke:.5,edge:[.6,.5,.45],nolit:true,light:[{...LM,i:1.6},{...LA,i:1.9,r:1.9},LP[0]]});
   // el cazador llega al sueño
-  model('cazador',{pos:[-1.45,-1,1.3],s:1.15,th:.82,yaw:Math.PI+.28,n:100000,b0:2.8,bs:2,gain:1.2,ea:.07,edge:[.5,.55,.62],light:[{...LM,i:1.8},LP[0]]});
-  // niebla baja que flota entre las tumbas
-  for(let i=0;i<N(1100);i++){const x=rr(-10,10),z=rr(-1,22),p=[x,gy(x,z)+R()*.6,z],c=lit([1.3,1.3,1.4],p);gp(p,c,rr(120,260),.022)}
+  model('cazador',{pos:[-1.7,gy(-1.7,1.6),1.6],s:1.15,th:.82,yaw:Math.PI+.3,n:100000,b0:2.8,bs:2,gain:1.2,ea:.07,edge:[.5,.55,.62],light:[{...LM,i:1.8},LP[0]]});
+  // niebla espesa que lame la colina y los bordes de la isla
+  for(let i=0;i<N(1500);i++){const x=rr(-12,15),z=rr(3,24);if(!inI(x,z,1.1))continue;const p=[x,(inI(x,z)?gy(x,z):-2)+R()*.8,z],c=lit([1,1.05,1.15],p);gp(p,[Math.min(c[0],.38),Math.min(c[1],.4),Math.min(c[2],.48)],rr(60,140)*(1+z*.08),.014)}
   RIM=[.05,.05,.07]}},
 
 {n:'III',title:'Yharnam',sub:'La ciudad de las agujas, bajo la lluvia.',dur:18,

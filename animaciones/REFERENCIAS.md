@@ -52,6 +52,9 @@ Las imágenes y el vídeo están en `animaciones/referencias/`. Esa carpeta **no
 | 45-arena-juego | Vista desde la entrada hacia la escalinata, suelo rojo y niebla. | VI Espada (encuadre) |
 | 46-espada-luz-ataque | La hoja desprendiendo luz y partículas turquesa. | VI Espada (efecto) |
 | 47-ludwig-bestia | El portador como bestia (no se usará en la escena). | — |
+| 48-sueno-colina | El taller sobre la colina: la Muñeca con su farol al pie del muro de piedra, la escalinata subiendo a la derecha, espadas clavadas a la izquierda, luna grande. | VII Sueño |
+| 49-sueno-pintura | Pintura de un aficionado (solo referencia de composición): niebla, colina con hiedra, escalinata curva, la Muñeca junto al muro. | VII Sueño |
+| 50-sueno-panorama | Panorámica del jardín: isla con alturas, la casa arriba, escalinata central, árboles con hojas amarillentas, pilares entre la niebla y nubes rojizas. | VII Sueño |
 
 ## Notas para rehacer escenas
 
