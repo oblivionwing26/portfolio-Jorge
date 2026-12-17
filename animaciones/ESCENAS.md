@@ -44,6 +44,17 @@ Idea: el cazador despierta del todo. Mezcla lo divino, la sangre, la lucidez, la
 
 El XVI Amanecer queda como respiro justo antes, ahora con el anciano dormido en su silla de ruedas.
 
+## Cómo se hacen los modelos
+
+1. Imagen de concepto propia con fal.ai (`fal-ai/nano-banana-2`): figura u objeto aislado, de frente, fondo gris liso. Se guardan en `generado/` (en el repositorio solo una copia `.jpg`; los `.png` y `.glb` grandes no se suben).
+2. Imagen → modelo 3D con fal.ai (`fal-ai/trellis-2`).
+3. Modelo → nube de puntos con `herramientas/glb2pts.py`: muestrea la superficie, pinta de frente con los colores de la imagen de concepto (así conserva ventanas encendidas, hebillas…), ajusta el brillo y saca las aristas marcadas del modelo simplificado, que se dibujan como líneas finas. El resultado va a `puntos/<nombre>.bin`.
+4. En la escena: `model('nombre',{pos,s,yaw,n,...})`. Cada escena declara `needs:[...]` y los modelos se cargan antes de que empiece.
+
+`herramientas/falrun.py` envía un trabajo a fal, espera y descarga el resultado, y apunta cada encargo en `generado/fal_manifest.jsonl`.
+
+Hechos: cazador, dos casas góticas, farola, ataúd con cadenas y carruaje fúnebre (escena IV).
+
 ## Pendiente para más adelante
 
 - Sonido (el código base ya está, apagado).

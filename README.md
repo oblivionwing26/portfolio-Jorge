@@ -112,7 +112,8 @@ node tools/shoot.mjs prueba 1280 720 '[["wait",20000],["shot","inicio"],["eval",
 
 - Ratón: mover la cámara · clic: salpicar sangre · ← →: cambiar de escena · espacio: pausa.
 - `?act=N` empieza en la escena N (0–16); `&still` congela el tiempo para hacer capturas; `&texto` muestra los títulos (desactivados por ahora).
-- Es un solo archivo sin dependencias (la fuente viene de Google Fonts). Se abre directamente en el navegador.
+- Es un archivo HTML sin dependencias más los modelos de `animaciones/puntos/` (la fuente viene de Google Fonts). Como carga esos archivos, hay que abrirlo desde un servidor local (por ejemplo `python3 -m http.server`), no con doble clic.
+- Los personajes y objetos se generaron con fal.ai (`fal-ai/nano-banana-2` para las imágenes y `fal-ai/trellis-2` para los modelos 3D) y se convirtieron a puntos con `animaciones/herramientas/glb2pts.py`. Detalles en [animaciones/ESCENAS.md](animaciones/ESCENAS.md).
 
 ## Estructura
 

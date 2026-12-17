@@ -5,3 +5,5 @@ shots/
 .polyspoon/toolkit/.recipe-build/
 polyspoon-agent-setup/
 animaciones/referencias/
+animaciones/generado/*.png
+animaciones/generado/*.glb
