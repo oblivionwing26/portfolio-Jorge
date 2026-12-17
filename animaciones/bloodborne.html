@@ -692,6 +692,13 @@ const ACTS=[
     for(const z of[8.5,11,13.5])CANDS.push({b:[sx*rr(4.6,5),DY,z],h:rr(2.2,2.7),k:5});
     CANDS.push({b:[sx*3.3,FY,2.7],h:1.7,k:3});CANDS.push({b:[sx*2.05,DY,7.4],h:1.9,k:3})}
   for(const c of CANDS){c.top=add(c.b,[0,c.h,0]);addL(add(c.top,[0,.25,0]),CAN,.1+.022*c.k,2)}
+  // ---- muros laterales: columnas cada tramo y una fila de sitiales tallados (con velas en los doseles) ----
+  const BAY=4.6,COLZ=[];for(let z=Z0;z<=ZC+.01;z+=BAY)COLZ.push(z);
+  const nearCol=z=>{let d=9;for(const c of COLZ)d=Math.min(d,Math.abs(z-c));return d};
+  const flo=z=>z>DZ?DY:FY,GY=5.2,SW=.92,STALLS=[];
+  const parch=(u,v,a)=>Math.abs(u)<a&&(v<0||(Math.hypot(u+a,v)<2*a&&Math.hypot(u-a,v)<2*a));
+  for(const sx of[-1,1])for(const[z0,z1]of[[Z0+.3,DZ-.4],[DZ+.9,ZC-.6]])for(let k=0;k<60;k++){const zb=Z0+k*SW,zc=zb+SW/2;if(zb<z0||zb+SW>z1||nearCol(zc)<.8)continue;
+    const st={sx,zb,zc,fl:flo(zc),cand:(k%2)===0};STALLS.push(st);if(st.cand)addL([sx*(HW-.55),st.fl+3.75,zc],CAN,.13,2.2)}
   // charcos de luz del rosetón en el suelo
   const POOL=[];
   // ===================== EL ROSETÓN-RELOJ =====================
@@ -743,19 +750,19 @@ const ACTS=[
     for(const dd of maj?[-o,0,o]:[0])ln(CP(Math.cos(an+dd)*r0,Math.sin(an+dd)*r0,CC[2]-.28),CP(Math.cos(an+dd)*r1,Math.sin(an+dd)*r1,CC[2]-.28),GE,maj?.5:.25);
     if(maj)for(let i=0;i<N(160);i++){const t=R(),w=(R()-.5)*.18*(1-t),q=.955*RC+(t-.5)*.4;pt(CP(Math.cos(an)*q-Math.sin(an)*w,Math.sin(an)*q+Math.cos(an)*w,CC[2]-.3),mix([.4,.3,.15],[.95,.8,.5],R()),2.2)}}
   // cubo central: ruedas dentadas, radios y el eje
-  for(let i=0;i<N(42000);i++){const an=R()*TAU,q=Math.sqrt(R())*RC*.26,rel=q/(RC*.26),tooth=rel>.82&&rel<.9?(Math.sin(an*36)>0?1:0):1;if(!tooth)continue;
+  GR=4;PA=.045;for(let i=0;i<N(42000);i++){const an=R()*TAU,q=Math.sqrt(R())*RC*.26,rel=q/(RC*.26),tooth=rel>.82&&rel<.9?(Math.sin(an*36)>0?1:0):1;if(!tooth)continue;
     const rings=.5+.5*Math.cos(rel*Math.PI*9),spoke=Math.pow(Math.abs(Math.cos(an*4)),18),c=mix([.04,.035,.03],[.3,.24,.14],Math.max(rings*.5,spoke)*(.5+R()*.5)+.1);
     pt(CP(Math.cos(an)*q,Math.sin(an)*q,CC[2]-.2-(1-rel)*.25),c,2.1)}
-  for(let k=0;k<8;k++){const an=k/8*TAU;ln(CP(Math.cos(an)*.4,Math.sin(an)*.4,CC[2]-.45),CP(Math.cos(an)*RC*.24,Math.sin(an)*RC*.24,CC[2]-.3),GE,.3)}
+  for(let k=0;k<8;k++){const an=k/8*TAU;ln(CP(Math.cos(an)*.4,Math.sin(an)*.4,CC[2]-.45),CP(Math.cos(an)*RC*.24,Math.sin(an)*RC*.24,CC[2]-.3),GE,.3)}GR=0;PA=0;
   // agujas: dos hojas largas como espadas que giran despacio
   BF=()=>.4+R()*.4;
-  const hand=(Ln,W,a0,z,spd)=>{GR=4;PA=spd;const c=Math.cos(a0),s=Math.sin(a0),Q2=(t,w,dz=0)=>CP(c*t-s*w,s*t+c*w,CC[2]-z-dz);
+  const hand=(Ln,W,a0,z,spd,gr)=>{GR=gr;PA=spd;const c=Math.cos(a0),s=Math.sin(a0),Q2=(t,w,dz=0)=>CP(c*t-s*w,s*t+c*w,CC[2]-z-dz);
     for(let i=0;i<N(Ln*3800);i++){const t=rr(-.13,1),tt=Math.max(0,t),prof=t<0?.6+Math.cos(t/.13*Math.PI)*.3:(t<.14?1+Math.sin(t/.14*Math.PI)*.9:Math.pow(1-(t-.14)/.86,.55)*(1+.25*Math.exp(-Math.pow((t-.3)/.05,2))));
       const w=W*prof*(R()*2-1),edge=Math.abs(w)/(W*prof+1e-4);pt(Q2(t*Ln,w,-Math.abs(w)*.3),mix([.05,.05,.05],[.5,.46,.4],Math.pow(edge,3)*.8+R()*.1),2.1)}
     let p0=Q2(-.13*Ln,0);for(let k=1;k<=24;k++){const t=-.13+1.13*k/24,prof=t<0?.9:(t<.14?1.6:Math.pow(1-(t-.14)/.86,.55)),q1=Q2(t*Ln,W*prof*.98,.02),q2=Q2(t*Ln,-W*prof*.98,.02);ln(p0,q1,[.85,.8,.7],.35);ln(p0,q2,[.85,.8,.7],.35);p0=Q2(t*Ln,0)}
     const tail=Q2(-.18*Ln,0);for(let i=0;i<N(500);i++){const an=R()*TAU,r=Ln*.05*rr(.75,1);pt(add(tail,[Math.cos(an)*r,Math.sin(an)*r,0]),mix([.1,.1,.1],[.5,.45,.35],R()*R()),2.1)}
     GR=0;PA=0};
-  hand(RC*.66,.3,2.25,.5,-.012);hand(RC*.93,.2,.95,.62,-.07);
+  hand(RC*.66,.3,2.25,.5,-.006,4);hand(RC*.93,.2,.95,.62,-.028,29);
   for(let i=0;i<N(1200);i++){const d=sphere();pt(CP(d[0]*.45,d[1]*.45,CC[2]-.75+d[2]*.2),mix([.2,.16,.1],[.8,.65,.38],Math.max(0,-d[2])*R()),2.2)}
   // ===================== EL MURO DEL FONDO =====================
   BF=byZ(.2,.6,ZC-1,ZC+1,.5);
@@ -797,32 +804,109 @@ const ACTS=[
     for(const yy of[BH,.08]){const a=add(p0,[0,yy,0]),b=add(p1,[0,yy,0]);for(let i=0;i<N(2000);i++)P(add(mix(a,b,R()),[rr(-.05,.05),rr(-.04,.04),0]),wood(),[0,1,0],2.1);E(a,b,WE,.4)}
     box(add(p1,[0,BH/2+.1,0]),[.13,BH/2+.15,.13],LW(wood),3000,{edge:WE,ea:.15});const nt=add(p1,[0,BH+.3,0]);for(let i=0;i<N(300);i++){const d=sphere();P(add(nt,[d[0]*.13,d[1]*.17,d[2]*.13]),wood(),d,2)}}
   // ===================== SUELO DEL SALÓN =====================
+  const GRT=[];for(const sx of[-1,1])GRT.push({x:sx*7,z:-12.3,w:1.5,d:4.2},{x:sx*7,z:-4.2,w:1.5,d:4.2},{x:sx*3.7,z:-8.4,w:1.1,d:3.2},{x:sx*10.4,z:-8,w:1.5,d:6.5},{x:sx*3.6,z:.6,w:1.2,d:2.4});
+  const inG=(x,z)=>GRT.some(g=>Math.abs(x-g.x)<g.w/2&&Math.abs(z-g.z)<g.d/2);
   BF=byZ(.9,1.8,DZ,Z0,.5);
-  for(let i=0;i<N(430000);i++){const x=rr(-HW,HW)*Math.sqrt(R()*.6+.4),z=rr(Z0,DZ-NS*SD*(Math.abs(x)<2.7?1:0)),c=plank(x,z,FY,true),pl=poolAt(x,z);if(Math.abs(x)<2.7&&z>DZ-NS*SD)continue;
+  for(let i=0;i<N(430000);i++){const x=rr(-HW,HW)*Math.sqrt(R()*.6+.4),z=rr(Z0,DZ-NS*SD*(Math.abs(x)<2.7?1:0)),c=plank(x,z,FY,true),pl=poolAt(x,z);if((Math.abs(x)<2.7&&z>DZ-NS*SD)||inG(x,z))continue;
     const worn=Math.exp(-x*x/6)*.25;P([x,FY,z],sc(c,1+worn),[0,1,0],2.3,pl*.6)}
+  // rejillas de hierro en el suelo, con el hueco negro debajo
+  for(const g of GRT){const x0=g.x-g.w/2,x1=g.x+g.w/2,z0=g.z-g.d/2,z1=g.z+g.d/2,pl=poolAt(g.x,g.z);
+    for(let i=0;i<N(g.w*g.d*700);i++)pt([rr(x0,x1),FY-rr(.25,1.4),rr(z0,z1)],sc([.025,.024,.027],.6+R()*.8),2.5);
+    for(let x=x0+.055;x<x1-.03;x+=.1){for(let i=0;i<N(g.d*110);i++)P([x+rr(-.012,.012),FY-.03,rr(z0,z1)],iron(),[0,1,0],1.8,pl*.4);E([x,FY-.02,z0],[x,FY-.02,z1],[.5,.48,.45],.12)}
+    for(let z=z0+.3;z<z1;z+=.6){for(let i=0;i<N(g.w*150);i++)P([rr(x0,x1),FY-.015,z+rr(-.02,.02)],iron(),[0,1,0],2,pl*.4)}
+    for(const[a,b]of[[[x0,z0],[x1,z0]],[[x1,z0],[x1,z1]],[[x1,z1],[x0,z1]],[[x0,z1],[x0,z0]]]){const A=[a[0],FY+.005,a[1]],B=[b[0],FY+.005,b[1]];
+      for(let i=0;i<N(len(sub(B,A))*260);i++)P(add(mix(A,B,R()),[rr(-.04,.04),rr(-.02,.01),rr(-.04,.04)]),iron(),[0,1,0],2.1);E(A,B,[.55,.5,.45],.3)}
+    if(R()<.75){const yaw=rr(-.5,.5)+(g.d>g.w?Math.PI/2:0);box([g.x+rr(-.3,.3),FY+.05,g.z+rr(-g.d/3,g.d/3)],[.14,.03,g.w*.75],LW(()=>mix([.12,.08,.06],[.28,.18,.12],R())),900,{yaw,edge:WE,ea:.1,sz:2})}}
+  // papeles sueltos, algún libro y manchas de sangre
+  BF=byZ(1.1,1.6,ZC,Z0,.4);
+  for(let k=0;k<56;k++){const onD=R()<.3,x=onD?rr(-4.2,4.2):rr(-11,11)*(R()<.6?.4:1),z=onD?rr(DZ+.4,ZC-2.4):rr(-16,DZ-NS*SD-.1),y=(onD?DY:FY)+.012;
+    if(inG(x,z)||(onD&&Math.abs(x)<2&&Math.abs(z-8.6)<1.1))continue;
+    const yaw=R()*TAU,w=rr(.1,.17),h=w*1.4,c=Math.cos(yaw),s=Math.sin(yaw),cu=rr(-.04,.04),pl=poolAt(x,z);
+    for(let i=0;i<N(200);i++){const u=rr(-w,w),v=rr(-h,h),ink=Math.abs((v/h*6)%1)<.12&&Math.abs(u)<w*.8&&R()<.6;P([x+c*u-s*v,y+cu*(u/w)*(u/w),z+s*u+c*v],ink?[.2,.18,.16]:mix([.36,.34,.29],[.55,.52,.44],R()),[0,1,0],1.8,pl*.3)}}
+  for(let k=0;k<9;k++){const onD=k<3,x=onD?rr(-3.8,3.8):rr(-9,9),z=onD?rr(DZ+.5,ZC-2.5):rr(-14,DZ-NS*SD-.3);if(inG(x,z)||(onD&&Math.abs(x)<2))continue;const y=onD?DY:FY,yaw=R()*TAU;
+    box([x,y+.035,z],[.11,.035,.15],LW(()=>mix([.1,.03,.025],[.24,.08,.05],R())),420,{yaw,edge:[.6,.5,.35],ea:.15});box([x,y+.036,z],[.1,.03,.145],LW(()=>[.55,.5,.42]),60,{yaw})}
+  const blood=(cx,cz,y,r,n,el=1)=>{const ph=R()*9;for(let i=0;i<N(n);i++){const an=R()*TAU,q=r*Math.sqrt(R())*(1+.3*Math.sin(an*3+ph)+.18*Math.sin(an*7+ph*2));
+    P([cx+Math.cos(an)*q,y+.008,cz+Math.sin(an)*q*el],mix([.045,.003,.005],[.13,.008,.01],R()),[0,1,0],2.1)}};
+  blood(.15,7.75,DY,.72,6500,.65);blood(-.5,7.05,DY,.28,1200);blood(.6,6.85,DY,.18,600);blood(1.6,-2,FY,.6,3000,.6);blood(-2.2,-9,FY,.8,4000,.5);blood(4.4,-14,FY,.5,2000);blood(-.4,2.2,FY,.45,2000,.8);
   // tablas rotas y escombros
-  for(let k=0;k<26;k++){const x=rr(-HW+1,HW-1)*(R()<.5?.4:1),z=rr(-13,5);if(Math.abs(x)<1.2&&z>-6)continue;const yaw=R()*TAU,l=rr(.6,2.2);
+  for(let k=0;k<26;k++){const x=rr(-HW+1.5,HW-1.5)*(R()<.5?.4:1),z=rr(-13,5);if((Math.abs(x)<1.2&&z>-6)||inG(x,z))continue;const yaw=R()*TAU,l=rr(.6,2.2);
     box([x,FY+.04,z],[.15,.03,l/2],LW(()=>mix([.12,.08,.06],[.28,.18,.12],R())),900,{yaw,edge:WE,ea:.1,sz:2});if(R()<.4)box([x+rr(-.4,.4),FY+.12,z+rr(-.4,.4)],[.12,.025,l/3],LW(()=>mix([.12,.08,.06],[.28,.18,.12],R())),500,{yaw:yaw+rr(-.6,.6),edge:WE,ea:.1})}
-  // ===================== MUROS LATERALES =====================
-  const BAY=4.6;
-  for(const sx of[-1,1]){const xw=sx*HW;BF=byZ(.7,1.6,ZC,Z0,.5);
-    for(let i=0;i<N(170000);i++){const z=rr(Z0,ZC),y=rr(FY,TOP);const bz=((z-Z0)%BAY)/BAY,lvl=y<5.2?0:1;
-      const pil=bz<.09||bz>.91,cor=Math.abs(y-5.2)<.25||Math.abs(y-TOP+.3)<.3;
-      let inset=0,c=wood();
-      if(!pil&&!cor){if(lvl===0){const dx=(bz-.5)*BAY,ah=y-FY,door=Math.abs(dx)<1.05&&(ah<2.6||Math.hypot(dx,ah-2.6)<1.05);
-          if(door&&((Math.floor((z-Z0)/BAY))&1)===0){c=sc(dwood(),.3);inset=.5}else{const pb=Math.abs(dx)>1.3||ah<.9;c=pb?dwood():wood();inset=.08}}
-        else{const dx=(bz-.5)*BAY,ah=y-5.6,win=Math.abs(dx)<1.2&&(ah<4.2||Math.hypot(dx,ah-4.2)<1.2)&&ah>0;if(win){c=sc(dwood(),.55);inset=.35}}}
-      if(pil)inset=-.18;if(cor)inset=-.25;
+  // ===================== MUROS LATERALES: sitiales tallados, columnas, galería y ventanales =====================
+  const archE=(xo,z0,ys,a,yb,c,al)=>{const pts=[];for(let k=0;k<=12;k++){const th=Math.PI-k/12*Math.PI/3;pts.push([z0+a+2*a*Math.cos(th),ys+2*a*Math.sin(th)])}
+    const sg=(p,q)=>E([xo,p[1],p[0]],[xo,q[1],q[0]],c,al);for(let k=0;k<12;k++){sg(pts[k],pts[k+1]);sg([2*z0-pts[k][0],pts[k][1]],[2*z0-pts[k+1][0],pts[k+1][1]])}
+    sg([z0-a,yb],[z0-a,ys]);sg([z0+a,yb],[z0+a,ys])};
+  const CARV=()=>mix(wood(),[.32,.24,.15],.3);
+  // celosía colgante: banda de madera calada con arquillos apuntados y un trifolio encima
+  const lace=(x,yt,h,z0,z1,sx,dens)=>{const pp=h*.95;for(let i=0;i<N((z1-z0)*h*dens);i++){const z=rr(z0,z1),v=rr(0,h),u=(((z-Z0)%pp)+pp)%pp-pp/2;
+    if(v<h*.78&&parch(Math.abs(u)-pp*.25,v-h*.22,pp*.16))continue;if(Math.hypot(u,v-h*.8)<h*.08)continue;
+    P([x+sx*(R()*.02),yt-h+v,z],CARV(),[-sx,0,0],1.9)}};
+  for(const sx of[-1,1]){const xw=sx*HW,xi=d=>xw-sx*d;BF=byZ(.7,1.6,ZC,Z0,.5);
+    // el muro: respaldos con arcos apuntados, friso de arquería ciega y ventanales ciegos con tracería
+    for(let i=0;i<N(250000);i++){const z=rr(Z0,ZC),y=rr(FY,TOP),fl=flo(z),v=y-fl;if(v<0||nearCol(z)<.4)continue;
+      let inset=0,c;
+      if(v<3.1){const u=(((z-Z0)%SW)+SW)%SW-SW/2;
+        if(v<.5){const f=Math.sin(u*52);c=mix(dwood(),wood(),.5+.5*f);inset=.025*f}
+        else if(v>.75&&parch(u,v-2.2,.32)){const tr=Math.hypot(u,v-2.45),ring=tr<.1&&tr>.065;c=ring?wood():sc(dwood(),.55);inset=ring?0:.08}
+        else if(v>.65&&parch(u,v-2.2,.4)){c=CARV();inset=-.03}
+        else{c=dwood();inset=0}}
+      else if(y<GY-.3){const v2=y-(fl+3.1),H=GY-.3-(fl+3.1),pp=.48,u=(((z-Z0)%pp)+pp)%pp-pp/2;
+        if(v2<.14||v2>H-.14){c=CARV();inset=-.06-.03*Math.sin(z*40)}
+        else if(H>.9&&v2>.3&&parch(u,v2-(H-.55),.16)){c=sc(dwood(),.6);inset=.06}
+        else if(Math.abs(Math.abs(u)-.24)<.025){c=wood();inset=-.03}
+        else{c=dwood();inset=0}}
+      else{const dz=(((z-Z0)%BAY)+BAY)%BAY-BAY/2;
+        if(y<GY+.3){c=dwood();inset=.05}
+        else if(y>TOP-.45){const dt=Math.sin(z*28)>0;c=dt?wood():dwood();inset=dt?-.28:-.18}
+        else{const lan=y>GY+.9&&parch(Math.abs(dz)-.6,y-9.4,.4),ro=Math.hypot(dz,y-10.75),oc=ro<.42;
+          if(lan||oc){c=mix([.02,.022,.028],[.07,.07,.08],R());inset=.4}
+          else if(ro<.5){c=CARV();inset=.04}
+          else if(y>GY+.8&&parch(dz,y-9.6,1.25)){c=wood();inset=.14}
+          else if(y>GY+.68&&parch(dz,y-9.6,1.4)){c=CARV();inset=-.05}
+          else{const pan=Math.abs(((y-GY)%1.7)-.85)<.05||(Math.abs(dz)>1.85&&Math.abs(dz)<1.92);c=pan?dwood():wood();inset=.02}}}
       P([xw+sx*inset,y,z],c,[-sx,0,0],2.3)}
-    for(let zb=Z0;zb<ZC;zb+=BAY){const zm=zb+BAY/2;
-      for(const z of[zb+.4,zb+BAY-.4])E([xw-sx*.2,FY,z],[xw-sx*.2,TOP,z],WE,.25);
-      if(((Math.floor((zb-Z0+.01)/BAY))&1)===0){let pv=null;for(let k=0;k<=16;k++){const a=Math.PI*k/16,q=[xw-sx*.05,FY+2.6+Math.sin(a)*1.05,zm-Math.cos(a)*1.05];if(pv)E(pv,q,WE,.4);pv=q}E([xw-sx*.05,FY,zm-1.05],[xw-sx*.05,FY+2.6,zm-1.05],WE,.4);E([xw-sx*.05,FY,zm+1.05],[xw-sx*.05,FY+2.6,zm+1.05],WE,.4)}
-      {let pv=null;for(let k=0;k<=16;k++){const a=Math.PI*k/16,q=[xw-sx*.05,5.6+4.2+Math.sin(a)*1.2,zm-Math.cos(a)*1.2];if(pv)E(pv,q,WE,.3);pv=q}E([xw-sx*.05,5.6,zm-1.2],[xw-sx*.05,9.8,zm-1.2],WE,.3);E([xw-sx*.05,5.6,zm+1.2],[xw-sx*.05,9.8,zm+1.2],WE,.3);E([xw-sx*.05,5.6,zm],[xw-sx*.05,11,zm],WE,.18)}}
-    for(const y of[5.2,TOP-.3])E([xw-sx*.26,y,Z0],[xw-sx*.26,y,ZC],GE,.4);
-    // muebles bajos con velas a lo largo del muro (como bancos de órgano)
-    BF=byZ(1.2,1.5,ZC,Z0,.4);
-    for(let z=-17;z<5;z+=3.3){box([xw-sx*.75,FY+.7,z],[.55,.7,1.45],LW(dwood),1800,{edge:WE,ea:.18});for(let k=0;k<4;k++){const cz=z-1.1+k*.73,cb=[xw-sx*.75,FY+1.4,cz],h=rr(.12,.4);
-      for(let i=0;i<N(60);i++)P(add(cb,[rr(-.03,.03),R()*h,rr(-.03,.03)]),mix([.9,.85,.72],[.6,.55,.45],R()),null,1.9);GR=5;PA=.06;for(let i=0;i<N(18);i++)pt(add(cb,[rr(-.01,.01),h+.04+R()*.05,rr(-.01,.01)]),[1,.78,.4],2.3);GR=0;PA=0;gp(add(cb,[0,h+.06,0]),CAN,20,.12)}}}
+    // perfiles de los ventanales y la cornisa
+    for(let k=0;k<COLZ.length-1;k++){const zm=(COLZ[k]+COLZ[k+1])/2;archE(xi(.06),zm,9.6,1.4,GY+.68,WE,.4);archE(xi(.02),zm,9.6,1.25,GY+.8,WE,.25);
+      for(const o of[-.6,.6])archE(xi(.02),zm+o,9.4,.4,GY+.9,WE,.25);
+      let pv=null;for(let j=0;j<=20;j++){const an=j/20*TAU,q=[xi(.02),10.75+Math.sin(an)*.47,zm+Math.cos(an)*.47];if(pv)E(pv,q,WE,.3);pv=q}}
+    E([xi(.3),TOP-.45,Z0],[xi(.3),TOP-.45,ZC],GE,.35);
+    // columnas en haz: fuste estriado, basa moldurada y capiteles de hojas
+    BF=byZ(.8,1.6,ZC,Z0,.5);
+    for(const zc of COLZ){const fl=flo(zc);
+      for(const[cx,cz,r,fn]of[[xi(.34),zc,.26,16],[xi(.2),zc-.36,.12,8],[xi(.2),zc+.36,.12,8]]){const H=TOP-.5-fl;
+        for(let i=0;i<N(H*r*3400);i++){const an=R()*TAU,n=[Math.cos(an),0,Math.sin(an)];if(n[0]*sx>.35)continue;const y=fl+R()*H,v=y-fl;
+          let q=r*(1+.07*Math.cos(an*fn)),cap=false;
+          if(v<.55)q=r*(1.3+.1*Math.sin(v/.55*Math.PI*3)),cap=true;
+          for(const c0 of[GY-.75,TOP-1.15])if(y>c0&&y<c0+.45){const k=(y-c0)/.45;q=r*(1+.6*k*k+.15*Math.sin(an*9+k*12)*k);cap=true}
+          P([cx+n[0]*q,y,cz+n[2]*q],cap?CARV():wood(),n,2.1)}
+        if(r>.2){E([cx,fl+.55,cz-r],[cx,GY-.75,cz-r],WE,.3);E([cx,fl+.55,cz+r],[cx,GY-.75,cz+r],WE,.3);E([cx,GY,cz-r],[cx,TOP-1.15,cz-r],WE,.25);E([cx,GY,cz+r],[cx,TOP-1.15,cz+r],WE,.25)}}}
+    // galería: forjado, frente con dentículos, celosía colgante y balaustrada entre columnas
+    BF=byZ(1,1.6,ZC,Z0,.4);
+    for(let i=0;i<N(22000);i++){const z=rr(Z0,ZC);P([xi(rr(0,1.15)),GY-.3,z],dwood(),[0,-1,0],2.3)}
+    for(let i=0;i<N(26000);i++){const z=rr(Z0,ZC),y=rr(GY-.3,GY+.03),dt=y<GY-.17&&Math.sin(z*30)>0;if(nearCol(z)<.3)continue;P([xi(1.15+(dt?.04:0)),y,z],dt?wood():CARV(),[-sx,0,0],2.1)}
+    E([xi(1.17),GY+.03,Z0],[xi(1.17),GY+.03,ZC],GE,.3);E([xi(1.2),GY-.3,Z0],[xi(1.2),GY-.3,ZC],WE,.35);
+    for(let k=0;k<COLZ.length-1;k++){const z0=COLZ[k]+.5,z1=COLZ[k+1]-.5;lace(xi(1.16),GY-.3,.34,z0,z1,sx,2600);bal([xi(1.08),GY+.03,z0],[xi(1.08),GY+.03,z1],.85,.27)}
+    // sitiales: asiento, divisores con voluta, dosel con celosía, pináculos y velas
+    BF=byZ(1.1,1.5,ZC,Z0,.4);
+    for(const st of STALLS){if(st.sx!==sx)continue;const{zb,zc,fl}=st;
+      box([xi(.44),fl+.47,zc],[.24,.035,SW/2-.05],LW(wood),420,{edge:WE,ea:.1});
+      box([xi(.67),fl+.23,zc],[.02,.22,SW/2-.05],LW(dwood),220);
+      for(const e of[zb+.03,zb+SW-.03]){box([xi(.42),fl+.6,e],[.32,.3,.025],LW(dwood),300,{edge:WE,ea:.1});
+        for(let i=0;i<N(70);i++){const d=sphere();P([xi(.72)+d[0]*.06,fl+.93+d[1]*.07,e+d[2]*.04],wood(),d,2)}}
+      archE(xi(.02),zc,fl+2.2,.32,fl+.75,WE,.2);
+      box([xi(.48),fl+3.12,zc],[.48,.045,SW/2],LW(wood),520,{edge:WE,ea:.12});
+      lace(xi(.96),fl+3.08,.3,zb,zb+SW,sx,3400);
+      {const b=[xi(.92),fl+3.17,zb];for(let i=0;i<N(200);i++){const t=Math.pow(R(),.8),cr=Math.sin(t*Math.PI*5)>.6?.03:0,r=.065*(1-t)+.012+cr,an=R()*TAU;P(add(b,[Math.cos(an)*r,t*.62,Math.sin(an)*r]),wood(),[Math.cos(an),.3,Math.sin(an)],1.9)}E(b,add(b,[0,.62,0]),WE,.3)}
+      if(st.cand){const b=[xi(.55),fl+3.17,zc];for(let i=0;i<N(60);i++)P(add(b,[rr(-.012,.012),R()*.32,rr(-.012,.012)]),iron(),null,1.8);
+        for(const o of[-.14,0,.14]){const tip=add(b,[0,.32+(o?0:.06),o]),ch=rr(.1,.25);if(o)ln(add(b,[0,.26,0]),tip,[.35,.32,.3],.2);
+          for(let i=0;i<N(40);i++)P(add(tip,[rr(-.014,.014),R()*ch,rr(-.014,.014)]),mix([.95,.9,.78],[.65,.6,.5],R()),null,1.8);
+          const fl2=add(tip,[0,ch+.06,0]);GR=5;PA=.06;for(let i=0;i<N(16);i++)pt(add(fl2,[rr(-.01,.01),R()*.025,rr(-.01,.01)]),[1,.82,.45],2.2);GR=0;PA=0;gp(fl2,CAN,20,.13);gp(fl2,[1,.55,.22],55,.025)}}}
+    // frente bajo tallado con cruces (como un reclinatorio corrido)
+    for(let i=0;i<N(34000);i++){const z=rr(Z0+.4,ZC-.6);if(nearCol(z)<.5||(z>DZ-.4&&z<DZ+.9))continue;const fl=flo(z),py=R(),y=fl+py,pz=((((z-Z0)%.76)+.76)%.76)/.76;
+      const fr=pz<.09||pz>.91||py<.12||py>.9,cr=(Math.abs(pz-.5)<.045&&py>.28&&py<.78)||(Math.abs(py-.6)<.035&&Math.abs(pz-.5)<.2);
+      P([xi(1.3)+sx*(fr?-.02:cr?-.035:.03),y,z],fr||cr?CARV():dwood(),[-sx,0,0],2.1)}
+    for(let i=0;i<N(13000);i++){const z=rr(Z0+.4,ZC-.6);if(nearCol(z)<.5||(z>DZ-.4&&z<DZ+.9))continue;P([xi(rr(1.08,1.4)),flo(z)+1.02,z],wood(),[0,1,0],2.1)}
+    for(let k=0;k<COLZ.length-1;k++)for(const[z0,z1]of[[COLZ[k]+.5,COLZ[k+1]-.5]]){const a0=Math.max(z0,Z0+.4),a1=Math.min(z1,ZC-.6);if(a1<=a0)continue;
+      if(a0<DZ&&a1>DZ){E([xi(1.4),FY+1.03,a0],[xi(1.4),FY+1.03,DZ-.4],GE,.3);E([xi(1.4),DY+1.03,DZ+.9],[xi(1.4),DY+1.03,a1],GE,.3)}else E([xi(1.4),flo(a0)+1.03,a0],[xi(1.4),flo(a0)+1.03,a1],GE,.3)}}
   // ===================== BÓVEDA DE MADERA =====================
   BF=byH(.4,1,TOP,TOP+6,.4);
   for(let zb=Z0+BAY;zb<ZC;zb+=BAY){for(let i=0;i<N(9000);i++){const x=rr(-HW,HW),t=R();P([x,vy(x)-t*.5,zb+rr(-.2,.2)],wood(),[0,-1,0],2.2)}
@@ -849,6 +933,34 @@ const ACTS=[
   const TP=[0,DY,8.6];
   const HL=[{p:[0,8.6,ZC-3],c:LIT,i:2.4,r:7,a:.05},{p:[0,6,ZC-5],c:LIT,i:1.2,r:5},{p:[-2.05,DY+2.3,7.4],c:CAN,i:.45,r:2.2},{p:[2.05,DY+2.3,7.4],c:CAN,i:.45,r:2.2},{p:[0,3.5,-2],c:[.6,.64,.75],i:.75,r:9},{p:[0,5.5,4],c:[.7,.72,.8],i:.35,r:5}];
   model('cazadora',{tint:c=>{const l=(c[0]+c[1]+c[2])/3;return mix(c,[l,l*.98,l*1.02],.45)},pos:TP,s:3.1,yaw:face(0,8.6,0,-20)+.18,n:420000,hot:()=>false,b0:2.2,bs:2,gain:1.12,sz:2.75,ea:.06,ke:.7,edge:[.7,.72,.75],light:HL});
+  // mesita redonda a su lado, como en la sala del juego: una copa vacía y una carta lacrada
+  {const TB=[1.42,DY,8.35],th=.92,rt=.3;BF=()=>2.4+R()*.6;
+    for(let i=0;i<N(6500);i++){const an=R()*TAU,q=Math.sqrt(R())*rt,g=.5+.5*Math.sin(q*70+Math.sin(an*3)*2);P(add(TB,[Math.cos(an)*q,th,Math.sin(an)*q]),mix([.07,.05,.045],[.22,.16,.12],g*.5+R()*.3),[0,1,0],2)}
+    for(let i=0;i<N(2400);i++){const an=R()*TAU,y=rr(-.05,0),r=rt+.012*Math.sin((y+.05)/.05*Math.PI);P(add(TB,[Math.cos(an)*r,th+y,Math.sin(an)*r]),wood(),[Math.cos(an),0,Math.sin(an)],1.9)}
+    {let pv=null;for(let k=0;k<=36;k++){const an=k/36*TAU,q=add(TB,[Math.cos(an)*(rt+.012),th+.002,Math.sin(an)*(rt+.012)]);if(pv)E(pv,q,WE,.5);pv=q}}
+    for(let i=0;i<N(2600);i++){const t=R(),y=.16+t*(th-.21),r=.028+.03*Math.pow(Math.sin(t*Math.PI*2.5+.5),2)+.035*Math.exp(-Math.pow((t-.1)/.07,2))+.02*Math.exp(-Math.pow((t-.95)/.04,2)),an=R()*TAU,n=[Math.cos(an),0,Math.sin(an)];P(add(TB,[n[0]*r,y,n[2]*r]),wood(),n,1.9)}
+    for(let k=0;k<3;k++){const an=k/3*TAU+.4,d=[Math.cos(an),0,Math.sin(an)],path=bez([add(TB,[d[0]*.05,.24,d[2]*.05]),add(TB,[d[0]*.2,.2,d[2]*.2]),add(TB,[d[0]*.29,.02,d[2]*.29])],12);
+      for(const q of path)for(let i=0;i<N(40);i++)P(add(q,jit(.035)),wood(),null,1.9);for(let j=0;j<path.length-1;j++)E(path[j],path[j+1],WE,.4)}
+    // copa
+    const GL=add(TB,[-.1,th,.07]),bowl=t=>.012+.04*Math.sin(Math.min(1,t*1.25)*Math.PI*.62);
+    for(let i=0;i<N(300);i++){const an=R()*TAU,q=Math.sqrt(R())*.045;pt(add(GL,[Math.cos(an)*q,.004,Math.sin(an)*q]),[.42,.44,.47],1.6)}
+    for(let i=0;i<N(160);i++)pt(add(GL,[rr(-.005,.005),.005+R()*.085,rr(-.005,.005)]),[.55,.57,.6],1.6);
+    for(let i=0;i<N(900);i++){const t=R(),an=R()*TAU,r=bowl(t),b=Math.max(0,Math.cos(an-2.2));gp(add(GL,[Math.cos(an)*r,.09+t*.11,Math.sin(an)*r]),[.85,.88,.92],rr(1.3,2),.08+.35*b*b)}
+    {let pv=null;for(let k=0;k<=24;k++){const an=k/24*TAU,q=add(GL,[Math.cos(an)*bowl(1),.2,Math.sin(an)*bowl(1)]);if(pv)ln(pv,q,[.9,.92,.95],.25);pv=q}}
+    for(let i=0;i<N(120);i++){const an=R()*TAU,q=Math.sqrt(R())*.018;pt(add(GL,[Math.cos(an)*q,.1+R()*.012,Math.sin(an)*q]),[.32,.02,.04],1.8)}
+    // carta con sello de lacre
+    const LT=add(TB,[.09,th+.004,-.08]),ya=.5,c=Math.cos(ya),s=Math.sin(ya),Q=(u,v)=>[LT[0]+c*u-s*v,LT[1],LT[2]+s*u+c*v];
+    for(let i=0;i<N(700);i++){const u=rr(-.085,.085),v=rr(-.055,.055);P(Q(u,v),mix([.62,.58,.5],[.78,.74,.64],R()),[0,1,0],1.7)}
+    E(Q(-.085,.055),Q(0,0),[.35,.32,.28],.4);E(Q(.085,.055),Q(0,0),[.35,.32,.28],.4);
+    for(let i=0;i<N(90);i++){const an=R()*TAU,q=Math.sqrt(R())*.016;pt(add(Q(Math.cos(an)*q,Math.sin(an)*q),[0,.003,0]),mix([.4,.02,.02],[.7,.06,.05],R()),1.8)}}
+  // banco de ofrendas al pie del reloj, con lirios blancos
+  BF=byZ(.9,1.4,ZC,0,.4);
+  {const ab=[0,DY,ZC-1.5];box(add(ab,[0,.3,0]),[2.4,.3,.3],LW(dwood),7000,{edge:WE,ea:.25});box(add(ab,[0,.63,0]),[2.55,.03,.36],LW(wood),3000,{edge:GE,ea:.2});
+    for(const[fx,fa]of[[-1.3,.3],[-.95,-.2],[-.2,.5],[.15,-.4],[.9,.1],[1.25,.7]]){const base=add(ab,[fx,.66,rr(-.1,.1)]),st=add(base,[rr(-.12,.12),.07,rr(-.12,-.04)]);
+      tube(bez([add(base,[-.3,0,rr(-.05,.05)]),add(base,[0,.03,0]),st],8),()=>.006,120,()=>mix([.05,.1,.04],[.15,.25,.1],R()),1.7);
+      for(let j=0;j<6;j++){const a=fa+j/6*TAU,d=[Math.cos(a),0,Math.sin(a)];for(let i=0;i<N(70);i++){const t=R(),w=Math.sin(t*Math.PI)*.022*(R()*2-1);
+        pt(add(st,[d[0]*t*.085-d[2]*w,.025+t*.03+t*t*.04,d[2]*t*.085+d[0]*w]),mix([.95,.93,.88],[.75,.75,.68],t*.5+R()*.2),1.8)}}
+      for(let i=0;i<N(12);i++)pt(add(st,[rr(-.01,.01),.03+R()*.04,rr(-.01,.01)]),[.9,.75,.35],1.9);gp(add(st,[0,.05,0]),[1,.98,.9],18,.05)}}
   // velas a los pies del trono
   BF=()=>2.6+R()*.5;
   for(let k=0;k<14;k++){const sx=k%2?1:-1,c=[sx*rr(1.3,2.6),DY,rr(DZ+.4,TP[2]+.4)];const h=rr(.06,.3);
@@ -858,7 +970,6 @@ const ACTS=[
   BF=()=>.5+R()*2;GR=27;
   for(let i=0;i<N(2200);i++){const x=rr(-HW,HW),z=rr(-16,ZC-1),y=(z>DZ?DY:FY)+R()*R()*1.6,pl=poolAt(x,z);gp([x,y,z],mix([.5,.52,.56],[.9,.88,.78],Math.min(1,pl)),rr(60,180),.012+.012*Math.min(1,pl))}
   GR=0;BF=null;RIM=[0,0,0]}},
-
 {n:'VIII',title:'El primer cazador',sub:'Un anciano entre las flores, bajo la luna.',dur:17,needs:['gehrman','silla','arbol','taller','lapidas','orante'],
  cam:{yaw:.06,sw:.1,p:.24,d:10.5,f:1.7,y:0,push:5,rp:.08,c:[0,2,0],c2:[.15,2.4,0],T:[.4,15.5]},sky:{top:[.02,.025,.055],bot:[.15,.15,.21]},glow:{p:[-14,30,58],r:24,c:[.3,.3,.36]},
  fog:{c:[.12,.12,.17],k:.02},wx:{v:[.35,-.02,.05],c:[.97,.97,1],tu:.25,la:0,pa:.8,ps:3},wind:.14,ground:-1,tent:0,
@@ -1305,6 +1416,7 @@ void main(){
    else{al*=smoothstep(41.,41.8,t);float f=max(0.,t-41.8);p.y-=f*f*.35+f*.05;}}
  else if(gr<25.5){float k=clamp((t-33.5-rn*4.)/3.5,0.,1.);vec3 tg=uPiv+vec3(sin(rn*41.),cos(rn*37.),0.)*.12*(1.-k);p=mix(p,tg,k*k*(3.-2.*k));
    p.x+=sin(t*2.+rn*30.)*.08*sin(3.1416*k);col=mix(col,vec3(.85,.04,.04),min(1.,k*2.5));al*=1.-k*k;}
+ else if(gr>28.5&&gr<29.5){float f=fract(t),e=1.-exp(-f*13.)*cos(f*26.);p=rz(p,uPiv,(floor(t)+e)*pr);}
  else if(gr>27.5&&gr<28.5){float dl=floor(pr/1000.),r2=mod(pr,1000.),ang=mod(r2,10.),sp=floor(r2/10.)/100.,tt=mod(max(0.,t-dl),7.);p.xz+=vec2(sin(ang),cos(ang))*sp*tt;p.y+=abs(sin(tt*15.+ang*3.))*.16*sp;al*=smoothstep(0.,.6,tt)*(1.-smoothstep(5.6,7.,tt));}
  if(uFin>.5&&(gr<9.5||gr>11.5)&&(gr<23.5||gr>24.5))al*=1.-smoothstep(37.5,41.,t);
  if(uOut>0.&&(gr<9.5||gr>11.5)&&(gr<23.5||gr>24.5)){float k=clamp(uOut*1.7-rn*.7,0.,1.);p+=vec3(sin(rn*50.+t*.5)*.4,1.3,cos(rn*31.)*.4)*k*k;al*=1.-k;col=mix(col,vec3(.75,.06,.04),k*.8);}
