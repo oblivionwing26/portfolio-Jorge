@@ -1252,27 +1252,177 @@ const ACTS=[
     coat:[.72,.7,.66],capeCol:[.78,.76,.72],cape:true,capeLen:.3,coatLen:.02,closed:true,hair:[.2,.18,.18],b0:4+i*.6,bs:2.5,dens:.7}));
   B=3;GR=5;PA=1.4;for(let i=0;i<N(1200);i++)pt([rr(-.5,.5),Y0+R()*.3,FZ-.3+rr(-.2,.2)],[.8,.78,.75],rr(2,4),.35);GR=0;PA=0}},
 
-{n:'',title:'Yharnam, la Reina',sub:'',dur:21,
- cam:{yaw:0,sw:.22,p:.06,d:3.6,f:2.05,y:-.35,push:.7},sky:{top:[.02,0,.01],bot:[.12,.02,.03]},glow:{p:[0,.5,2.2],r:1,c:[.45,.04,.04]},
- fog:{c:[.1,.02,.02],k:.1},wx:{v:[0,.06,0],c:[1,.15,.1],tu:.15,la:0,pa:.6,ps:2.4},wind:0,ground:-1,tent:0,
+{n:'',title:'Yharnam, la Reina',sub:'Una reina velada llora sangre entre las ruinas.',dur:21,needs:['reina'],
+ cam:{yaw:0,sw:.05,p:.04,d:20,f:1.6,rf:.6,y:0,push:15.4,rp:.13,c:[0,3.6,0],c2:[0,1.95,0],T:[.5,17.6]},sky:{top:[.006,.008,.014],bot:[.04,.048,.065]},glow:{p:[0,15,70],r:9,c:[.3,.33,.42]},
+ fog:{c:[.05,.06,.08],k:.03},wx:{v:[.015,-.03,0],c:[.75,.82,.95],tu:.1,la:0,pa:.45,ps:2},wind:0,ground:-1,tent:0,
  snd:{f:43.7,dg:.06,nf:400,ng:.02,heart:1},
- build(){RIM=[.7,.12,.08];const st=()=>mix([.16,.12,.12],[.34,.27,.26],R()),E=[.55,.35,.33];
-  BF=byZ(0,1.5,-1.5,6,.5);ground(15000,[-2.6,2.6,-1.5,6.2],()=>-1,()=>mix([.06,.04,.04],[.17,.12,.12],R()),2.5);
-  BF=byZ(.8,3,-.5,6,.5);
-  for(let z=-.3;z<=5.8;z+=1.2){for(const sx of[-1,1]){const x=sx*1.45;tube([[x,-1,z],[x,1.3,z]],()=>.11,2400,st,2.2,{line:E,la:.2});box([x,1.38,z],[.16,.07,.16],st,1400,{edge:E,ea:.12});box([x,-.95,z],[.16,.05,.16],st,1400,{edge:E,ea:.12});
-      if(z+1.2<=5.8){const ar=bez([[x,1.46,z],[x,2.05,z+.6],[x,1.46,z+1.2]],12);for(let j=0;j<12;j++)ln(ar[j],ar[j+1],E,.3)}}
-    for(const sx of[-1,1]){const ar=bez([[sx*1.45,1.46,z],[sx*1.4,2.35,z],[0,2.4,z]],14);for(let j=0;j<14;j++){ln(ar[j],ar[j+1],E,.3);for(let i=0;i<8;i++)pt(add(mix(ar[j],ar[j+1],R()),jit(.03)),st(),2.2)}}}
-  BF=byH(1.5,3,-1,2.5,.4);box([0,.6,6.3],[2.6,1.8,.06],st,380);win([0,-1,6.22],[1,0,0],[0,1,0],1.2,2.8,[.9,.1,.08],E);
-  for(const[x,z]of[[-1,.6],[1,.7],[-.9,3],[.9,3.2],[-.4,4.6],[.5,4.8]]){const b=[x,-1,z];BF=null;B=2+z*.3;ln(b,add(b,[0,.55,0]),[.55,.42,.3],.5);
-    for(let k=0;k<5;k++){const an=k/5*TAU,c=add(b,[Math.cos(an)*.09,.58,Math.sin(an)*.09]);GR=5;PA=.05;for(let i=0;i<N(16);i++)pt(add(c,jit(.01)),[1,.7,.3],2.4);GR=0;PA=0;gp(c,[1,.45,.2],22,.12)}}
-  figure({pos:[0,-1,1.8],s:2.3,yaw:0,coat:[.3,.06,.07],skin:[.85,.78,.75],dark:[.12,.04,.05],coatLen:0,flare:2.3,closed:true,belt:false,cape:true,capeCol:[.25,.05,.06],capeLen:.3,
-    hair:[.15,.08,.08],b0:2.5,bs:4.5,arms:{r:[[.13,.78,0],[.17,.62,-.08],[.05,.56,-.15]],l:[[-.13,.78,0],[-.26,.66,-.12],[-.36,.6,-.3]]}},()=>{
-    for(let i=0;i<N(9000);i++){const an=rr(-1,1)*(.8+R()*.5),y=.6-Math.pow(R(),1.6)*.4,t=(.6-y)/.6,r=(.115+.1*t*2.3)*1.03;pt([Math.sin(an)*r,y,-Math.cos(an)*r*.8],mix([.5,0,.02],[1,.06,.06],R()),2.2)}
-    GR=6;PA=.85;for(let i=0;i<N(160);i++){const an=rr(-.7,.7),r=.17;pt([Math.sin(an)*r,.45,-Math.cos(an)*r*.8-.01],[.9,.03,.05],2.6)}GR=0;
-    GR=2;for(let i=0;i<N(7000);i++){const t=R(),y=1-t*.25,r=.05+t*.11,an=R()*TAU;PA=t*.4;pt([Math.sin(an)*r,y,-Math.cos(an)*r],mix([.6,.48,.48],[.85,.72,.7],R()),1.8,.55)}GR=0;PA=0;
-    let prev=null;for(let k=0;k<=24;k++){const an=k/24*TAU,q=[Math.sin(an)*.06,.985,-Math.cos(an)*.06];if(prev)ln(prev,q,[1,.8,.4],.5);prev=q;if(k%3===0)ln(q,add(q,[0,.05,0]),[1,.8,.4],.5)}
-    for(let i=0;i<N(4000);i++){const an=Math.PI+rr(-1.2,1.2),q=rr(.25,.75);pt([Math.sin(an)*q,.006,-Math.cos(an)*q*1.3],shade(mix([.3,.06,.07],[.15,.03,.04],R()),[0,1,0]),2.2)}});
-  B=5;for(let i=0;i<N(300);i++)pt([rr(-1.4,1.4),rr(-.8,1.6),rr(.4,3.4)],[.75,.03,.05],rr(2,3.5))}},
+ build(a){RIM=[0,0,0];B=0;
+  // la Reina en una sala gótica en ruinas: arcos abiertos a la noche, la luna detrás de su cabeza, hojas secas, velas y sangre
+  const FY=0,HW=9,Z0=-18,ZB=6.6,BAY=(6.6+18)/5,TOPW=13.5,QP=[0,.36,0];
+  const face=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z)-Math.PI;
+  const LS=[],AMB=[.028,.032,.042];
+  const addL=(p,c,i,r)=>LS.push({p,c,i,r,r2:(r*4)*(r*4)});
+  const lum=(p,n)=>{let r=AMB[0],g=AMB[1],b=AMB[2];for(const L of LS){const dx=L.p[0]-p[0],dy=L.p[1]-p[1],dz=L.p[2]-p[2],d2=dx*dx+dy*dy+dz*dz;if(d2>L.r2)continue;
+    const d=Math.sqrt(d2)+1e-4,lam=n?Math.max(0,(n[0]*dx+n[1]*dy+n[2]*dz)/d):.6,k=L.i/(1+d2/(L.r*L.r))*(.22+.78*lam);r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[r,g,b]};
+  const P=(p,c,n,s=2.2,ex=0)=>{const l=lum(p,n);pt(p,[c[0]*(l[0]+ex*.85),c[1]*(l[1]+ex*.92),c[2]*(l[2]+ex)],s*(.8+R()*.4))};
+  const LW=f=>p=>{const c=f(),l=lum(p,null);return[c[0]*l[0]*1.3,c[1]*l[1]*1.3,c[2]*l[2]*1.3]};
+  const E=(p,q,c,al)=>{const l=lum(mix(p,q,.5),null),k=Math.min(2.2,(l[0]+l[1]+l[2])/3);if(k>.03)ln(p,q,c,al*k)};
+  const stone=()=>R()<.05?[.05,.05,.055]:mix([.11,.11,.12],[.3,.295,.3],R()),dstone=()=>mix([.05,.05,.056],[.14,.14,.15],R()),moss=()=>mix([.07,.09,.06],[.15,.18,.11],R());
+  const CARV=()=>mix(stone(),[.42,.42,.44],.25);
+  const MOON=[.74,.82,1],CAN=[1,.7,.45],SE=[.42,.45,.52],GE=[.75,.8,.92];
+  const parch=(u,v,a)=>Math.abs(u)<a&&(v<0||(Math.hypot(u+a,v)<2*a&&Math.hypot(u-a,v)<2*a));
+  const archPts=(a,ys,n=12)=>{const Lp=[];for(let k=0;k<=n;k++){const th=Math.PI-k/n*Math.PI/3;Lp.push([a+2*a*Math.cos(th),ys+2*a*Math.sin(th)])}const out=Lp.slice();for(let k=n-1;k>=0;k--)out.push([-Lp[k][0],Lp[k][1]]);return out};
+  // ---- luces ----
+  const ARC=[-5.3,0,5.3];for(const x of ARC)addL([x,6,ZB+1.4],MOON,x?1:1.35,9);
+  addL([0,15,-4],[.45,.5,.66],.45,14);addL([0,8.5,1.5],[.5,.56,.72],.95,9);addL([-5,4.5,2.5],[.5,.56,.72],.45,5);addL([5,4.5,2.5],[.5,.56,.72],.45,5);addL([0,3,-7],[.55,.6,.75],.35,8);
+  const CLS=[];
+  for(let k=0;k<12;k++){const an=(k+.5)/12*TAU;if(Math.abs(Math.atan2(Math.sin(an),Math.cos(an)))<.42)continue;CLS.push({p:[Math.sin(an)*3.95,FY,-Math.cos(an)*3.95],n:4+Math.floor(R()*7),blk:R()<.4})}
+  const COLZ=[];for(let k=0;k<=5;k++)COLZ.push(Z0+k*BAY);
+  for(const sx of[-1,1])for(const zc of COLZ.slice(0,5))if(R()<.7)CLS.push({p:[sx*(HW-1.4),FY,zc+rr(-.6,.6)],n:5+Math.floor(R()*8),blk:R()<.5});
+  for(const[x,z]of[[-2.7,-7],[2.6,-7.6],[-2.9,-13],[3,-12.4],[-1.8,-16.5],[2,-16]])CLS.push({p:[x,FY,z],n:5+Math.floor(R()*7),blk:R()<.5});
+  for(const c of CLS)addL(add(c.p,[0,(c.blk?.45:0)+.45,0]),CAN,.07+.014*c.n,2.2);
+  // ---- la luz de la luna que entra por los arcos del fondo ----
+  const balSolid=(x,y)=>{const cw=.7,u=(((x%cw)+cw)%cw)-cw/2;if(y<.15||(y>1&&y<1.17)||Math.abs(u)>.3)return true;return!((parch(u,y-.62,.22)&&y>.22)||Math.hypot(u,y-.87)<.08)};
+  const openAt=(x,y)=>{if(y<0)return false;for(const c of ARC){const u=x-c;if(Math.abs(u)>2.3)continue;
+      let o;if(c===0)o=parch(u,y-6.1,2.05)&&!(y>8.6&&Math.abs(Math.hypot(Math.abs(u)-.75,y-9.05)-.45)<.06);
+      else{const ro=Math.hypot(u,y-8.4);o=parch(Math.abs(u)-1.05,y-5.9,.85)||(ro<.72&&!(ro>.45&&Math.abs(Math.sin(Math.atan2(y-8.4,u)*2))<.2))}
+      if(!o)return false;if(y<1.17&&balSolid(x,y))return false;return true}return false};
+  const sD=.38,poolAt=(x,z)=>{if(z>ZB)return 0;const y=(ZB+.4-z)*sD;return openAt(x,y+rr(-.05,.05))?.7*Math.exp(-(ZB-z)/16):0};
+  // ===================== EL CIELO DETRÁS: LUNA, NUBES, BRUMA Y AGUJAS LEJANAS =====================
+  GR=26;BF=()=>.1+R()*.6;
+  const MP=[0,15,70],MR=4;
+  for(let i=0;i<N(9000);i++){const an=R()*TAU,q=Math.sqrt(R())*MR,u=Math.cos(an)*q,v=Math.sin(an)*q,m=.5+.5*Math.sin(u*1.3+2)*Math.sin(v*1.1-1)+.2*Math.sin(u*4+v*3);
+    pt([MP[0]+u,MP[1]+v,MP[2]],sc([.95,.96,.98],.75+.25*m-.15*(q/MR)*(q/MR)),2.6)}
+  gp(MP,[.85,.9,1],900,.12);gp(MP,[.6,.66,.8],2600,.05);gp(MP,[.4,.45,.6],6000,.025);
+  for(let i=0;i<N(650);i++){const p=[rr(-60,60),rr(-6,34),rr(35,95)],dm=Math.hypot(p[0]-MP[0],p[1]-MP[1])/30,k=Math.exp(-dm*dm);
+    gp(p,mix([.16,.18,.25],[.75,.8,.92],k),rr(250,800),rr(.012,.035)*(.5+k))}
+  for(const x of[-5.3,5.3])for(let k=0;k<4;k++)gp([x+rr(-1.5,1.5),rr(2,8),rr(14,24)],[.5,.56,.7],rr(500,800),.035);
+  for(let i=0;i<N(420);i++)gp([rr(-50,50),rr(-4,1.5),rr(10,70)],[.42,.47,.58],rr(300,900),rr(.015,.04));
+  for(let k=0;k<11;k++){const x=(R()<.5?-1:1)*rr(7,42),z=rr(32,62),h=rr(9,30),w=rr(1,2.6),base=-6;
+    for(let i=0;i<N(h*w*170);i++){const y=base+R()*h,t=(y-base)/h,ww=w*(t<.75?1:1-(t-.75)/.25*.85);pt([x+rr(-ww,ww)/2,y,z+rr(-.3,.3)],[.012,.015,.022],2.4)}
+    for(let i=0;i<N(w*260);i++){const t=Math.pow(R(),.7),y=base+h+t*h*.45;pt([x+rr(-1,1)*w*.22*(1-t),y,z],[.012,.015,.022],2.2)}
+    if(R()<.5)gp([x,base+h*.5,z],[1,.65,.35],12,.3)}
+  GR=0;
+  // ===================== MURO DEL FONDO: TRES ARCOS ABIERTOS CON TRACERÍA Y BALAUSTRADA =====================
+  BF=byZ(.3,.8,ZB,ZB+20,.4);
+  const vy=x=>TOPW+5.2*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/HW,1.4)),.65);
+  for(let i=0;i<N(420000);i++){const x=rr(-HW,HW),y=rr(0,TOPW+5.4);if(y>vy(x)||openAt(x,y))continue;
+    let inset=0,c;const nc=ARC.reduce((b,c)=>Math.abs(x-c)<Math.abs(x-b)?c:b),u=x-nc;
+    if(y<1.17&&parch(u,y-6.1,2.05)){c=dstone();inset=.4}
+    else if(parch(u,y-6.1,2.05)){const ro=Math.hypot(u,y-8.4);
+      if(nc&&(parch(Math.abs(u)-1.05,y-5.9,.98)||ro<.88)){c=mix(CARV(),[.5,.5,.53],.25);inset=.2}
+      else{const qx=u*3.2,qy=y*3.2,qf=Math.abs(Math.sin(qx)*Math.sin(qy))>.75;c=qf?sc(dstone(),.6):CARV();inset=qf?.36:.3}}
+    else if(parch(u,y-6.1,2.45)&&y>.2){const rib=Math.sin(Math.hypot(u,y-6.1)*28);c=rib>0?CARV():dstone();inset=-.08-.05*rib}
+    else{const row=Math.floor(y/.52),xo=x/1.05+(row&1)*.5,jt=Math.abs(xo-Math.round(xo))<.03||Math.abs(y/.52-Math.round(y/.52))<.05;c=jt?[.02,.02,.025]:(R()<.08?moss():stone());inset=jt?.02:0}
+    P([x,y,ZB+.1+inset],c,[0,0,-1],3.4)}
+  for(const c of ARC){const pts=archPts(2.45,6.1);for(let k=0;k<pts.length-1;k++)E([c+pts[k][0],pts[k][1],ZB],[c+pts[k+1][0],pts[k+1][1],ZB],SE,.5);
+    if(c){for(const o of[-1.05,1.05]){const q=archPts(.85,5.9);for(let k=0;k<q.length-1;k++)E([c+o+q[k][0],q[k][1],ZB+.4],[c+o+q[k+1][0],q[k+1][1],ZB+.4],GE,.35)}
+      let pv=null;for(let k=0;k<=28;k++){const an=k/28*TAU,q=[c+Math.cos(an)*.74,8.4+Math.sin(an)*.74,ZB+.4];if(pv)E(pv,q,GE,.35);pv=q}}
+    else{const q=archPts(2.05,6.1,16);for(let k=0;k<q.length-1;k++)E([q[k][0],q[k][1],ZB+.4],[q[k+1][0],q[k+1][1],ZB+.4],GE,.4)}}
+  // balaustrada gótica en los huecos: paneles calados con arquillos y óculos
+  for(let i=0;i<N(70000);i++){const x=rr(-HW,HW),y=rr(0,1.17);let inA=false;for(const c of ARC)if(Math.abs(x-c)<2.1)inA=true;if(!inA||!balSolid(x,y))continue;
+    const top=y>1;P([x,y,ZB+.3+R()*.16-(top?.05:0)],top?CARV():stone(),[0,top?1:0,top?0:-1],2.1)}
+  for(const c of ARC)for(const yy of[1.17,1,.15])E([c-2.1,yy,ZB+.28],[c+2.1,yy,ZB+.28],GE,.35);
+  // la terraza de fuera, que se pierde en la bruma
+  for(let i=0;i<N(30000);i++){const x=rr(-HW,HW),z=rr(ZB+.5,ZB+4);P([x,0,z],mix(stone(),[.3,.33,.4],.2),[0,1,0],2.4,.15)}
+  // ===================== MUROS LATERALES: ARQUERÍA, TRIFORIO Y VENTANALES ALTOS =====================
+  const zrel=z=>{let b=COLZ[0];for(const c of COLZ.slice(0,5))if(z>=c)b=c;return b};
+  for(const sx of[-1,1]){const xw=sx*HW;BF=byZ(.6,1.6,ZB,Z0,.5);
+    for(let i=0;i<N(230000);i++){const z=rr(Z0,ZB),y=rr(0,TOPW),zb=zrel(z),zm=zb+BAY/2,u=z-zm;
+      if(Math.abs(u)>BAY/2-.5)continue;
+      let inset=0,c;
+      if(y<8){if(parch(u,y-4.6,1.72))continue;else if(parch(u,y-4.6,2.05)){const rib=Math.sin(Math.hypot(u,y-4.6)*30);c=rib>0?CARV():dstone();inset=-.06-.05*rib}else c=stone()}
+      else if(y<9.7){const pp=.62,uu=(((z-Z0)%pp)+pp)%pp-pp/2;if(y<8.2||y>9.5){c=CARV();inset=-.1}else if(parch(uu,y-9.05,.2)&&y>8.35){c=sc(dstone(),.5);inset=.25}else c=stone()}
+      else{const lan=parch(Math.abs(u)-.55,y-11.7,.42)&&y>10.1,ro=Math.hypot(u,y-12.95),rose=ro<.38&&!(ro>.16&&Math.abs(Math.sin(Math.atan2(y-12.95,u)*3))<.25);
+        if(lan||rose)continue;else if(parch(u,y-11.8,1.2)&&y>9.95){c=CARV();inset=.18}else c=stone()}
+      if(!c)continue;const row=Math.floor(y/.52),jt=Math.abs(y/.52-Math.round(y/.52))<.04;if(jt&&inset===0)c=[.025,.025,.03];
+      P([xw+sx*inset,y,z],c,[-sx,0,0],2.6)}
+    // perfiles de los arcos
+    for(const zb of COLZ.slice(0,5)){const zm=zb+BAY/2;for(const[a,ys,yb,al]of[[1.72,4.6,0,.45],[2.05,4.6,0,.25]]){const q=archPts(a,ys);for(let k=0;k<q.length-1;k++)E([xw,q[k][1],zm+q[k][0]],[xw,q[k+1][1],zm+q[k+1][0]],SE,al)}
+      for(const o of[-.55,.55]){const q=archPts(.42,11.7);for(let k=0;k<q.length-1;k++)E([xw,q[k][1],zm+o+q[k][0]],[xw,q[k+1][1],zm+o+q[k+1][0]],SE,.3)}
+      let pv=null;for(let k=0;k<=24;k++){const an=k/24*TAU,q=[xw,12.95+Math.sin(an)*.4,zm+Math.cos(an)*.4];if(pv)E(pv,q,SE,.3);pv=q}
+      // el resplandor del cielo por los ventanales altos
+      GR=26;gp([xw+sx*1.5,12,zm],[.55,.6,.75],180,.05);GR=0}
+    for(const y of[8.1,9.6,TOPW])E([xw-sx*.12,y,Z0],[xw-sx*.12,y,ZB],SE,.35);
+    // naves laterales: oscuridad, el muro exterior apenas visible
+    for(let i=0;i<N(40000);i++){const z=rr(Z0,ZB),y=rr(0,7.5);P([sx*(HW+4.5),y,z],dstone(),[-sx,0,0],2.3)}
+    for(let i=0;i<N(30000);i++){const z=rr(Z0,ZB);P([sx*rr(HW,HW+4.5),0,z],dstone(),[0,1,0],2.3)}
+    // columnas en haz
+    BF=byZ(.8,1.6,ZB,Z0,.5);
+    for(const zc of COLZ){for(const[dx,dz,r]of[[.45,0,.42],[.45,-.5,.17],[.45,.5,.17],[.95,0,.17]]){const cx=xw-sx*dx,cz=zc+dz;
+        for(let i=0;i<N(TOPW*r*3000);i++){const an=R()*TAU,n=[Math.cos(an),0,Math.sin(an)];if(n[0]*sx>.3)continue;const y=R()*TOPW;let q=r,cap=false;
+          if(y<.7){q=r*(1.35+.1*Math.sin(y/.7*Math.PI*3));cap=true}
+          for(const c0 of[4.15,TOPW-.5])if(y>c0&&y<c0+.45){const k=(y-c0)/.45;q=r*(1+.5*k*k+.14*Math.sin(an*8+k*11)*k);cap=true}
+          P([cx+n[0]*q,y,cz+n[2]*q],cap?CARV():(y<2.5&&R()<.15?moss():stone()),n,2.2)}
+        if(r>.3){E([cx,.7,cz-r],[cx,4.15,cz-r],SE,.3);E([cx,.7,cz+r],[cx,4.15,cz+r],SE,.3);E([cx,4.6,cz-r],[cx,TOPW-.5,cz-r],SE,.25)}}}}
+  // ===================== BÓVEDA DE CRUCERÍA, EN PARTE HUNDIDA =====================
+  BF=byH(.4,1,TOPW,TOPW+6,.4);
+  const hole=(x,z)=>Math.sin(x*.55+z*.42+1)*Math.sin(z*.6-x*.25+.4)>.42&&z<2;
+  for(let i=0;i<N(120000);i++){const x=rr(-HW,HW),z=rr(Z0,ZB);if(hole(x,z))continue;P([x,vy(x),z],dstone(),[0,-1,0],2.4)}
+  for(const zc of COLZ){const zz=zc;let pv=null;for(let k=0;k<=40;k++){const x=-HW+2*HW*k/40,q=[x,vy(x)-.2,zz];if(pv)E(pv,q,SE,.35);pv=q;for(let i=0;i<N(40);i++)P(add(q,jit(.18)),CARV(),[0,-1,0],2.1)}}
+  for(const zb of COLZ.slice(0,5)){const z1=zb+BAY;for(const dir of[1,-1]){let pv=null;for(let k=0;k<=40;k++){const t=k/40,x=dir*(-HW+2*HW*t),z=zb+BAY*t,q=[x,vy(x)-.2,z];if(hole(x,z)){pv=null;continue}if(pv)E(pv,q,SE,.3);pv=q;for(let i=0;i<N(30);i++)P(add(q,jit(.14)),CARV(),[0,-1,0],2.1)}}}
+  {let pv=null;for(let k=0;k<=60;k++){const z=Z0+(ZB-Z0)*k/60,q=[0,vy(0)-.15,z];if(hole(0,z)){pv=null;continue}if(pv)E(pv,q,SE,.3);pv=q}}
+  // por los huecos: cielo, haces de luz y hojas que caen
+  const HOL=[];for(let i=0;i<4000&&HOL.length<40;i++){const x=rr(-HW+1,HW-1),z=rr(Z0+1,2);if(hole(x,z))HOL.push([x,vy(x),z])}
+  for(const h of HOL){GR=26;gp(add(h,[0,1.5,0]),[.5,.55,.7],260,.035);GR=0;
+    for(let k=0;k<N(3);k++){const s0=add(h,[rr(-.6,.6),0,rr(-.6,.6)]),s1=[s0[0]+rr(-.5,.5),0,s0[2]-rr(1,3)],p0=X(s0),p1=X(s1),b=birth(s0)+.5,r=R(),al=rr(.025,.05);L.push(p0[0],p0[1],p0[2],.7,.76,.9,al,1,r,b,0,0,p1[0],p1[1],p1[2],.7,.76,.9,0,1,r,b,0,0)}
+    GR=6;PA=h[1];for(let i=0;i<N(5);i++)pt(add(h,[rr(-.8,.8),-rr(0,.5),rr(-.8,.8)]),mix([.25,.22,.14],[.45,.4,.26],R()),2.4);GR=0;PA=0;
+    // escombros caídos de la bóveda
+    BF=byZ(1,1.6,ZB,Z0,.4);for(let k=0;k<3;k++){const b=[h[0]+rr(-1.2,1.2),FY,h[2]+rr(-1.2,1.2)];if(Math.hypot(b[0],b[2])<4.3)continue;const sz=rr(.12,.4);box(add(b,[0,sz*.6,0]),[sz,sz*.6,sz*rr(.7,1.3)],LW(stone),Math.round(sz*3000),{yaw:R()*TAU,edge:SE,ea:.15})}}
+  // ===================== EL SUELO: LOSAS GASTADAS, HOJAS SECAS =====================
+  BF=byZ(.9,1.8,ZB,Z0,.5);
+  const flag=(x,z)=>{const s=1.05,row=Math.floor(z/s),xo=x/s+(row&1)*.5,i=Math.floor(xo),u=xo-i,v=z/s-row,h0=Math.sin(i*12.9898+row*78.233)*43758.5453,h=h0-Math.floor(h0);
+    if(u<.035||u>.975||v<.035||v>.975)return R()<.3?moss():[.012,.012,.015];const cr=Math.abs(Math.sin((u*3+v*2+h*9)*2.2))<.025&&h>.6;if(cr)return[.015,.015,.018];
+    return sc(mix([.1,.1,.11],[.26,.255,.27],h*.6+R()*.3),.85+.3*h)};
+  for(let i=0;i<N(520000);i++){const x=rr(-HW,HW),z=rr(Z0,ZB+.4);if(Math.hypot(x,z)<3.45)continue;P([x,FY,z],flag(x,z),[0,1,0],2.4,poolAt(x,z))}
+  // el estrado circular de dos gradas
+  for(const[r0,r1,y0,y1]of[[2.75,3.45,0,.18],[0,2.75,.18,.36]]){
+    for(let i=0;i<N((r1*r1-r0*r0)*5200);i++){const an=R()*TAU,q=Math.sqrt(rr(r0*r0,r1*r1)),x=Math.sin(an)*q,z=-Math.cos(an)*q,ring=Math.abs(q-1.9)<.05||Math.abs(q-2.6)<.04||(q<1.9&&Math.abs(Math.sin(an*8))<.04&&q>.6);
+      P([x,y1,z],ring?CARV():sc(stone(),.95),[0,1,0],2.3,poolAt(x,z)*.8)}
+    for(let i=0;i<N(r1*TAU*900);i++){const an=R()*TAU,y=rr(y0,y1),n=[Math.sin(an),0,-Math.cos(an)],k=Math.sin((y-y0)/(y1-y0)*Math.PI);P([n[0]*(r1+k*.02),y,n[2]*(r1+k*.02)],CARV(),n,2.1)}
+    let pv=null;for(let k=0;k<=72;k++){const an=k/72*TAU,q=[Math.sin(an)*r1,y1,-Math.cos(an)*r1];if(pv)E(pv,q,GE,.3);pv=q}}
+  // hojas secas en el suelo (más junto a los muros y al estrado)
+  BF=byZ(1.2,1.6,ZB,Z0,.4);
+  for(let k=0;k<N(7500);k++){let x=rr(-HW,HW),z=rr(Z0,ZB);if(R()<.45)x=Math.sign(x||1)*rr(HW-2.6,HW-.2);if(R()<.25){const an=R()*TAU,q=rr(2.6,4.6);x=Math.sin(an)*q;z=-Math.cos(an)*q}
+    const onD=Math.hypot(x,z),y=(onD<2.75?.36:onD<3.45?.18:0)+.01,yaw=R()*TAU,c=Math.cos(yaw),s=Math.sin(yaw),col=mix(pick([[.22,.2,.12],[.32,.26,.14],[.4,.36,.24],[.18,.16,.13]]),[.5,.47,.36],R()*.3),pl=poolAt(x,z);
+    for(let i=0;i<N(9);i++){const t=rr(-1,1),w=(1-t*t)*rr(-1,1);P([x+c*t*.06-s*w*.03,y+Math.abs(t)*.012,z+s*t*.06+c*w*.03],col,[0,1,0],1.9,pl*.6)}}
+  // un tambor de columna caído y bloques sueltos
+  {const c0=[-5.6,FY+.42,-9.5],dir=nrm([1,0,.35]);for(let i=0;i<N(9000);i++){const t=rr(-1,1)*1.1,an=R()*TAU,u=[-dir[2],0,dir[0]],n=add(sc(u,Math.cos(an)),[0,Math.sin(an),0]),r=.42*(1+.06*Math.cos(an*16));
+      P(add(add(c0,sc(dir,t)),sc(n,r)),Math.abs(t)>1.05?CARV():stone(),n,2.2)}}
+  for(const[x,z,s]of[[6.2,-12,.35],[5.4,-11.2,.22],[-7.4,-3,.3],[7.6,1.5,.25],[-3.6,-14,.28]])box([x,s*.6,z],[s,s*.6,s*1.2],LW(stone),Math.round(s*3500),{yaw:R()*TAU,edge:SE,ea:.15});
+  // ===================== VELAS EN GRUPOS =====================
+  for(const cg of CLS){BF=byZ(1.6,1.4,ZB,Z0,.4);let b=cg.p;
+    if(cg.blk){box(add(b,[0,.22,0]),[.32,.22,.26],LW(stone),900,{yaw:R()*TAU,edge:SE,ea:.15});b=add(b,[0,.45,0])}
+    for(let j=0;j<cg.n;j++){const tip=add(b,[rr(-.28,.28),0,rr(-.22,.22)]),h=rr(.06,.5)*(cg.blk?.7:1),r=rr(.022,.04);
+      for(let i=0;i<N(h*260+20);i++){const an=R()*TAU,y=R()*h,drip=R()<.15?.012:0;P(add(tip,[Math.cos(an)*(r+drip),y,Math.sin(an)*(r+drip)]),mix([.92,.88,.78],[.62,.58,.5],R()*.6+(1-y/h)*.2),[Math.cos(an),0,Math.sin(an)],1.8)}
+      for(let i=0;i<N(18);i++){const an=R()*TAU,q=r*rr(1,2.2);P(add(tip,[Math.cos(an)*q,.005,Math.sin(an)*q]),[.82,.78,.68],[0,1,0],1.8)}
+      const fl=add(tip,[0,h+.05,0]);GR=5;PA=.06;for(let i=0;i<N(20);i++)pt(add(fl,[rr(-.01,.01),R()*.03,rr(-.01,.01)]),mix([1,.82,.45],[1,.96,.82],R()),2.3);GR=0;PA=0;
+      pt(fl,[1,.94,.8],3);gp(fl,[1,.6,.28],22,.15)}
+    gp(add(b,[0,.4,0]),[1,.55,.22],160,.018)}
+  // ===================== HACES DE LUNA POR LOS ARCOS =====================
+  const dR=nrm([0,-sD,-1]);
+  for(const c of ARC){const nl=N(c?160:260);for(let i=0;i<nl;i++){let x,y,ok=false;for(let t=0;t<20&&!ok;t++){x=c+rr(-2.1,2.1);y=rr(.2,9.6);ok=openAt(x,y)}if(!ok)continue;
+      const s0=[x,y,ZB+.4],L2=Math.min(y/sD,rr(8,22)),s1=add(s0,sc(dR,L2)),p0=X(s0),p1=X(s1),b=birth(s0)+.4,r=R(),al=rr(.025,.06);
+      L.push(p0[0],p0[1],p0[2],.72,.8,.95,al,1,r,b,0,0,p1[0],p1[1],p1[2],.72,.8,.95,0,1,r,b,0,0)}
+    GR=6;PA=.4;for(let i=0;i<N(700);i++){let x=c+rr(-2,2),y=rr(.3,9.5);if(!openAt(x,y))continue;const t=Math.pow(R(),1.4)*Math.min(18,y/sD);gp(add([x,y,ZB+.3],sc(dR,t)),[.85,.9,1],rr(1.4,3),rr(.25,.55)*(1-t/19))}GR=0;PA=0;
+    for(let i=0;i<4;i++){const t=rr(2,14);gp(add([c,5,ZB],sc(dR,t)),[.6,.66,.82],rr(300,500),.012)}}
+  // ===================== LA REINA =====================
+  const HL=[{p:[0,6.5,8],c:MOON,i:2.3,r:7,a:.1},{p:[0,3.4,-7],c:[.66,.72,.88],i:1.05,r:8},{p:[-2.9,.7,-2.7],c:CAN,i:.5,r:2.6},{p:[2.9,.7,-2.7],c:CAN,i:.5,r:2.6},{p:[0,10,0],c:[.6,.65,.8],i:.4,r:9}];
+  model('reina',{pos:QP,s:2.75,yaw:face(0,0,0,-20),n:450000,hot:()=>false,b0:2.4,bs:2.2,gain:1.05,sz:2.25,ea:.06,ke:.7,edge:[.82,.85,.92],light:HL,cloth:[.12,.5,.45]});
+  // su sangre: un charco que crece al pie del vestido y baja por las gradas
+  BF=()=>2.8+R()*.6;
+  const blood=(cx,cz,y,r,n,el=1,gl=0)=>{const ph=R()*9;for(let i=0;i<N(n);i++){const an=R()*TAU,q=r*Math.sqrt(R())*(1+.28*Math.sin(an*3+ph)+.16*Math.sin(an*7+ph*2));const p=[cx+Math.cos(an)*q,y+.008,cz+Math.sin(an)*q*el];
+      P(p,mix([.07,.004,.008],[.2,.012,.016],R()),[0,1,0],2.2);if(gl&&R()<gl)gp(add(p,[0,.004,0]),[.9,.25,.25],rr(1.5,2.6),.25)}};
+  blood(.15,-1.05,.36,1.05,9000,.7,.02);blood(-.6,-1.6,.36,.45,2000,1,.02);
+  for(const[x0,w]of[[.25,.12],[-.55,.08],[.9,.06]]){for(let i=0;i<N(1400);i++){const t=R(),z=-2.2-t*1.9,y=z>-2.75?.36:z>-3.45?.18:0,x=x0+Math.sin(t*7+x0*5)*.12+rr(-w,w)*(1-t*.5);P([x,y+.009,z],mix([.07,.004,.008],[.2,.012,.016],R()),[0,1,0],2.1)}}
+  blood(.35,-4.3,0,.55,2500,.7,.02);
+  // gotas que caen del dobladillo y un vaho rojo que sube a su alrededor
+  GR=6;PA=.5;for(let i=0;i<N(120);i++){const an=rr(-.9,.9),q=rr(.7,1.1);pt([Math.sin(an)*q*1.05,QP[1]+rr(.25,.5),-Math.cos(an)*q],[.55,.02,.03],2.3)}GR=0;PA=0;
+  GR=5;for(let i=0;i<N(700);i++){const an=R()*TAU,q=rr(.4,1.6);PA=rr(1.5,3.5);gp([Math.sin(an)*q,QP[1]+R()*.6,-Math.cos(an)*q*.9],[.75,.05,.06],rr(2,4.5),rr(.1,.25))}GR=0;PA=0;
+  // ===================== NIEBLA BAJA =====================
+  BF=()=>.5+R()*2;GR=27;
+  for(let i=0;i<N(1800);i++){const x=rr(-HW,HW),z=rr(-9,ZB+3),y=R()*R()*1.2,pl=Math.min(1,poolAt(x,z)*2);gp([x,y,z],mix([.4,.45,.55],[.78,.84,.96],pl),rr(60,180),.012+.014*pl)}
+  GR=0;BF=null;RIM=[0,0,0]}},
 
 {n:'',title:'Lo cósmico',sub:'',dur:22,
  cam:{yaw:0,sw:.35,p:0,d:3.6,f:2.1,y:-.2,push:.9},sky:{top:[0,0,.02],bot:[.04,.02,.09]},glow:{p:[0,.35,1.05],r:1.2,c:[.25,.12,.4]},
