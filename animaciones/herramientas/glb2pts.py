@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""glb2pts.py in.glb out.bin N [--up y] [--gain 1.0]
+"""glb2pts.py in.glb out.json N [concept.png]   (env: EFACES, EANG for edge extraction)
 Samples N points on the surface (area-weighted), colours from the base-colour texture.
 Output: magic 'PTS1', uint32 N, float32 bbox(min3,max3), then N*(int16 x3, uint8 rgb, int8 normal x3).
 Positions are centred on the feet (x,z centre, y min = 0) and scaled so height = 1."""
@@ -101,4 +101,7 @@ with open(dst, 'wb') as f:
     f.write(struct.pack('<6f', *(Q.min(0)), *(Q.max(0))))
     f.write(rec.tobytes())
     f.write(struct.pack('<I', len(eq))); f.write(eq.tobytes())
+import base64, json
+if dst.endswith('.json'):
+    b = open(dst, 'rb').read(); json.dump({'formato': 'PTS2 en base64', 'datos': base64.b64encode(b).decode()}, open(dst, 'w'))
 print('wrote', dst, len(P), 'bytes', 12 * len(P) + 32, 'extent', Q.min(0), Q.max(0))

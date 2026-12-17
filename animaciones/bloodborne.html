@@ -157,7 +157,7 @@ function eye(c,d,r,glow){const[u,v]=basis(d);for(let i=0;i<N(r*r*90000+40);i++){
 // ---------- modelos (nubes de puntos generadas desde modelos 3D) ----------
 // formato PTS2: n, bbox, por punto int16 xyz (altura 1, pies en 0) · rgb · normal int8; luego aristas marcadas (int16 xyz ×2)
 const ASSET={},ALOAD={};
-function loadAsset(name){if(!ALOAD[name])ALOAD[name]=fetch(`puntos/${name}.bin`).then(r=>{if(!r.ok)throw new Error(name);return r.arrayBuffer()}).then(buf=>{
+function loadAsset(name){if(!ALOAD[name])ALOAD[name]=fetch(`puntos/${name}.json`).then(r=>{if(!r.ok)throw new Error(name);return r.json()}).then(j=>fetch('data:application/octet-stream;base64,'+j.datos)).then(r=>r.arrayBuffer()).then(buf=>{
   const dv=new DataView(buf),n=dv.getUint32(4,true),p=new Float32Array(n*3),c=new Uint8Array(n*3),nn=new Float32Array(n*3);
   for(let i=0;i<n;i++){const o=32+i*12;for(let k=0;k<3;k++){p[i*3+k]=dv.getInt16(o+k*2,true)/32767;c[i*3+k]=dv.getUint8(o+6+k);nn[i*3+k]=dv.getInt8(o+9+k)/127}}
   let ne=0,e=null;const eo=32+n*12;if(dv.getUint8(3)===50&&buf.byteLength>eo){ne=dv.getUint32(eo,true);e=new Float32Array(ne*6);for(let i=0;i<ne*6;i++)e[i]=dv.getInt16(eo+4+i*2,true)/32767}
