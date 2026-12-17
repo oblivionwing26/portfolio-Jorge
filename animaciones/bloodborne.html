@@ -170,10 +170,15 @@ function model(name,o){const A=ASSET[name];if(!A)return;const pa0=PA,s=o.s,pos=o
   for(let i=0;i<A.n;i++){const j=i*3,y=A.p[j+1];if(A.p[j+2]<zc||(keep2<1&&R()>keep2))continue;
     if(o.cloth){const w=cl((o.cloth[1]-y)/(o.cloth[1]-o.cloth[0]))*cl((y-.08)/.06);GR=w>0?2:g0;PA=w*w*(o.cloth[2]||1)}
     let col=[A.c[j]/255*g,A.c[j+1]/255*g,A.c[j+2]/255*g];if(o.tint)col=o.tint(col,[A.p[j],y,A.p[j+2]]);
-    const lit=col[0]>.5&&col[0]>col[1]*1.15&&col[1]>col[2]*1.15;
-    pt([A.p[j]*th,y,A.p[j+2]*th],lit?sc(col,1.5):shade(col,[A.nn[j],A.nn[j+1],A.nn[j+2]],amb),sz*(.8+R()*.4))}
+    const lit=!o.nolit&&col[0]>.5&&col[0]>col[1]*1.15&&col[1]>col[2]*1.15,lp=[A.p[j]*th,y,A.p[j+2]*th];
+    if(o.light){const Lt=o.light,w=X(lp),nw=XN([A.nn[j],A.nn[j+1],A.nn[j+2]]),dx=Lt.p[0]-w[0],dy=Lt.p[1]-w[1],dz=Lt.p[2]-w[2],d=Math.hypot(dx,dy,dz)+1e-4,
+      lam=Math.max(0,(nw[0]*dx+nw[1]*dy+nw[2]*dz)/d),att=Lt.i/(1+(d/Lt.r)*(d/Lt.r)),k=att*(.2+.8*lam);
+      pt(lp,lit?sc(col,1.2+att):[col[0]*(Lt.a+k*Lt.c[0]),col[1]*(Lt.a+k*Lt.c[1]),col[2]*(Lt.a+k*Lt.c[2])],sz*(.8+R()*.4))}
+    else pt(lp,lit?sc(col,1.5):shade(col,[A.nn[j],A.nn[j+1],A.nn[j+2]],amb),sz*(.8+R()*.4))}
   if(A.e&&o.edge!==false){const ec=o.edge||[.62,.58,.54],ea=o.ea??.16,kp=(o.ke??1)*Math.min(1,Q*1.2);GR=g0;PA=pa0;
-    for(let i=0;i<A.ne;i++){if(kp<1&&R()>kp)continue;const j=i*6;if(A.e[j+2]<zc&&A.e[j+5]<zc)continue;ln([A.e[j]*th,A.e[j+1],A.e[j+2]*th],[A.e[j+3]*th,A.e[j+4],A.e[j+5]*th],ec,ea*(.7+R()*.6))}}
+    for(let i=0;i<A.ne;i++){if(kp<1&&R()>kp)continue;const j=i*6;if(A.e[j+2]<zc&&A.e[j+5]<zc)continue;const p1=[A.e[j]*th,A.e[j+1],A.e[j+2]*th],p2=[A.e[j+3]*th,A.e[j+4],A.e[j+5]*th];let ak=1;
+      if(o.light){const Lt=o.light,w=X(p1),d=Math.hypot(Lt.p[0]-w[0],Lt.p[1]-w[1],Lt.p[2]-w[2]);ak=Lt.a*1.5+Lt.i/(1+(d/Lt.r)*(d/Lt.r))}
+      ln(p1,p2,ec,ea*ak*(.7+R()*.6))}}
   TF=null;BF=null;GR=g0;PA=0}
 
 // ---------- figuras ----------
@@ -316,64 +321,65 @@ const ACTS=[
   RIM=[.16,.15,.2];model('cazador',{pos:[-.12,-1,.85],s:1.15,th:.82,yaw:Math.PI+.12,n:90000,b0:1,bs:4,cloth:[.1,.62,.8],gain:1,ea:.07,edge:[.7,.62,.55]});
   B=0;GR=0;PA=0}},
 
-{n:'V',title:'La plaga de las bestias',sub:'Antorchas, horcas y fuego en las calles.',dur:18,needs:['hoguera','bestia_corre','bestia_retro','bestia_agazap','vecino','vecino2','casa1','casa2','casa3','casa4'],
- cam:{yaw:.04,sw:.16,p:.12,d:3.6,f:1.65,y:-.4,push:1.1,rp:.04},sky:{top:[.005,.002,.002],bot:[.07,.018,.006]},glow:{p:[0,1.4,8],r:2.4,c:[.75,.25,.05]},
- fog:{c:[.035,.012,.006],k:.045},wx:{v:[.08,.55,0],c:[1,.45,.12],tu:.25,la:.25,pa:.9,ps:2.4},wind:0,ground:-1,tent:0,
+{n:'V',title:'La plaga de las bestias',sub:'Antorchas, horcas y fuego en las calles.',dur:18,
+ needs:['hoguera','bestia_corre','bestia_retro','bestia_agazap','vecino','vecino2','vecino_empuja','vecino_horca','vecino_alza','vecino2_alza','casa1','casa2','casa3','casa4','carro','ataud','estatua','farola'],
+ cam:{yaw:.04,sw:.14,p:.12,d:3.6,f:1.65,y:-.4,push:1.1,rp:.04},sky:{top:[.003,.001,.001],bot:[.035,.01,.004]},glow:{p:[0,1.6,8],r:2.2,c:[.8,.27,.05]},
+ fog:{c:[.02,.008,.004],k:.05},wx:{v:[.08,.55,0],c:[1,.45,.12],tu:.25,la:.22,pa:.9,ps:2.4},wind:0,ground:-1,tent:0,
  snd:{f:41.2,dg:.06,nf:520,ng:.05,heart:1},
  build(a){const C=[0,-1,8],PS=4.6,face=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z)-Math.PI;
-  const fire=p=>{const d=Math.hypot(p[0]-C[0],p[2]-C[2]);return Math.exp(-d*d*.018)};
-  const warm=(c,k=1)=>[c[0]*(1+.55*k)+.03*k,c[1]*(1+.08*k),c[2]*(1-.35*k)];
-  // plaza empedrada iluminada por la hoguera
-  RIM=[.5,.18,.05];BF=byZ(0,1.5,-1.5,20,.5);
-  ground(70000,[-11,11,-2,20],()=>-1,p=>{const k=fire(p);return mix(mix([.015,.012,.012],[.07,.055,.05],R()),[.72,.3,.08],k*k*.9)},2);
-  for(let z=-1.8;z<19;z+=.16)ln([-10,-.999,z],[10,-.999,z+.03],[.3,.16,.1],.035);
-  for(let i=0;i<N(3000);i++){const an=R()*TAU,q=Math.sqrt(R())*4.5;pt([C[0]+Math.cos(an)*q,-.998,C[2]+Math.sin(an)*q],[.75,.32,.08],1.8,1)}
-  // casas en herradura alrededor de la plaza, encendidas por el fuego
+  // la única luz: el fuego de la pira, en alto
+  const LT={p:[C[0],C[1]+PS*.42,C[2]],c:[1,.5,.18],i:2.8,r:4.2,a:.035},att=p=>{const d=Math.hypot(p[0]-LT.p[0],p[1]-LT.p[1],p[2]-LT.p[2]);return LT.i/(1+(d/LT.r)*(d/LT.r))};
+  const fl=(c,p)=>{const k=LT.a+att(p)*.55;return[c[0]*(LT.a+k*LT.c[0]*1.6),c[1]*(LT.a+k*LT.c[1]*1.6),c[2]*(LT.a+k*LT.c[2]*1.6)]};
+  RIM=[0,0,0];BF=byZ(0,1.5,-1.5,20,.5);
+  // empedrado: piedras sueltas y juntas, solo visibles donde llega el fuego
+  ground(90000,[-11,11,-2,20],()=>-1,p=>fl(mix([.16,.14,.13],[.34,.3,.27],R()),p),1.8);
+  for(let z=-1.8,r=0;z<19.5;z+=.17,r++){const k0=att([C[0],-1,z]);ln([-10.5,-.999,z],[10.5,-.999,z],[.9,.45,.18],.015+.1*Math.min(1,k0*k0*.5));
+    if(Math.abs(z-C[2])<9)for(let x=-9+(r%2)*.13;x<9;x+=.26){const k=att([x,-1,z]);if(k<.5)continue;ln([x,-.999,z],[x+rr(-.02,.02),-.999,z+.17],[.9,.45,.18],Math.min(.28,k*k*.05))}}
+  for(let i=0;i<N(5000);i++){const an=R()*TAU,q=Math.sqrt(R())*5,p=[C[0]+Math.cos(an)*q,-.998,C[2]+Math.sin(an)*q];pt(p,sc([.95,.42,.1],Math.min(1,att(p)*.5)),1.8,1)}
+  // casas en herradura, mucho más densas, iluminadas solo por el fuego
   const W={casa1:.554,casa2:.488,casa3:.51,casa4:.506},D={casa1:.163,casa2:.296,casa3:.26,casa4:.249},HN=['casa3','casa1','casa4','casa2'];
   let an=-.62*Math.PI,k=0;const RAD=10.5;
   while(an<.62*Math.PI){const nm=HN[k%4],h=rr(8,10.5),w=W[nm]*h,am=an+w/2/RAD,r=RAD+D[nm]*h*.9,x=C[0]+Math.sin(am)*r,z=C[2]+Math.cos(am)*r,far=cl((z-4)/14);
-    model(nm,{pos:[x,-1,z],s:h,yaw:face(x,z,C[0],C[2]),front:.5,n:Math.round(lerp(110000,60000,far)),b0:.3,bs:2.5,gain:.8,sz:2.2,ea:.13,ke:.65,edge:[.62,.36,.22],
-      gain:.42,amb:.3,tint:c=>warm(c,.9)});an+=w*.97/RAD;k++}
-  // la hoguera: pira con la bestia crucificada
-  RIM=[.7,.26,.06];model('hoguera',{pos:C,s:PS,yaw:.25,n:200000,b0:1,bs:3,gain:1,sz:2.2,ea:.12,edge:[.7,.4,.2],tint:c=>warm(c,.6)});
-  GR=5;PA=1.6;BF=null;B=1.2;
-  // llamas sobre la superficie de la pira (la pira es opaca: el fuego va por fuera)
-  const shell=u=>PS*.4*(1-u)+.12;
-  for(let i=0;i<N(45000);i++){const u=Math.pow(R(),.8)*.95,q=R()*TAU,r=shell(u)+R()*.18;pt(add(C,[Math.cos(q)*r,PS*u*.42,Math.sin(q)*r]),u<.3?mix([1,.8,.35],[1,.95,.6],R()):mix([1,.3,.03],[1,.65,.18],R()),rr(2.6,5))}
-  for(let k=0;k<40;k++){const q=R()*TAU,u=R()*.85,b0=add(C,[Math.cos(q)*shell(u),PS*u*.42,Math.sin(q)*shell(u)]),ht=PS*rr(.25,.6),ox=Math.cos(q)*.25,oz=Math.sin(q)*.25;
-    for(let i=0;i<N(900);i++){const t=R(),w=(1-t)*.2;pt(add(b0,[rr(-w,w)+ox*t*(1-t)*2+Math.sin(t*6+k)*.1,t*ht,rr(-w,w)+oz*t*(1-t)*2]),mix([1,.6,.15],[1,.18,.02],t),rr(2.4,4.6))}}
-  // brillo de las llamas: puntos suaves y grandes que suben
-  PA=1.3;for(let i=0;i<N(2600);i++){const u=Math.pow(R(),.9)*.95,q=R()*TAU,r=shell(u)*rr(.75,1.1)+.1;gp(add(C,[Math.cos(q)*r,PS*u*.42+R()*.5,Math.sin(q)*r]),u<.35?[1,.66,.24]:[1,.34,.06],rr(35,90),rr(.2,.36))}
-  PA=1.8;for(let i=0;i<N(900);i++){const t=R(),q=R()*TAU,r=.45*(1-t*.6);gp(add(C,[Math.cos(q)*r,PS*(.35+t*.33),Math.sin(q)*r-.1]),[1,.4,.08],rr(30,70),.14)}PA=1.6;
-  // lenguas que suben por la cruz hasta la bestia
-  for(let i=0;i<N(9000);i++){const t=R(),q=R()*TAU,r=.35*(1-t*.6)+R()*.12;pt(add(C,[Math.cos(q)*r,PS*(.4+t*.28),Math.sin(q)*r-.1]),mix([1,.5,.1],[.9,.15,.02],t),rr(2.4,4.2))}
+    model(nm,{pos:[x,-1,z],s:h,yaw:face(x,z,C[0],C[2]),front:.5,n:Math.round(lerp(130000,80000,far)),b0:.3,bs:2.5,gain:1.2,sz:2,ea:.22,ke:.6,edge:[.95,.5,.22],light:{...LT,i:LT.i*1.4,r:LT.r*1.5}});an+=w*.97/RAD;k++}
+  // objetos de la plaza: carros, ataúdes, estatuas, farolas apagadas, cajas y barriles
+  const L2={...LT,i:LT.i*1.2,r:LT.r*1.3};
+  model('carro',{pos:[-6.4,-1,5],s:1.75,yaw:.9,n:70000,b0:1.2,bs:2,gain:1.1,ea:.14,ke:.7,edge:[.9,.45,.2],light:L2});
+  model('carro',{pos:[7,-1,11.5],s:1.75,yaw:-2.2,n:60000,b0:1.4,bs:2,gain:1.1,ea:.14,ke:.6,edge:[.9,.45,.2],light:L2});
+  for(const[x,z,yw]of[[-7.6,8.2,1.5],[-7.5,8.7,1.8],[-7.3,9.3,1.2],[7.8,6.6,-1.5],[7.6,7.2,-1.9]])model('ataud',{pos:[x,-1,z],s:.95,yaw:yw,n:22000,b0:1.5,bs:2,gain:1.1,ea:.14,ke:.5,edge:[.9,.45,.2],light:L2});
+  for(const[x,z]of[[-5.2,15.2],[5.4,15]])model('estatua',{pos:[x,-1,z],s:2.9,yaw:face(x,z,C[0],C[2]),n:60000,b0:.8,bs:2,gain:1.1,ea:.13,ke:.7,edge:[.9,.45,.2],light:L2});
+  for(const[x,z]of[[-8.6,3.2],[8.7,3.6],[-8.9,12.8],[9,13.2]])model('farola',{pos:[x,-1,z],s:3.4,th:.55,n:14000,b0:.8,bs:2,gain:1.1,ea:.12,ke:.5,edge:[.8,.4,.2],light:L2});
+  const wood=p=>fl(mix([.22,.14,.08],[.42,.28,.16],R()),p);
+  for(const[x,z,n]of[[-8.2,5.6,3],[8.3,9.4,4],[-6.8,12.4,2],[6.4,4.4,3]])for(let i=0;i<n;i++){const c=[x+rr(-.5,.5),-1+.22+(i>1?.44:0),z+rr(-.5,.5)];
+    if(i%2)box(c,[.22,.22,.22],wood,1800,{edge:[.8,.4,.18],ea:.12});else{for(let j=0;j<N(1600);j++){const q=R()*TAU,y=rr(-.25,.25),r=.2*(1+.12*Math.cos(y*6));const p=[c[0]+Math.cos(q)*r,c[1]+y+.03,c[2]+Math.sin(q)*r];pt(p,wood(p),2)}}}
+  // la hoguera: pira densa con la bestia crucificada
+  model('hoguera',{pos:C,s:PS,yaw:.25,n:300000,b0:1,bs:3,gain:1.15,sz:1.9,ea:.16,edge:[1,.55,.22],light:{p:[C[0],C[1]+PS*.55,C[2]-2.2],c:[1,.55,.2],i:3,r:2.6,a:.06}});
+  GR=5;PA=1.6;BF=null;B=1.2;const shell=u=>PS*.4*(1-u)+.12;
+  for(let i=0;i<N(50000);i++){const u=Math.pow(R(),.8)*.95,q=R()*TAU,r=shell(u)+R()*.18;pt(add(C,[Math.cos(q)*r,PS*u*.42,Math.sin(q)*r]),u<.3?mix([1,.8,.35],[1,.95,.6],R()):mix([1,.3,.03],[1,.65,.18],R()),rr(2.6,5))}
+  for(let k=0;k<48;k++){const q=R()*TAU,u=R()*.85,b0=add(C,[Math.cos(q)*shell(u),PS*u*.42,Math.sin(q)*shell(u)]),ht=PS*rr(.25,.65),ox=Math.cos(q)*.25,oz=Math.sin(q)*.25;
+    for(let i=0;i<N(950);i++){const t=R(),w=(1-t)*.2;pt(add(b0,[rr(-w,w)+ox*t*(1-t)*2+Math.sin(t*6+k)*.1,t*ht,rr(-w,w)+oz*t*(1-t)*2]),mix([1,.6,.15],[1,.18,.02],t),rr(2.4,4.6))}}
+  PA=1.3;for(let i=0;i<N(3000);i++){const u=Math.pow(R(),.9)*.95,q=R()*TAU,r=shell(u)*rr(.75,1.1)+.1;gp(add(C,[Math.cos(q)*r,PS*u*.42+R()*.5,Math.sin(q)*r]),u<.35?[1,.66,.24]:[1,.34,.06],rr(35,90),rr(.2,.36))}
+  PA=1.8;for(let i=0;i<N(1000);i++){const t=R(),q=R()*TAU,r=.45*(1-t*.6);gp(add(C,[Math.cos(q)*r,PS*(.35+t*.33),Math.sin(q)*r-.1]),[1,.4,.08],rr(30,70),.14)}PA=1.6;
+  for(let i=0;i<N(10000);i++){const t=R(),q=R()*TAU,r=.35*(1-t*.6)+R()*.12;pt(add(C,[Math.cos(q)*r,PS*(.4+t*.28),Math.sin(q)*r-.1]),mix([1,.5,.1],[.9,.15,.02],t),rr(2.4,4.2))}
   GR=0;PA=0;for(let i=0;i<N(160);i++)gp(add(C,[rr(-1.6,1.6),rr(.2,3.2),rr(-1.2,1.2)]),[1,.38,.08],rr(80,180),.06);
   B=1.4;gp(add(C,[0,1.2,0]),[1,.45,.12],520,.08);
-  // la turba guarda la pira: de cara a la noche, antorchas en alto
-  const lightAt=(x,z)=>cl(1.25-Math.hypot(x-C[0],z-C[2])/7.5);
-  for(let i=0;i<9;i++){const q=Math.PI+(-.85+i/8*1.7)*.75+rr(-.06,.06),r=rr(2.9,3.6),x=C[0]+Math.sin(q)*r,z=C[2]+Math.cos(q)*r;
-    const nm=i%3===1?'vecino2':'vecino',sh=rr(1.05,1.2),yw=face(x,z,2*x-C[0],2*z-C[2])+rr(-.35,.35);
-    RIM=[.9,.35,.08];model(nm,{pos:[x,-1,z],s:sh,yaw:yw,th:.88,n:60000,b0:2+i*.1,bs:2,gain:.6,amb:.25,sz:2,ea:.07,edge:[.75,.4,.2],tint:c=>warm(c,.8)});
-    const lp=nm==='vecino'?[.217*.88,.95,.116*.88]:[-.2*.88,.3,.03],wp=add(sc(rotY(lp,yw+Math.PI),sh),[x,-1,z]);
-    if(nm==='vecino'){GR=5;PA=.25;B=2.5;for(let j=0;j<N(420);j++){const t=R();pt(add(wp,[rr(-.05,.05)*(1-t),t*.2,rr(-.05,.05)*(1-t)]),mix([1,.8,.35],[1,.35,.05],t),3.2)}GR=0;PA=0;gp(add(wp,[0,.07,0]),[1,.5,.15],80,.22)}
-    else{B=2.5;gp(wp,[1,.62,.25],50,.2);for(let j=0;j<N(80);j++)pt(add(wp,jit(.025)),[1,.8,.45],2.4)}}
-  // las bestias temen el fuego: huyen, retroceden cubriéndose y se agazapan en la sombra
-  const dark=(x,z,g)=>{const L=lightAt(x,z);return c=>{const k=.25+.75*L;return[c[0]*k*(1+.6*L),c[1]*k*(1+.1*L),c[2]*k*(1-.3*L)]}};
+  // la turba, cada uno en su postura, guardando la pira y plantando cara a la noche
+  const VM=[['vecino_empuja',[.146,.93,.371]],['vecino_horca',[-.21,.82,.17]],['vecino2_alza',null],['vecino_alza',[.133,.93,.098]],['vecino',[.217,.888,.116]],['vecino2',null]];
+  for(let i=0;i<11;i++){const q=Math.PI+(-.9+i/10*1.8)*.8+rr(-.06,.06),r=rr(2.8,3.8)+(i%2)*.45,x=C[0]+Math.sin(q)*r,z=C[2]+Math.cos(q)*r;
+    const[nm,tp]=VM[i%6],sh=rr(1.05,1.2),yw=face(x,z,2*x-C[0],2*z-C[2])+rr(-.45,.45);
+    model(nm,{pos:[x,-1,z],s:sh,yaw:yw,th:.9,n:60000,nolit:1,b0:2+i*.1,bs:2,gain:1.15,sz:1.9,ea:.1,edge:[.95,.5,.22],light:{...LT,i:LT.i*1.3}});
+    if(tp){const wp=add(sc(rotY([tp[0]*.9,tp[1],tp[2]*.9],yw+Math.PI),sh),[x,-1,z]);GR=5;PA=.25;B=2.5;for(let j=0;j<N(420);j++){const t=R();pt(add(wp,[rr(-.05,.05)*(1-t),t*.2,rr(-.05,.05)*(1-t)]),mix([1,.8,.35],[1,.35,.05],t),3.2)}GR=0;PA=0;gp(add(wp,[0,.07,0]),[1,.5,.15],80,.22)}
+    else if(nm==='vecino2'){const wp=add(sc(rotY([-.18,.3,.03],yw+Math.PI),sh),[x,-1,z]);B=2.5;gp(wp,[1,.62,.25],50,.2);for(let j=0;j<N(80);j++)pt(add(wp,jit(.025)),[1,.8,.45],2.4)}}
+  // las bestias temen al fuego: quietas, congeladas en plena huida, retroceso o acecho
   const eyes=(x,y,z,yw,s1)=>{const f=[Math.sin(yw+Math.PI),0,Math.cos(yw+Math.PI)],r=[f[2],0,-f[0]];B=4;for(const o of[-1,1]){const e=add([x,y,z],add(sc(r,o*.045*s1),sc(f,.02)));gp(e,[1,.82,.35],22,.55);pt(e,[1,.9,.6],3)}};
-  RIM=[.55,.18,.04];
-  // huyendo a la carrera, alejándose de la pira
-  for(const[q0,r0,sp,s1,b0,dl]of[[-.62,4.2,62,1.45,1.5,0],[.7,4.4,58,1.35,2,2],[-1.35,4.6,66,1.5,2.6,4],[1.55,4.8,60,1.4,3.2,1],[-.25,4.3,64,1.4,2,6],[.3,4.2,56,1.45,2.4,3]]){
-    const q=Math.PI+q0,x=C[0]+Math.sin(q)*r0,z=C[2]+Math.cos(q)*r0,ang=Math.atan2(x-C[0],z-C[2]),yw=ang-Math.PI;
-    GR=28;PA=dl*1000+sp*10+((ang%TAU)+TAU)%TAU;
-    model('bestia_corre',{pos:[x,-1,z],s:s1,yaw:yw,n:80000,b0,bs:2,gain:.55,amb:.3,sz:2.1,ea:.09,edge:[.5,.3,.2],tint:dark(x,z)});
-    const hp=add([x,-1,z],sc(rotY([0,.82,.78],yw+Math.PI),s1));eyes(hp[0],hp[1],hp[2],yw,s1);GR=0;PA=0}
-  // retrocediendo, cubriéndose de la luz
-  for(const[x,z]of[[-5.2,5.2],[5.6,9.4]]){const yw=face(x,z,C[0],C[2]);
-    model('bestia_retro',{pos:[x,-1,z],s:2.5,yaw:yw,n:120000,b0:3,bs:3,gain:.55,amb:.3,sz:2.1,ea:.09,edge:[.55,.32,.2],tint:dark(x,z)})}
-  // agazapadas al borde de la oscuridad, gruñendo
-  for(const[x,z,s1]of[[3.6,2.6,1.55],[-6.4,10.6,1.6],[7.2,4.2,1.5]]){const yw=face(x,z,C[0],C[2]);
-    model('bestia_agazap',{pos:[x,-1,z],s:s1,yaw:yw,n:90000,b0:3.6,bs:3,gain:.5,amb:.3,sz:2.1,ea:.08,edge:[.5,.3,.2],tint:dark(x,z)});
-    const hp=add([x,-1,z],sc(rotY([.0,.72,.3],yw+Math.PI),s1));eyes(hp[0],hp[1],hp[2],yw,s1)}
+  const LB={...LT,i:LT.i*1.5,r:LT.r*1.2};
+  for(const[q0,r0,s1]of[[-1.02,6.4,1.5],[1.08,6.7,1.4],[-1.55,7.6,1.55],[1.6,7.4,1.45],[2.5,7.2,1.4],[-2.55,7.6,1.45]]){
+    const q=Math.PI+q0,x=C[0]+Math.sin(q)*r0,z=C[2]+Math.cos(q)*r0,yw=face(x,z,2*x-C[0],2*z-C[2])+rr(-.25,.25);
+    model('bestia_corre',{pos:[x,-1,z],s:s1,yaw:yw,n:80000,nolit:1,b0:1.5,bs:2,gain:.8,sz:2,ea:.1,edge:[.8,.4,.2],light:LB});
+    const hp=add([x,-1,z],sc(rotY([0,.82,.78],yw+Math.PI),s1));eyes(hp[0],hp[1],hp[2],yw,s1)}
+  for(const[x,z]of[[-5.2,5],[5.6,9.4],[-4.4,12.6]])model('bestia_retro',{pos:[x,-1,z],s:2.5,yaw:face(x,z,C[0],C[2]),n:90000,nolit:1,b0:3,bs:3,gain:.8,sz:2,ea:.1,edge:[.8,.4,.2],light:LB});
+  for(const[x,z,s1]of[[5.6,3.4,1.55],[-6.6,10.4,1.6],[7.4,6.6,1.5],[2.2,14.6,1.5]]){const yw=face(x,z,C[0],C[2]);
+    model('bestia_agazap',{pos:[x,-1,z],s:s1,yaw:yw,n:70000,nolit:1,b0:3.6,bs:3,gain:.8,sz:2,ea:.1,edge:[.8,.4,.2],light:LB});
+    const hp=add([x,-1,z],sc(rotY([0,.72,.3],yw+Math.PI),s1));eyes(hp[0],hp[1],hp[2],yw,s1)}
   a.piv=add(C,[0,1.4,0]);B=0;RIM=[.05,.05,.07]}},
 
 {n:'VI',title:'La espada de luz de luna',sub:'Una luz pálida en la oscuridad.',dur:17,
