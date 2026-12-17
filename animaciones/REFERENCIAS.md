@@ -45,6 +45,7 @@ Las imágenes y el vídeo están en `animaciones/referencias/`. Esa carpeta **no
 | 38-amygdalas-cosmico | Una criatura terrenal sobre una torre alarga los brazos hacia otra que baja del cielo rojo: lo terrenal buscando lo cósmico. | XI / XII (idea de composición) |
 | 39-presencia-lunar | Presencia de la Luna en un campo de flores blancas, luna roja detrás. | XV Presencia (tipo A) |
 | 40-presencia-lunar-2 | Presencia de cuerpo entero, cola-tentáculos, rayos de luz, luna. | XV Presencia (tipo A) |
+| 41-anciano-silla-ruedas | El anciano dormido en una silla de ruedas tallada, con sombrero, bufanda roja y bastón. | XVI Amanecer (tipo A) |
 
 ## Notas para rehacer escenas
 

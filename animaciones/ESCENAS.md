@@ -31,6 +31,18 @@ Las imágenes del juego valen como guía (B). Lo que acaba dentro de la página 
 | XV | La Presencia de la Luna | Ser pálido con tentáculos ante la luna roja, campo de flores | A: la criatura de cuerpo entero |
 | XVI | Amanecer (final) | De noche al alba, sol que sube, silla de ruedas vacía, tornado de pétalos | A: silla de ruedas antigua · B: cómo imaginas el final |
 
+## Propuesta de final: «Lucidez» (XVII, unos 45 s)
+
+Idea: el cazador despierta del todo. Mezcla lo divino, la sangre, la lucidez, la decadencia gótica y lo lovecraftiano, y cierra el círculo con la gota de la escena I.
+
+1. **Silencio (0–8 s).** Campo de flores blancas en la niebla. El cazador de rodillas en el centro, de espaldas, con el arma clavada a su lado. Cae ceniza.
+2. **La catedral invertida (8–18 s).** Del cielo baja, boca abajo, una catedral gótica en ruinas, como una raíz de piedra. Sus agujas apuntan al cazador y se van desmoronando en polvo de puntos.
+3. **La sangre sube (18–28 s).** De las flores brotan hilos de sangre que suben en espiral hacia la catedral, en lugar de caer. Las flores se tiñen de rojo de fuera hacia dentro.
+4. **El rosetón-ojo (28–38 s).** En el centro de la catedral se abre un rosetón enorme. Cada vidriera es un ojo que se abre. En el centro, un iris rojo con una pupila que late. Aparecen tentáculos finos alrededor del rosetón, como un halo divino y monstruoso a la vez.
+5. **Lucidez (38–45 s).** El cazador se disuelve en sangre y sube al ojo. Todo se apaga menos el iris, que se encoge hasta ser **una sola gota** que cae en la oscuridad: la misma gota del principio, y la animación vuelve a empezar.
+
+El actual XVI Amanecer (alba, tornado de pétalos) quedaría como respiro justo antes, con el anciano dormido en su silla de ruedas, y el día que nunca llega del todo da paso a la Lucidez.
+
 ## Pendiente para más adelante
 
 - Sonido (el código base ya está, apagado).
