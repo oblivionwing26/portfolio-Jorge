@@ -55,6 +55,8 @@ Las imágenes y el vídeo están en `animaciones/referencias/`. Esa carpeta **no
 | 48-sueno-colina | El taller sobre la colina: la Muñeca con su farol al pie del muro de piedra, la escalinata subiendo a la derecha, espadas clavadas a la izquierda, luna grande. | VII Sueño |
 | 49-sueno-pintura | Pintura de un aficionado (solo referencia de composición): niebla, colina con hiedra, escalinata curva, la Muñeca junto al muro. | VII Sueño |
 | 50-sueno-panorama | Panorámica del jardín: isla con alturas, la casa arriba, escalinata central, árboles con hojas amarillentas, pilares entre la niebla y nubes rojizas. | VII Sueño |
+| 51-sueno-plano | Plano cenital de un aficionado (solo referencia de distribución): casa al centro-oeste, árbol gigante detrás, pradera blanca alta al noreste, jardín circular al oeste, escalinata curva y senderos al sur y al este. | VII Sueño |
+| 52-sueno-aereo | Vista aérea lateral de la isla flotante: niveles, muros, árboles, acantilado y pilares en la niebla. | VII Sueño |
 
 ## Notas para rehacer escenas
 
