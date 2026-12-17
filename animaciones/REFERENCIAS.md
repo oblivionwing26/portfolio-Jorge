@@ -1,4 +1,4 @@
-# Referencias recibidas (tanda 1)
+# Referencias recibidas
 
 Las imágenes y el vídeo están en `animaciones/referencias/`. Esa carpeta **no se sube a GitHub** (está en `.gitignore`) porque son imágenes del juego y el repositorio es público. Solo sirven de guía: lo que entra en la animación se genera aparte (fal.ai) o se dibuja en código.
 
@@ -25,8 +25,32 @@ Las imágenes y el vídeo están en `animaciones/referencias/`. Esa carpeta **no
 | 18-taller-sueno | Taller de noche con luna grande, flores blancas, escalera, la Muñeca. | VII Sueño |
 | 19-anciano-guadana | Anciano con chistera y guadaña, capa en jirones, cielo rojo y gris. | VIII El primer cazador |
 | 20-guadana | Guadaña plegada y desplegada. | VIII (tipo A) |
+| 21-maria-trono-reloj | Cazadora sentada en un trono, piernas cruzadas, espada en el regazo; rosetón-reloj enorme y luminoso detrás, velas a los lados, niebla. | IX Torre del reloj |
+| 22-maria-reloj-sala | Misma escena más amplia: sala de madera, barandillas, escalera, reloj con agujas. | IX Torre del reloj |
+| 23-reloj-sala-oscura | Reloj-rosetón con rayos de luz en una sala oscura, figura diminuta sentada. | IX Torre del reloj |
+| 24-silla-tallada | Silla de respaldo alto tallada, de espaldas. | IX / XVI (tipo A) |
+| 25-reina-foto | Fotografía de una persona caracterizada como la Reina (solo guía de color y vestuario). | X Reina |
+| 26-reina-juego | Reina mirando arriba, vestido blanco por capas con sangre. | X Reina |
+| 27-reina-concepto | Concepto de la Reina de perfil: velo largo, capas, rosas, cadenas, cola. | X Reina (tipo A) |
+| 28-amygdala | Criatura de muchos brazos con cabeza de ojos. | XI Lo arcano (tipo A) |
+| 29-amygdala-catedral | La misma criatura agarrada a una catedral, cielo violeta. | XI Lo arcano |
+| 30-cerebro-cadenas | Cerebro lleno de ojos colgado de cadenas, con tentáculos. | XII Lo cósmico (tipo A) |
+| 31-cerebro-andante | Criatura con cabeza-cerebro de ojos y cuerpo de túnica. | XII Lo cósmico (tipo A) |
+| 32-pesadilla-ambiente | Paisaje gris con estatuas deformes, cielo rojizo, cazador de espaldas, humo. | XIII Pesadilla |
+| 33-pesadilla-castillo-luna | Dos catedrales unidas por un puente, luna llena, niebla. | XIII Pesadilla / II ciudad |
+| 34-cadaver-orilla | Cadáver blanco gigante tendido en la arena. | XIII Pesadilla (tipo A) |
+| 35-cadaver-orilla-2 | El mismo cadáver en la playa, lluvia, mástiles al fondo. | XIII Pesadilla |
+| 36-playa-ojo | Playa bajo un sol-ojo amarillo, lluvia, figura diminuta junto al cadáver. | XIII Pesadilla |
+| 37-luna-sangre-cazador | Cazador ante una luna roja enorme, la Presencia colgando delante. | XIV Luna de sangre |
+| 38-amygdalas-cosmico | Una criatura terrenal sobre una torre alarga los brazos hacia otra que baja del cielo rojo: lo terrenal buscando lo cósmico. | XI / XII (idea de composición) |
+| 39-presencia-lunar | Presencia de la Luna en un campo de flores blancas, luna roja detrás. | XV Presencia (tipo A) |
+| 40-presencia-lunar-2 | Presencia de cuerpo entero, cola-tentáculos, rayos de luz, luna. | XV Presencia (tipo A) |
 
 ## Notas para rehacer escenas
 
 - **Transfusión:** en el tráiler no es una jeringa, es un **frasco de transfusión boca abajo** con líquido ámbar y una gota que se disuelve en nube. Cambiar la jeringa por el frasco y hacer que la sangre se expanda dentro en vez de llenarlo.
 - **Final (Amanecer):** la vista aérea del taller ardiendo (17) es un buen plano final: isla flotando en niebla, árbol, fuego y postes alrededor.
+- **Torre del reloj:** la escena debe girar en torno al reloj-rosetón gigante y luminoso con la cazadora sentada delante (21–23), no a una vista exterior.
+- **Lo arcano / lo cósmico:** la imagen 38 da una composición vertical muy buena: una criatura sobre una torre que alarga los brazos hacia otra que desciende del cielo.
+- **Pesadilla:** la playa con el cadáver blanco y el sol-ojo (34–36) puede sustituir al mar actual.
+- **Luna de sangre / Presencia:** campo de flores blancas, luna roja enorme y la Presencia con cola de tentáculos (37, 39, 40).
