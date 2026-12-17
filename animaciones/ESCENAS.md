@@ -53,7 +53,7 @@ El XVI Amanecer queda como respiro justo antes, ahora con el anciano dormido en 
 
 `herramientas/falrun.py` envía un trabajo a fal, espera y descarga el resultado, y apunta cada encargo en `generado/fal_manifest.jsonl`.
 
-Hechos: cazador, dos casas góticas, farola, ataúd con cadenas y carruaje fúnebre (escena IV).
+Hechos (escena IV): cazador, cuatro casas góticas (260.000 puntos cada una), catedral (420.000), estatua encapuchada, farola, ataúd con cadenas y carruaje fúnebre.
 
 ## Pendiente para más adelante
 
