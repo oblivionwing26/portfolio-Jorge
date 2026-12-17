@@ -108,10 +108,10 @@ node tools/shoot.mjs prueba 1280 720 '[["wait",20000],["shot","inicio"],["eval",
 
 ## Animación: Noche de cacería
 
-`animaciones/bloodborne.html` es una pieza aparte: un homenaje no oficial a Bloodborne de unos cinco minutos en bucle, pintado en WebGL solo con puntos y líneas. Tiene dieciséis escenas que van creciendo poco a poco, desde una gota de sangre que cae en una jeringa hasta el amanecer final. La lista de escenas y los assets que necesita cada una están en [animaciones/ESCENAS.md](animaciones/ESCENAS.md).
+`animaciones/bloodborne.html` es una pieza aparte: un homenaje no oficial a Bloodborne de unos cinco minutos y medio en bucle, pintado en WebGL solo con puntos y líneas. Tiene diecisiete escenas que van creciendo poco a poco, desde una gota de sangre que cae en el frasco hasta el final, «Lucidez», que devuelve esa misma gota al principio. La lista de escenas y los assets que necesita cada una están en [animaciones/ESCENAS.md](animaciones/ESCENAS.md).
 
 - Ratón: mover la cámara · clic: salpicar sangre · ← →: cambiar de escena · espacio: pausa.
-- `?act=N` empieza en la escena N (0–15); `&still` congela el tiempo para hacer capturas; `&texto` muestra los títulos (desactivados por ahora).
+- `?act=N` empieza en la escena N (0–16); `&still` congela el tiempo para hacer capturas; `&texto` muestra los títulos (desactivados por ahora).
 - Es un solo archivo sin dependencias (la fuente viene de Google Fonts). Se abre directamente en el navegador.
 
 ## Estructura

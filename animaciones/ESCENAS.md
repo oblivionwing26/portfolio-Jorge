@@ -1,6 +1,6 @@
 # Noche de cacería: escenas y assets
 
-La animación dura unos 5 minutos y va creciendo poco a poco: empieza con una sola gota en la oscuridad y termina en el amanecer. Cada escena está en borrador y se irá perfeccionando una a una.
+La animación dura unos 5 minutos y medio y va creciendo poco a poco: empieza con una sola gota en la oscuridad y termina en «Lucidez», que vuelve a esa misma gota. Cada escena está en borrador y se irá perfeccionando una a una.
 
 ## Qué tipo de imagen sirve
 
@@ -29,9 +29,10 @@ Las imágenes del juego valen como guía (B). Lo que acaba dentro de la página 
 | XIII | La Pesadilla | Mar gris, olas y un cadáver colosal en la orilla | A: el cadáver (costillas, cabeza) · B: la playa |
 | XIV | Luna de sangre | Luna roja que sube tras la ciudad, cuervos, cazador en una azotea | C: luna roja · A: cuervo |
 | XV | La Presencia de la Luna | Ser pálido con tentáculos ante la luna roja, campo de flores | A: la criatura de cuerpo entero |
-| XVI | Amanecer (final) | De noche al alba, sol que sube, silla de ruedas vacía, tornado de pétalos | A: silla de ruedas antigua · B: cómo imaginas el final |
+| XVI | Amanecer | De noche al alba, sol que sube, el anciano dormido en su silla de ruedas, tornado de pétalos | A: silla de ruedas antigua |
+| XVII | Lucidez (final) | Ver abajo | Hecha en código; no necesita assets |
 
-## Propuesta de final: «Lucidez» (XVII, unos 45 s)
+## Final: «Lucidez» (XVII, 45 s) · montado
 
 Idea: el cazador despierta del todo. Mezcla lo divino, la sangre, la lucidez, la decadencia gótica y lo lovecraftiano, y cierra el círculo con la gota de la escena I.
 
@@ -41,7 +42,7 @@ Idea: el cazador despierta del todo. Mezcla lo divino, la sangre, la lucidez, la
 4. **El rosetón-ojo (28–38 s).** En el centro de la catedral se abre un rosetón enorme. Cada vidriera es un ojo que se abre. En el centro, un iris rojo con una pupila que late. Aparecen tentáculos finos alrededor del rosetón, como un halo divino y monstruoso a la vez.
 5. **Lucidez (38–45 s).** El cazador se disuelve en sangre y sube al ojo. Todo se apaga menos el iris, que se encoge hasta ser **una sola gota** que cae en la oscuridad: la misma gota del principio, y la animación vuelve a empezar.
 
-El actual XVI Amanecer (alba, tornado de pétalos) quedaría como respiro justo antes, con el anciano dormido en su silla de ruedas, y el día que nunca llega del todo da paso a la Lucidez.
+El XVI Amanecer queda como respiro justo antes, ahora con el anciano dormido en su silla de ruedas.
 
 ## Pendiente para más adelante
 
