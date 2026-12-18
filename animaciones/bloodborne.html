@@ -169,12 +169,12 @@ function model(name,o){const A=ASSET[name];if(!A)return;const pa0=PA,s=o.s,pos=o
   const th=o.th||1,zc=o.front?A.z1-(A.z1-A.z0)*o.front:-1e9,want2=o.front?want/o.front:want,keep2=Math.min(1,want2/A.n);
   for(let i=0;i<A.n;i++){const j=i*3,y=A.p[j+1];if(A.p[j+2]<zc||(keep2<1&&R()>keep2))continue;
     if(o.cloth){const w=cl((o.cloth[1]-y)/(o.cloth[1]-o.cloth[0]))*cl((y-.08)/.06);GR=w>0?2:g0;PA=w*w*(o.cloth[2]||1)}
-    let col=[A.c[j]/255*g,A.c[j+1]/255*g,A.c[j+2]/255*g];if(o.tint)col=o.tint(col,[A.p[j],y,A.p[j+2]]);
+    let col=[A.c[j]/255*g,A.c[j+1]/255*g,A.c[j+2]/255*g];const c0=col;if(o.tint)col=o.tint(col,[A.p[j],y,A.p[j+2]]);
     const lit=o.hot?o.hot(col):!o.nolit&&col[0]>.5&&col[0]>col[1]*1.15&&col[1]>col[2]*1.15,lp=[A.p[j]*th,y,A.p[j+2]*th];
     if(o.light){const LL=Array.isArray(o.light)?o.light:[o.light],w=X(lp),nw=XN([A.nn[j],A.nn[j+1],A.nn[j+2]]);let r0=LL[0].a,g0_=LL[0].a,b0_=LL[0].a,at=0;
       for(const Lt of LL){const dx=Lt.p[0]-w[0],dy=Lt.p[1]-w[1],dz=Lt.p[2]-w[2],d=Math.hypot(dx,dy,dz)+1e-4,lam=Math.max(0,(nw[0]*dx+nw[1]*dy+nw[2]*dz)/d),att=Lt.i/(1+(d/Lt.r)*(d/Lt.r)),k=att*(.2+.8*lam);
         r0+=k*Lt.c[0];g0_+=k*Lt.c[1];b0_+=k*Lt.c[2];at+=att}
-      pt(lp,lit?sc(col,1.2+at):[col[0]*r0,col[1]*g0_,col[2]*b0_],sz*(.8+R()*.4))
+      pt(lp,lit?sc(col,1.2+at):[col[0]*r0,col[1]*g0_,col[2]*b0_],sz*(.8+R()*.4));if(o.each)o.each(c0,lp,[r0,g0_,b0_],[A.nn[j],A.nn[j+1],A.nn[j+2]],sz)
       if(o.leaf&&y>o.leaf.y0&&R()<o.leaf.p){const lf=o.leaf;GR=1;for(let k=0;k<lf.n;k++){const lc=mix(lf.c[0],lf.c[1],R()),q=[lp[0]+rr(-lf.r,lf.r),y+rr(-lf.r,lf.r*.6),lp[2]+rr(-lf.r,lf.r)];pt(q,[lc[0]*r0,lc[1]*g0_,lc[2]*b0_],sz*(.8+R()*.4))}GR=g0}}
     else pt(lp,lit?sc(col,1.5):shade(col,[A.nn[j],A.nn[j+1],A.nn[j+2]],amb),sz*(.8+R()*.4))}
   if(A.e&&o.edge!==false){const ec=o.edge||[.62,.58,.54],ea=o.ea??.16,kp=(o.ke??1)*Math.min(1,Q*1.2);GR=g0;PA=pa0;
@@ -1252,21 +1252,26 @@ const ACTS=[
     coat:[.72,.7,.66],capeCol:[.78,.76,.72],cape:true,capeLen:.3,coatLen:.02,closed:true,hair:[.2,.18,.18],b0:4+i*.6,bs:2.5,dens:.7}));
   B=3;GR=5;PA=1.4;for(let i=0;i<N(1200);i++)pt([rr(-.5,.5),Y0+R()*.3,FZ-.3+rr(-.2,.2)],[.8,.78,.75],rr(2,4),.35);GR=0;PA=0}},
 
-{n:'',title:'Yharnam, la Reina',sub:'Una reina velada llora sangre entre las ruinas.',dur:21,needs:['reina'],
- cam:{yaw:0,sw:.05,p:.04,d:20,f:1.6,rf:.6,y:0,push:15.4,rp:.13,c:[0,3.6,0],c2:[0,1.95,0],T:[.5,17.6]},sky:{top:[.006,.008,.014],bot:[.04,.048,.065]},glow:{p:[0,15,70],r:9,c:[.3,.33,.42]},
- fog:{c:[.05,.06,.08],k:.03},wx:{v:[.015,-.03,0],c:[.75,.82,.95],tu:.1,la:0,pa:.45,ps:2},wind:0,ground:-1,tent:0,
+{n:'',title:'Yharnam, la Reina',sub:'La luna roja desciende. Un hijo que no llegó a nacer.',dur:24,needs:['reina','cuna'],
+ cam:{yaw:.06,yaw2:.28,sw:.03,p:.08,d:15,f:1.6,rf:.3,y:0,push:7,rp:.02,c:[0,3.3,0],c2:[-.3,2.5,1.5],T:[.5,20.2]},
+ sky:{top:[.006,.008,.014],bot:[.04,.048,.065]},sky2:{top:[.014,.005,.005],bot:[.085,.03,.02]},skyT:[1.5,7.5],
+ glow:{p:[-3.8,28.7,75],p2:[-8,22,55],T:[1,7.5],r:9,r2:16,c:[.3,.33,.42],c2:[.46,.15,.06]},
+ fog:{c:[.05,.06,.08],k:.03},fog2:{c:[.08,.04,.035],k:.03},wx:{v:[.015,-.03,0],c:[.85,.75,.7],tu:.1,la:0,pa:.4,ps:2},wind:0,ground:-1,tent:0,
  snd:{f:43.7,dg:.06,nf:400,ng:.02,heart:1},
  build(a){RIM=[0,0,0];B=0;
-  // la Reina en una sala gótica en ruinas: arcos abiertos a la noche, la luna detrás de su cabeza, hojas secas, velas y sangre
+  // la historia de Yharnam en una sola escena: la luna se tiñe de rojo y desciende; algo sin forma se acerca y en su vientre late
+  // un hijo; el latido se apaga y brota la sangre; de la sangre sube una luz pálida, la silueta de un niño, que se pierde en la luna.
+  // Detrás de ella, una cuna vacía se mece sola.
   const FY=0,HW=9,Z0=-18,ZB=6.6,BAY=(6.6+18)/5,TOPW=13.5,QP=[0,.36,0];
   const face=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z)-Math.PI;
   const LS=[],AMB=[.028,.032,.042];
-  const addL=(p,c,i,r)=>LS.push({p,c,i,r,r2:(r*4)*(r*4)});
-  const lum=(p,n)=>{let r=AMB[0],g=AMB[1],b=AMB[2];for(const L of LS){const dx=L.p[0]-p[0],dy=L.p[1]-p[1],dz=L.p[2]-p[2],d2=dx*dx+dy*dy+dz*dz;if(d2>L.r2)continue;
-    const d=Math.sqrt(d2)+1e-4,lam=n?Math.max(0,(n[0]*dx+n[1]*dy+n[2]*dz)/d):.6,k=L.i/(1+d2/(L.r*L.r))*(.22+.78*lam);r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[r,g,b]};
-  const P=(p,c,n,s=2.2,ex=0)=>{const l=lum(p,n);pt(p,[c[0]*(l[0]+ex*.85),c[1]*(l[1]+ex*.92),c[2]*(l[2]+ex)],s*(.8+R()*.4))};
+  const addL=(p,c,i,r,cd=false)=>LS.push({p,c,i,r,r2:(r*4)*(r*4),cd});
+  const lum=(p,n)=>{let r=AMB[0],g=AMB[1],b=AMB[2],cw=0,tw=.1;for(const L of LS){const dx=L.p[0]-p[0],dy=L.p[1]-p[1],dz=L.p[2]-p[2],d2=dx*dx+dy*dy+dz*dz;if(d2>L.r2)continue;
+    const d=Math.sqrt(d2)+1e-4,lam=n?Math.max(0,(n[0]*dx+n[1]*dy+n[2]*dz)/d):.6,k=L.i/(1+d2/(L.r*L.r))*(.22+.78*lam);r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2];tw+=k;if(L.cd)cw+=k}return[r,g,b,1-cw/tw]};
+  const P=(p,c,n,s=2.2,ex=0)=>{const l=lum(p,n),g0=GR,p0=PA;if(g0===0){GR=31;PA=Math.min(1,l[3]+ex*.5)}pt(p,[c[0]*(l[0]+ex*.85),c[1]*(l[1]+ex*.92),c[2]*(l[2]+ex)],s*(.8+R()*.4));GR=g0;PA=p0};
   const LW=f=>p=>{const c=f(),l=lum(p,null);return[c[0]*l[0]*1.3,c[1]*l[1]*1.3,c[2]*l[2]*1.3]};
-  const E=(p,q,c,al)=>{const l=lum(mix(p,q,.5),null),k=Math.min(2.2,(l[0]+l[1]+l[2])/3);if(k>.03)ln(p,q,c,al*k)};
+  const E=(p,q,c,al)=>{const l=lum(mix(p,q,.5),null),k=Math.min(2.2,(l[0]+l[1]+l[2])/3);if(k>.03){GR=31;PA=l[3];ln(p,q,c,al*k);GR=0;PA=0}};
+  const BX=(...ar)=>{GR=31;PA=.8;box(...ar);GR=0;PA=0};
   const stone=()=>R()<.05?[.05,.05,.055]:mix([.11,.11,.12],[.3,.295,.3],R()),dstone=()=>mix([.05,.05,.056],[.14,.14,.15],R()),moss=()=>mix([.07,.09,.06],[.15,.18,.11],R());
   const CARV=()=>mix(stone(),[.42,.42,.44],.25);
   const MOON=[.74,.82,1],CAN=[1,.7,.45],SE=[.42,.45,.52],GE=[.75,.8,.92];
@@ -1280,7 +1285,7 @@ const ACTS=[
   const COLZ=[];for(let k=0;k<=5;k++)COLZ.push(Z0+k*BAY);
   for(const sx of[-1,1])for(const zc of COLZ.slice(0,5))if(R()<.7)CLS.push({p:[sx*(HW-1.4),FY,zc+rr(-.6,.6)],n:5+Math.floor(R()*8),blk:R()<.5});
   for(const[x,z]of[[-2.7,-7],[2.6,-7.6],[-2.9,-13],[3,-12.4],[-1.8,-16.5],[2,-16]])CLS.push({p:[x,FY,z],n:5+Math.floor(R()*7),blk:R()<.5});
-  for(const c of CLS)addL(add(c.p,[0,(c.blk?.45:0)+.45,0]),CAN,.07+.014*c.n,2.2);
+  for(const c of CLS)addL(add(c.p,[0,(c.blk?.45:0)+.45,0]),CAN,.07+.014*c.n,2.2,true);
   // ---- la luz de la luna que entra por los arcos del fondo ----
   const balSolid=(x,y)=>{const cw=.7,u=(((x%cw)+cw)%cw)-cw/2;if(y<.15||(y>1&&y<1.17)||Math.abs(u)>.3)return true;return!((parch(u,y-.62,.22)&&y>.22)||Math.hypot(u,y-.87)<.08)};
   const openAt=(x,y)=>{if(y<0)return false;for(const c of ARC){const u=x-c;if(Math.abs(u)>2.3)continue;
@@ -1289,11 +1294,12 @@ const ACTS=[
       if(!o)return false;if(y<1.17&&balSolid(x,y))return false;return true}return false};
   const sD=.38,poolAt=(x,z)=>{if(z>ZB)return 0;const y=(ZB+.4-z)*sD;return openAt(x,y+rr(-.05,.05))?.7*Math.exp(-(ZB-z)/16):0};
   // ===================== EL CIELO DETRÁS: LUNA, NUBES, BRUMA Y AGUJAS LEJANAS =====================
-  GR=26;BF=()=>.1+R()*.6;
-  const MP=[0,15,70],MR=4;
-  for(let i=0;i<N(9000);i++){const an=R()*TAU,q=Math.sqrt(R())*MR,u=Math.cos(an)*q,v=Math.sin(an)*q,m=.5+.5*Math.sin(u*1.3+2)*Math.sin(v*1.1-1)+.2*Math.sin(u*4+v*3);
-    pt([MP[0]+u,MP[1]+v,MP[2]],sc([.95,.96,.98],.75+.25*m-.15*(q/MR)*(q/MR)),2.6)}
-  gp(MP,[.85,.9,1],900,.12);gp(MP,[.6,.66,.8],2600,.05);gp(MP,[.4,.45,.6],6000,.025);
+  GR=30;BF=()=>.1+R()*.6;
+  const MP=[-3.8,28.7,75],MR=4;a.piv2=MP;
+  for(let i=0;i<N(24000);i++){const an=R()*TAU,q=Math.sqrt(R())*MR,u=Math.cos(an)*q,v=Math.sin(an)*q,m=.5+.5*Math.sin(u*1.3+2)*Math.sin(v*1.1-1)+.2*Math.sin(u*4+v*3);
+    pt([MP[0]+u,MP[1]+v,MP[2]],sc([.95,.96,.98],.75+.25*m-.15*(q/MR)*(q/MR)),3.4)}
+  gp(MP,[.85,.9,1],700,.09);gp(MP,[.6,.66,.8],2200,.04);gp(MP,[.4,.45,.6],6000,.02);
+  GR=32;PA=1;
   for(let i=0;i<N(650);i++){const p=[rr(-60,60),rr(-6,34),rr(35,95)],dm=Math.hypot(p[0]-MP[0],p[1]-MP[1])/30,k=Math.exp(-dm*dm);
     gp(p,mix([.16,.18,.25],[.75,.8,.92],k),rr(250,800),rr(.012,.035)*(.5+k))}
   for(const x of[-5.3,5.3])for(let k=0;k<4;k++)gp([x+rr(-1.5,1.5),rr(2,8),rr(14,24)],[.5,.56,.7],rr(500,800),.035);
@@ -1302,7 +1308,7 @@ const ACTS=[
     for(let i=0;i<N(h*w*170);i++){const y=base+R()*h,t=(y-base)/h,ww=w*(t<.75?1:1-(t-.75)/.25*.85);pt([x+rr(-ww,ww)/2,y,z+rr(-.3,.3)],[.012,.015,.022],2.4)}
     for(let i=0;i<N(w*260);i++){const t=Math.pow(R(),.7),y=base+h+t*h*.45;pt([x+rr(-1,1)*w*.22*(1-t),y,z],[.012,.015,.022],2.2)}
     if(R()<.5)gp([x,base+h*.5,z],[1,.65,.35],12,.3)}
-  GR=0;
+  GR=0;PA=0;
   // ===================== MURO DEL FONDO: TRES ARCOS ABIERTOS CON TRACERÍA Y BALAUSTRADA =====================
   BF=byZ(.3,.8,ZB,ZB+20,.4);
   const vy=x=>TOPW+5.2*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/HW,1.4)),.65);
@@ -1342,7 +1348,7 @@ const ACTS=[
       for(const o of[-.55,.55]){const q=archPts(.42,11.7);for(let k=0;k<q.length-1;k++)E([xw,q[k][1],zm+o+q[k][0]],[xw,q[k+1][1],zm+o+q[k+1][0]],SE,.3)}
       let pv=null;for(let k=0;k<=24;k++){const an=k/24*TAU,q=[xw,12.95+Math.sin(an)*.4,zm+Math.cos(an)*.4];if(pv)E(pv,q,SE,.3);pv=q}
       // el resplandor del cielo por los ventanales altos
-      GR=26;gp([xw+sx*1.5,12,zm],[.55,.6,.75],180,.05);GR=0}
+      GR=32;PA=1;gp([xw+sx*1.5,12,zm],[.55,.6,.75],180,.05);GR=0;PA=0}
     for(const y of[8.1,9.6,TOPW])E([xw-sx*.12,y,Z0],[xw-sx*.12,y,ZB],SE,.35);
     // naves laterales: oscuridad, el muro exterior apenas visible
     for(let i=0;i<N(40000);i++){const z=rr(Z0,ZB),y=rr(0,7.5);P([sx*(HW+4.5),y,z],dstone(),[-sx,0,0],2.3)}
@@ -1364,11 +1370,11 @@ const ACTS=[
   {let pv=null;for(let k=0;k<=60;k++){const z=Z0+(ZB-Z0)*k/60,q=[0,vy(0)-.15,z];if(hole(0,z)){pv=null;continue}if(pv)E(pv,q,SE,.3);pv=q}}
   // por los huecos: cielo, haces de luz y hojas que caen
   const HOL=[];for(let i=0;i<4000&&HOL.length<40;i++){const x=rr(-HW+1,HW-1),z=rr(Z0+1,2);if(hole(x,z))HOL.push([x,vy(x),z])}
-  for(const h of HOL){GR=26;gp(add(h,[0,1.5,0]),[.5,.55,.7],260,.035);GR=0;
-    for(let k=0;k<N(3);k++){const s0=add(h,[rr(-.6,.6),0,rr(-.6,.6)]),s1=[s0[0]+rr(-.5,.5),0,s0[2]-rr(1,3)],p0=X(s0),p1=X(s1),b=birth(s0)+.5,r=R(),al=rr(.025,.05);L.push(p0[0],p0[1],p0[2],.7,.76,.9,al,1,r,b,0,0,p1[0],p1[1],p1[2],.7,.76,.9,0,1,r,b,0,0)}
+  for(const h of HOL){GR=32;PA=1;gp(add(h,[0,1.5,0]),[.5,.55,.7],260,.035);GR=0;PA=0;
+    for(let k=0;k<N(3);k++){const s0=add(h,[rr(-.6,.6),0,rr(-.6,.6)]),s1=[s0[0]+rr(-.5,.5),0,s0[2]-rr(1,3)],p0=X(s0),p1=X(s1),b=birth(s0)+.5,r=R(),al=rr(.025,.05);L.push(p0[0],p0[1],p0[2],.7,.76,.9,al,1,r,b,31,1,p1[0],p1[1],p1[2],.7,.76,.9,0,1,r,b,31,1)}
     GR=6;PA=h[1];for(let i=0;i<N(5);i++)pt(add(h,[rr(-.8,.8),-rr(0,.5),rr(-.8,.8)]),mix([.25,.22,.14],[.45,.4,.26],R()),2.4);GR=0;PA=0;
     // escombros caídos de la bóveda
-    BF=byZ(1,1.6,ZB,Z0,.4);for(let k=0;k<3;k++){const b=[h[0]+rr(-1.2,1.2),FY,h[2]+rr(-1.2,1.2)];if(Math.hypot(b[0],b[2])<4.3)continue;const sz=rr(.12,.4);box(add(b,[0,sz*.6,0]),[sz,sz*.6,sz*rr(.7,1.3)],LW(stone),Math.round(sz*3000),{yaw:R()*TAU,edge:SE,ea:.15})}}
+    BF=byZ(1,1.6,ZB,Z0,.4);for(let k=0;k<3;k++){const b=[h[0]+rr(-1.2,1.2),FY,h[2]+rr(-1.2,1.2)];if(Math.hypot(b[0],b[2])<4.3)continue;const sz=rr(.12,.4);BX(add(b,[0,sz*.6,0]),[sz,sz*.6,sz*rr(.7,1.3)],LW(stone),Math.round(sz*3000),{yaw:R()*TAU,edge:SE,ea:.15})}}
   // ===================== EL SUELO: LOSAS GASTADAS, HOJAS SECAS =====================
   BF=byZ(.9,1.8,ZB,Z0,.5);
   const flag=(x,z)=>{const s=1.05,row=Math.floor(z/s),xo=x/s+(row&1)*.5,i=Math.floor(xo),u=xo-i,v=z/s-row,h0=Math.sin(i*12.9898+row*78.233)*43758.5453,h=h0-Math.floor(h0);
@@ -1389,10 +1395,10 @@ const ACTS=[
   // un tambor de columna caído y bloques sueltos
   {const c0=[-5.6,FY+.42,-9.5],dir=nrm([1,0,.35]);for(let i=0;i<N(9000);i++){const t=rr(-1,1)*1.1,an=R()*TAU,u=[-dir[2],0,dir[0]],n=add(sc(u,Math.cos(an)),[0,Math.sin(an),0]),r=.42*(1+.06*Math.cos(an*16));
       P(add(add(c0,sc(dir,t)),sc(n,r)),Math.abs(t)>1.05?CARV():stone(),n,2.2)}}
-  for(const[x,z,s]of[[6.2,-12,.35],[5.4,-11.2,.22],[-7.4,-3,.3],[7.6,1.5,.25],[-3.6,-14,.28]])box([x,s*.6,z],[s,s*.6,s*1.2],LW(stone),Math.round(s*3500),{yaw:R()*TAU,edge:SE,ea:.15});
+  for(const[x,z,s]of[[6.2,-12,.35],[5.4,-11.2,.22],[-7.4,-3,.3],[7.6,1.5,.25],[-3.6,-14,.28]])BX([x,s*.6,z],[s,s*.6,s*1.2],LW(stone),Math.round(s*3500),{yaw:R()*TAU,edge:SE,ea:.15});
   // ===================== VELAS EN GRUPOS =====================
   for(const cg of CLS){BF=byZ(1.6,1.4,ZB,Z0,.4);let b=cg.p;
-    if(cg.blk){box(add(b,[0,.22,0]),[.32,.22,.26],LW(stone),900,{yaw:R()*TAU,edge:SE,ea:.15});b=add(b,[0,.45,0])}
+    if(cg.blk){BX(add(b,[0,.22,0]),[.32,.22,.26],LW(stone),900,{yaw:R()*TAU,edge:SE,ea:.15});b=add(b,[0,.45,0])}
     for(let j=0;j<cg.n;j++){const tip=add(b,[rr(-.28,.28),0,rr(-.22,.22)]),h=rr(.06,.5)*(cg.blk?.7:1),r=rr(.022,.04);
       for(let i=0;i<N(h*260+20);i++){const an=R()*TAU,y=R()*h,drip=R()<.15?.012:0;P(add(tip,[Math.cos(an)*(r+drip),y,Math.sin(an)*(r+drip)]),mix([.92,.88,.78],[.62,.58,.5],R()*.6+(1-y/h)*.2),[Math.cos(an),0,Math.sin(an)],1.8)}
       for(let i=0;i<N(18);i++){const an=R()*TAU,q=r*rr(1,2.2);P(add(tip,[Math.cos(an)*q,.005,Math.sin(an)*q]),[.82,.78,.68],[0,1,0],1.8)}
@@ -1403,26 +1409,69 @@ const ACTS=[
   const dR=nrm([0,-sD,-1]);
   for(const c of ARC){const nl=N(c?160:260);for(let i=0;i<nl;i++){let x,y,ok=false;for(let t=0;t<20&&!ok;t++){x=c+rr(-2.1,2.1);y=rr(.2,9.6);ok=openAt(x,y)}if(!ok)continue;
       const s0=[x,y,ZB+.4],L2=Math.min(y/sD,rr(8,22)),s1=add(s0,sc(dR,L2)),p0=X(s0),p1=X(s1),b=birth(s0)+.4,r=R(),al=rr(.025,.06);
-      L.push(p0[0],p0[1],p0[2],.72,.8,.95,al,1,r,b,0,0,p1[0],p1[1],p1[2],.72,.8,.95,0,1,r,b,0,0)}
-    GR=6;PA=.4;for(let i=0;i<N(700);i++){let x=c+rr(-2,2),y=rr(.3,9.5);if(!openAt(x,y))continue;const t=Math.pow(R(),1.4)*Math.min(18,y/sD);gp(add([x,y,ZB+.3],sc(dR,t)),[.85,.9,1],rr(1.4,3),rr(.25,.55)*(1-t/19))}GR=0;PA=0;
-    for(let i=0;i<4;i++){const t=rr(2,14);gp(add([c,5,ZB],sc(dR,t)),[.6,.66,.82],rr(300,500),.012)}}
-  // ===================== LA REINA =====================
-  const HL=[{p:[0,6.5,8],c:MOON,i:2.3,r:7,a:.1},{p:[0,3.4,-7],c:[.66,.72,.88],i:1.05,r:8},{p:[-2.9,.7,-2.7],c:CAN,i:.5,r:2.6},{p:[2.9,.7,-2.7],c:CAN,i:.5,r:2.6},{p:[0,10,0],c:[.6,.65,.8],i:.4,r:9}];
-  model('reina',{pos:QP,s:2.75,yaw:face(0,0,0,-20),n:450000,hot:()=>false,b0:2.4,bs:2.2,gain:1.05,sz:2.25,ea:.06,ke:.7,edge:[.82,.85,.92],light:HL,cloth:[.12,.5,.45]});
-  // su sangre: un charco que crece al pie del vestido y baja por las gradas
-  BF=()=>2.8+R()*.6;
-  const blood=(cx,cz,y,r,n,el=1,gl=0)=>{const ph=R()*9;for(let i=0;i<N(n);i++){const an=R()*TAU,q=r*Math.sqrt(R())*(1+.28*Math.sin(an*3+ph)+.16*Math.sin(an*7+ph*2));const p=[cx+Math.cos(an)*q,y+.008,cz+Math.sin(an)*q*el];
-      P(p,mix([.07,.004,.008],[.2,.012,.016],R()),[0,1,0],2.2);if(gl&&R()<gl)gp(add(p,[0,.004,0]),[.9,.25,.25],rr(1.5,2.6),.25)}};
-  blood(.15,-1.05,.36,1.05,9000,.7,.02);blood(-.6,-1.6,.36,.45,2000,1,.02);
-  for(const[x0,w]of[[.25,.12],[-.55,.08],[.9,.06]]){for(let i=0;i<N(1400);i++){const t=R(),z=-2.2-t*1.9,y=z>-2.75?.36:z>-3.45?.18:0,x=x0+Math.sin(t*7+x0*5)*.12+rr(-w,w)*(1-t*.5);P([x,y+.009,z],mix([.07,.004,.008],[.2,.012,.016],R()),[0,1,0],2.1)}}
-  blood(.35,-4.3,0,.55,2500,.7,.02);
-  // gotas que caen del dobladillo y un vaho rojo que sube a su alrededor
-  GR=6;PA=.5;for(let i=0;i<N(120);i++){const an=rr(-.9,.9),q=rr(.7,1.1);pt([Math.sin(an)*q*1.05,QP[1]+rr(.25,.5),-Math.cos(an)*q],[.55,.02,.03],2.3)}GR=0;PA=0;
-  GR=5;for(let i=0;i<N(700);i++){const an=R()*TAU,q=rr(.4,1.6);PA=rr(1.5,3.5);gp([Math.sin(an)*q,QP[1]+R()*.6,-Math.cos(an)*q*.9],[.75,.05,.06],rr(2,4.5),rr(.1,.25))}GR=0;PA=0;
+      L.push(p0[0],p0[1],p0[2],.72,.8,.95,al,1,r,b,31,1,p1[0],p1[1],p1[2],.72,.8,.95,0,1,r,b,31,1)}
+    GR=31;PA=1;for(let i=0;i<N(700);i++){let x=c+rr(-2,2),y=rr(.3,9.5);if(!openAt(x,y))continue;const t=Math.pow(R(),1.4)*Math.min(18,y/sD);gp(add([x,y,ZB+.3],sc(dR,t)),[.85,.9,1],rr(1.4,3),rr(.25,.55)*(1-t/19))}GR=0;PA=0;
+    for(let i=0;i<4;i++){const t=rr(2,14);GR=31;PA=1;gp(add([c,5,ZB],sc(dR,t)),[.6,.66,.82],rr(300,500),.012);GR=0;PA=0}}
+  // ===================== LA REINA, DE CARA A LA LUNA =====================
+  const HL=[{p:[0,6.5,8],c:MOON,i:2.1,r:7,a:.1},{p:[0,3.4,-7],c:[.66,.72,.88],i:1.15,r:8},{p:[-2.9,.7,-2.7],c:CAN,i:.5,r:2.6},{p:[2.9,.7,-2.7],c:CAN,i:.5,r:2.6},{p:[2.5,3,-3],c:[.6,.65,.8],i:.5,r:5},{p:[0,10,0],c:[.6,.65,.8],i:.4,r:9}];
+  const red=c=>c[0]>.16&&c[0]>c[1]*1.7&&c[0]>c[2]*1.5;
+  GR=31;PA=.55;
+  model('reina',{pos:QP,s:2.75,yaw:face(0,0,-8,55),n:450000,hot:()=>false,b0:2.4,bs:2.2,gain:.9,sz:2.25,ea:.06,ke:.7,edge:[.82,.85,.92],light:HL,
+    // el vestido empieza blanco; la sangre brota de la cintura hacia abajo cuando el latido se apaga
+    tint:c=>red(c)?sc([.8,.78,.76],.82+R()*.2):c,
+    each:(c0,lp,Lc,n,sz)=>{const rd=red(c0),hem=lp[1]<.2&&R()<.85;if(!rd&&!hem)return;const d=(rd?11+Math.abs(lp[1]-.52)*5+R()*.5:11.8+lp[1]*12+R()*.8)/SLOW,bf=BF,c=rd?c0:mix([.2,.012,.016],[.36,.025,.03],R());BF=()=>d;
+      pt([lp[0]+n[0]*.006,lp[1]+n[1]*.006,lp[2]+n[2]*.006],[c[0]*Lc[0]*1.1,c[1]*Lc[1],c[2]*Lc[2]],sz*(.8+R()*.4));BF=bf}});
+  GR=0;PA=0;
+  // ===================== LA CUNA VACÍA, QUE SE MECE SOLA =====================
+  const CP=[-1.55,QP[1],-1.55];a.piv=[CP[0],CP[1]+.85,CP[2]];
+  GR=36;PA=1;
+  model('cuna',{pos:CP,s:1.02,yaw:.12,n:220000,hot:()=>false,b0:2,bs:1.2,gain:1.1,sz:2.1,ea:.07,ke:.7,edge:[.55,.42,.32],
+    light:[{p:[0,6.5,8],c:MOON,i:1.1,r:9,a:.1},{p:[-2.9,.7,-2.7],c:CAN,i:.8,r:2.6},{p:[0,3.4,-7],c:[.66,.72,.88],i:.8,r:8},{p:[-3.5,.9,0],c:CAN,i:.4,r:2.5}]});
+  GR=0;PA=0;
+  // ===================== EL GRANDE SIN FORMA: HACES QUE CONVERGEN Y UN LATIDO EN SU VIENTRE =====================
+  const W=[0,QP[1]+2.75*.55,.2];
+  BF=()=>4.6+R()*.8;
+  for(let i=0;i<N(90);i++){let x,y,ok=false;for(let t=0;t<20&&!ok;t++){x=rr(-1.9,1.9);y=rr(1.3,8.8);ok=openAt(x,y)}if(!ok)continue;
+    const p0=X([x,y,ZB+.4]),p1=X(add(W,jit(.15))),b=4.5+R(),r=R();L.push(p0[0],p0[1],p0[2],1,.5,.3,rr(.015,.03),1,r,b,33,1,p1[0],p1[1],p1[2],1,.4,.22,rr(.06,.11),1,r,b,33,1)}
+  GR=33;PA=0;BF=()=>5.8/SLOW;
+  gp(W,[1,.32,.16],60,.55);gp(W,[1,.22,.1],190,.28);gp(W,[.9,.12,.06],520,.12);gp(add(W,[0,-.5,0]),[.9,.15,.08],700,.06);
+  for(let i=0;i<N(260);i++){const d=sphere();gp(add(W,sc(d,rr(.04,.2))),[1,.4,.2],rr(2,4),.3)}
+  // la niebla y el polvo giran alrededor del estrado mientras dura su presencia
+  GR=34;BF=()=>3.8+R()*1.2;
+  for(let i=0;i<N(520);i++){const an=R()*TAU,q=rr(1.3,5.5);PA=rr(.25,.7);gp([Math.sin(an)*q,rr(0,3.6),Math.cos(an)*q],mix([.5,.45,.48],[.8,.7,.68],R()),rr(60,170),rr(.02,.04))}
+  for(let i=0;i<N(1800);i++){const an=R()*TAU,q=rr(.9,5);PA=rr(.3,.9);gp([Math.sin(an)*q,rr(.2,4.5),Math.cos(an)*q],[.95,.8,.7],rr(1.4,2.6),rr(.25,.5))}
+  GR=0;PA=0;
+  // ===================== LA SANGRE QUE BROTA =====================
+  BF=p=>(11.4+Math.hypot(p[0],p[2])*.8+R()*.3)/SLOW;
+  const bcol=()=>mix([.08,.004,.008],[.22,.012,.016],R());
+  for(let i=0;i<N(16000);i++){const an=R()*TAU,q=rr(.9,1.55+.25*Math.sin(an*3+1)+.15*Math.sin(an*7)),x=Math.sin(an)*q,z=Math.cos(an)*q*.92;P([x,QP[1]+.008,z],bcol(),[0,1,0],2.2);if(R()<.02)gp([x,QP[1]+.012,z],[.9,.25,.2],rr(1.5,2.6),.25)}
+  for(const[x0,w]of[[.15,.13],[-.5,.09],[.75,.07],[-1.05,.06]]){for(let i=0;i<N(1500);i++){const t=R(),z=-1.4-t*2.6,y=z>-2.75?QP[1]:z>-3.45?.18:0,x=x0+Math.sin(t*7+x0*5)*.14+rr(-w,w)*(1-t*.5);P([x,y+.009,z],bcol(),[0,1,0],2.1)}}
+  {const ph=R()*9;for(let i=0;i<N(3000);i++){const an=R()*TAU,q=.6*Math.sqrt(R())*(1+.28*Math.sin(an*3+ph));P([.1+Math.cos(an)*q,.008,-4.4+Math.sin(an)*q*.7],bcol(),[0,1,0],2.2)}}
+  // gotas que caen del dobladillo y un vaho rojo que sube
+  BF=()=>(11.8+R()*.8)/SLOW;GR=6;PA=.5;for(let i=0;i<N(160);i++){const an=R()*TAU,q=rr(1,1.2);pt([Math.sin(an)*q,QP[1]+rr(.25,.5),Math.cos(an)*q],[.55,.02,.03],2.3)}
+  BF=()=>(12.2+R()*1.5)/SLOW;GR=5;for(let i=0;i<N(700);i++){const an=R()*TAU,q=rr(.5,1.7);PA=rr(1.5,3.5);gp([Math.sin(an)*q,QP[1]+R()*.6,Math.cos(an)*q*.9],[.75,.05,.06],rr(2,4.5),rr(.1,.25))}GR=0;PA=0;
+  // ===================== MERGO: UNA LUZ PÁLIDA SUBE DE LA SANGRE Y SE PIERDE EN LA LUNA =====================
+  GR=35;
+  // motas que suben de la sangre
+  for(let i=0;i<N(900);i++){const an=R()*TAU,q=rr(.9,1.6),t0=rr(13.6,19);BF=()=>(t0-1.2)/SLOW;PA=t0;gp([Math.sin(an)*q,QP[1]+.05+R()*.2,Math.cos(an)*q],[.88,.9,1],rr(5,9),rr(.4,.7))}
+  // la silueta de un niño envuelto, que flota un instante junto a ella
+  {const BC=[-.12,5.0,1.7],ax=nrm([1,-.32,-.2]),up=nrm([.32,1,0]),sd=nrm([-ax[2],0,ax[0]]),L=.95,RB=.26,HC=add(BC,sc(ax,-L*.64)),fc=nrm(add(sc(up,.2),[0,0,-1]));
+    const body=(t,an,q)=>{const rad=RB*Math.sqrt(Math.max(0,1-t*t*.9))*(1-.38*Math.max(0,t))*(1+.02*Math.sin(an*2+t*9));return add(add(BC,sc(ax,t*L*.5)),add(sc(up,Math.sin(an)*rad*q),sc(sd,Math.cos(an)*rad*q)))};
+    for(let i=0;i<N(8000);i++){let p,c;const r=R(),t0=16.4+R()*1.6;
+      if(r<.66){const t=rr(-1,1),an=R()*TAU,q=Math.sqrt(R())*.2+.8;p=body(t,an,q);
+        const band=Math.pow(.5+.5*Math.sin(t*8+an*1.1),3);c=mix([.95,.96,1],[.36,.4,.6],band*.8)}
+      else if(r<.92){const d=sphere(),q=Math.cbrt(R());p=add(HC,sc(d,.23*q));const f=Math.max(0,d[0]*fc[0]+d[1]*fc[1]+d[2]*fc[2]);c=mix([1,.97,.95],[.45,.48,.66],f>.55&&q>.8?.55:0)}
+      else{const an=R()*TAU,q=rr(.92,1.1);p=add(add(HC,sc(ax,.06+.03*Math.cos(an))),add(sc(up,Math.sin(an)*.28*q),sc(sd,Math.cos(an)*.28*q)));c=[.62,.66,.85]}
+      BF=()=>(14.2+R()*.7)/SLOW;PA=t0;pt(p,sc(c,.85),rr(1.4,2.2));if(R()<.05)gp(p,[.75,.82,1],rr(5,9),.1)}
+    BF=()=>14.5/SLOW;PA=16.6;gp(BC,[.7,.78,1],200,.06);gp(BC,[.6,.66,.9],520,.035);gp(HC,[.9,.92,1],50,.1);
+    // el cordón: un hilo de sangre que los une y se rompe
+    const W2=[0,QP[1]+2.75*.55,.35],CD=bez([W2,[.25,W2[1]+1.5,1.5],add(BC,sc(ax,.22))],120);for(let i=0;i<N(900);i++){const u=R(),p=CD[Math.floor(u*120)];
+      BF=()=>(13.4+u*.9)/SLOW;PA=15.6+(1-u)*.8+R()*.4;pt(add(p,jit(.016)),mix([.42,.02,.03],[.7,.05,.05],R()),rr(1.5,2.2))}}
+  GR=0;PA=0;
   // ===================== NIEBLA BAJA =====================
-  BF=()=>.5+R()*2;GR=27;
+  BF=()=>.5+R()*2;GR=37;PA=1;
   for(let i=0;i<N(1800);i++){const x=rr(-HW,HW),z=rr(-9,ZB+3),y=R()*R()*1.2,pl=Math.min(1,poolAt(x,z)*2);gp([x,y,z],mix([.4,.45,.55],[.78,.84,.96],pl),rr(60,180),.012+.014*pl)}
-  GR=0;BF=null;RIM=[0,0,0]}},
+  GR=0;PA=0;BF=null;RIM=[0,0,0]}},
 
 {n:'',title:'Lo cósmico',sub:'',dur:22,
  cam:{yaw:0,sw:.35,p:0,d:3.6,f:2.1,y:-.2,push:.9},sky:{top:[0,0,.02],bot:[.04,.02,.09]},glow:{p:[0,.35,1.05],r:1.2,c:[.25,.12,.4]},
@@ -1521,7 +1570,7 @@ const ACTS=[
 ];
 const ORDER=['Transfusión','Yharnam','La Iglesia de la Sanación','El cazador','La plaga de las bestias','La espada de luz de luna','El Sueño del Cazador','El primer cazador','La torre del reloj','Yharnam, la Reina','Lo arcano','Lo cósmico','La Pesadilla','Luna de sangre','La Presencia de la Luna','Amanecer','Lucidez'];
 ACTS.sort((a,b)=>ORDER.indexOf(a.title)-ORDER.indexOf(b.title));
-const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],DUR=[22,20,20,19,19,19,20,19,20,21,19,22,19,20,21,24,45];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],DUR=[22,20,20,19,19,19,20,19,20,24,19,22,19,20,21,24,45];
 ACTS.forEach((a,i)=>{a.n=ROM[i];a.dur=DUR[i]});ACTS[1].title='Yharnam, la ciudad';
 
 // ---------- GL ----------
@@ -1566,6 +1615,14 @@ void main(){
    else{al*=smoothstep(41.,41.8,t);float f=max(0.,t-41.8);p.y-=f*f*.35+f*.05;}}
  else if(gr<25.5){float k=clamp((t-33.5-rn*4.)/3.5,0.,1.);vec3 tg=uPiv+vec3(sin(rn*41.),cos(rn*37.),0.)*.12*(1.-k);p=mix(p,tg,k*k*(3.-2.*k));
    p.x+=sin(t*2.+rn*30.)*.08*sin(3.1416*k);col=mix(col,vec3(.85,.04,.04),min(1.,k*2.5));al*=1.-k*k;}
+ else if(gr>29.5&&gr<30.5){float km=smoothstep(1.,7.5,t);vec3 M=uPiv2+vec3(-4.2,-6.7,-20.)*km;p=M+(p-uPiv2)*(1.+.7*km);col*=mix(vec3(1.),mix(vec3(1.12,.66,.36),vec3(1.12,.4,.2),smoothstep(3.5,7.5,t)),smoothstep(1.,4.,t));}
+ else if(gr>30.5&&gr<32.5||gr>36.5&&gr<37.5){float k=smoothstep(1.5,7.5,t)*pr;float l=dot(col,vec3(.3,.5,.2));col=mix(col,l*vec3(1.32,.6,.5),k*.5);}
+ else if(gr>32.5&&gr<33.5){if(pr<.5){float tt=min(t,12.),ph=8.2*tt-1.6*max(0.,tt-9.5)*max(0.,tt-9.5),b=pow(max(0.,sin(ph)),8.);al*=smoothstep(6.,7.5,t)*(1.-smoothstep(11.5,12.6,t))*(.22+b*(1.-.55*smoothstep(9.5,12.,t)));}
+   else al*=smoothstep(4.8,7.,t)*(1.-smoothstep(10.5,12.8,t));}
+ else if(gr>33.5&&gr<34.5){float k=smoothstep(4.,8.,t)*(1.-.7*smoothstep(12.,16.,t)),a=pr*max(0.,t-4.)*.3,c=cos(a),s=sin(a);p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z);al*=k;col=mix(col,dot(col,vec3(.33))*vec3(1.6,.6,.45),smoothstep(2.,7.,t)*.85);}
+ else if(gr>34.5&&gr<35.5){float k=clamp((t-pr)/4.,0.,1.),e=k*k*(3.-2.*k),km=smoothstep(1.,7.5,t);vec3 M=uPiv2+vec3(-4.2,-6.7,-20.)*km,tg=M+vec3(sin(rn*41.),cos(rn*37.),0.)*(1.+2.5*rn)*(1.+.7*km);
+   p=mix(p,tg,e)+vec3(sin(t*1.3+rn*30.),cos(t*1.1+rn*20.),sin(t*.9+rn*9.))*.025*(1.-e);al*=1.-smoothstep(.72,1.,k);}
+ else if(gr>35.5&&gr<36.5){p=rz(p,uPiv,sin(t*1.5)*.1*pr);float l=dot(col,vec3(.3,.5,.2));col=mix(col,l*vec3(1.32,.6,.5),smoothstep(1.5,7.5,t)*.45);}
  else if(gr>28.5&&gr<29.5){float f=fract(t),e=1.-exp(-f*13.)*cos(f*26.);p=rz(p,uPiv,(floor(t)+e)*pr);}
  else if(gr>27.5&&gr<28.5){float dl=floor(pr/1000.),r2=mod(pr,1000.),ang=mod(r2,10.),sp=floor(r2/10.)/100.,tt=mod(max(0.,t-dl),7.);p.xz+=vec2(sin(ang),cos(ang))*sp*tt;p.y+=abs(sin(tt*15.+ang*3.))*.16*sp;al*=smoothstep(0.,.6,tt)*(1.-smoothstep(5.6,7.,tt));}
  if(uFin>.5&&(gr<9.5||gr>11.5)&&(gr<23.5||gr>24.5))al*=1.-smoothstep(37.5,41.,t);
@@ -1576,7 +1633,7 @@ void main(){
  gl_Position=vec4(q.x*uF/uAsp,q.y*uF,(clamp((w-.2)/130.,0.,1.)*2.-1.)*w,w);
  gl_PointSize=max(0.,sz*uDpr*max(uD/max(w,.2),.5)*g*(1.+.7*sin(g*3.1416)));
  float tw=.85+.15*sin(t*1.7+rn*6.283);
- col=mix(col,uFogC,clamp((w-uD)*uFog,0.,.85)*(abs(gr-26.)<.5?.12:abs(gr-27.)<.5?.45:1.))+(1.-g)*vec3(.6,.4,.4);
+ col=mix(col,uFogC,clamp((w-uD)*uFog,0.,.85)*(abs(gr-26.)<.5||abs(gr-32.)<.5||abs(gr-30.)<.5||abs(gr-35.)<.5?.12:abs(gr-27.)<.5||abs(gr-34.)<.5||abs(gr-37.)<.5?.45:1.))+(1.-g)*vec3(.6,.4,.4);
  vC=vec4(col,al*tw*g);}`;
 const fs=`precision mediump float;varying vec4 vC;uniform float uPt;
 void main(){float a=1.;if(uPt>1.5){float d=length(gl_PointCoord-.5);a=max(0.,1.-d*2.);a*=a;}else if(uPt>.5){float d=length(gl_PointCoord-.5);if(d>.5)discard;a=smoothstep(.5,.3,d);}
@@ -1674,7 +1731,7 @@ const resize=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;
 addEventListener('resize',resize);resize();
 gl.enable(gl.BLEND);gl.depthFunc(gl.LEQUAL);
 const proj=(p,c,asp,F)=>{let x=p[0]-c.c[0],y=p[1]-c.c[1]+c.y,z=p[2]-c.c[2];const cy=Math.cos(c.yaw),sy=Math.sin(c.yaw),x1=cy*x+sy*z,z1=-sy*x+cy*z,cp=Math.cos(c.pitch),sp2=Math.sin(c.pitch),y2=cp*y-sp2*z1,z2=sp2*y+cp*z1,w=Math.max(.3,z2+c.d);return[x1*F/asp/w,y2*F/w,w]};
-const camOf=v=>{const a=ACTS[v.i],c=a.cam,k=c.T?ss(c.T[0],c.T[1],v.lt):ss(0,1,v.lt/a.dur);return{yaw:c.yaw+(c.sw||.2)*Math.sin(v.lt*.15+v.i),pitch:c.p+(c.rp||0)*k,d:c.d-(c.push||0)*k,f:c.f+(c.rf||0)*k,y:c.y+(c.ry||0)*k,c:c.c?mix(c.c,c.c2||c.c,k):[0,0,0]}};
+const camOf=v=>{const a=ACTS[v.i],c=a.cam,k=c.T?ss(c.T[0],c.T[1],v.lt):ss(0,1,v.lt/a.dur);return{yaw:(c.yaw2!==undefined?lerp(c.yaw,c.yaw2,k):c.yaw)+(c.sw||.2)*Math.sin(v.lt*.15+v.i),pitch:c.p+(c.rp||0)*k,d:c.d-(c.push||0)*k,f:c.f+(c.rf||0)*k,y:c.y+(c.ry||0)*k,c:c.c?mix(c.c,c.c2||c.c,k):[0,0,0]}};
 const skyOf=v=>{const a=ACTS[v.i],k=a.sky2?ss(a.skyT[0],a.skyT[1],v.lt):0,s2=a.sky2||a.sky,f2=a.fog2||a.fog;
   const o={top:mix(a.sky.top,s2.top,k),bot:mix(a.sky.bot,s2.bot,k),gc:a.glow.c2?mix(a.glow.c,a.glow.c2,k):a.glow.c,fc:mix(a.fog.c,f2.c,k),fk:lerp(a.fog.k,f2.k,k)};
   if(a.sky3){const k3=ss(a.skyT3[0],a.skyT3[1],v.lt);o.top=mix(o.top,a.sky3.top,k3);o.bot=mix(o.bot,a.sky3.bot,k3);o.gc=mix(o.gc,a.glow.c3,k3);o.fc=mix(o.fc,a.fog3.c,k3);o.fk=lerp(o.fk,a.fog3.k,k3)}
@@ -1700,7 +1757,7 @@ function frame(now){
   lastF=F;lastAsp=asp;lastD=cam.d;
   // cielo
   const SA=skyOf(A0),SB=B0?skyOf(B0):SA;
-  const gl0=(v,sk)=>{const g=ACTS[v.i].glow,p=g.rise?add(g.p,[0,(ss(0,12,v.lt)-1)*g.rise,0]):g.p,q=proj(p,cam,asp,F);return{p:[q[0],q[1]],r:g.r*F/q[2],c:sk.gc}};
+  const gl0=(v,sk)=>{const g=ACTS[v.i].glow,gk=g.p2?ss(g.T[0],g.T[1],v.lt):0,p=g.rise?add(g.p,[0,(ss(0,12,v.lt)-1)*g.rise,0]):g.p2?mix(g.p,g.p2,gk):g.p,q=proj(p,cam,asp,F);return{p:[q[0],q[1]],r:(g.r2?lerp(g.r,g.r2,gk):g.r)*F/q[2],c:sk.gc}};
   const gA=gl0(A0,SA),gB=B0?gl0(B0,SB):gA;
   gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.disable(gl.BLEND);gl.useProgram(sp);
   A.forEach(l=>gl.disableVertexAttribArray(l));gl.bindBuffer(gl.ARRAY_BUFFER,skyB);gl.enableVertexAttribArray(aQ);gl.vertexAttribPointer(aQ,2,gl.FLOAT,false,0,0);
