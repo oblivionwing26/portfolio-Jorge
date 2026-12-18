@@ -526,8 +526,8 @@ const ACTS=[
   GR=26;moon([-95,150,330],26,[1,.97,.92],36000,{sz:6,gs:220});B=1;gp([-95,150,329],[.75,.75,.85],900,.06);gp([-95,150,329],[.6,.6,.72],2000,.03);B=0;GR=0;
 
   // ---------- luces: luna fría, la pira y las farolas; todo lo demás, oscuridad ----------
-  const HW=2.6,ZS=-18,ZE=10,ZT=22,FC=[-3.4,-1,17.6],PS=5.4;
-  const LM={p:[-95,150,330],c:[.4,.48,.75],i:.6,r:900,a:.03},LF={p:[FC[0],FC[1]+PS*.45,FC[2]],c:[1,.48,.16],i:3.4,r:6},LAMPS=[];
+  const HW=2.6,ZS=-18,ZE=10,ZT=22,FC=[-1.9,-1,20.2],PS=2.3,K=PS/5.4;
+  const LM={p:[-95,150,330],c:[.4,.48,.75],i:.6,r:900,a:.03},LF={p:[FC[0],FC[1]+PS*.45,FC[2]],c:[1,.48,.16],i:2.6,r:3.2},LAMPS=[];
   for(let i=0,z=ZS+1.5;z<ZE-2;i++,z+=4.4)LAMPS.push([(i%2?1:-1)*(HW-.4),z]);
   const LT=[LM,LF,...LAMPS.map(([x,z])=>({p:[x,-1+3.6*.9,z],c:[1,.6,.3],i:1.3,r:1.7}))];
   // ---------- la calle: un cañón de fachadas altísimas ----------
@@ -569,27 +569,27 @@ const ACTS=[
     const lc=[x,-1+fh*.9,z];B=2.2;gp(lc,[1,.62,.28],50,.2);gp(lc,[1,.6,.3],200,.05);for(let i=0;i<N(180);i++)pt(add(lc,jit(.09)),WARM(),2.2);B=0;
     for(let i=0;i<N(700);i++){const an=R()*TAU,q=Math.sqrt(R())*1.3;pt([x+Math.cos(an)*q,-.997,z+Math.sin(an)*q],[.35,.22,.11],2,1)}}
   // carros abandonados, ataúdes contra las fachadas
-  model('carromato',MO({pos:[-1.75,-1,-3.2],s:1.9,yaw:.12,n:110000,sz:1,b0:.6}));
-  model('carro',MO({pos:[1.75,-1,-1.2],s:1.8,yaw:Math.PI-.08,n:60000,sz:1,b0:.6}));
+  model('carromato',MO({pos:[-1.9,-1,-3.2],s:1.9,yaw:.06,n:130000,sz:.55,b0:.6}));
+  model('carro',MO({pos:[1.9,-1,-1.2],s:1.8,yaw:Math.PI-.05,n:80000,sz:.55,b0:.6}));
   model('carromato',MO({pos:[1.6,-1,-15.5],s:1.8,yaw:Math.PI+.2,n:60000,sz:1.3,b0:.4}));
   model('carromato',MO({pos:[4.6,-1,13.6],s:1.85,yaw:-.7,n:80000,sz:1.6,b0:.8}));
   for(const[x,z,yw,s1]of[[-2.45,-6.5,1.4,.95],[2.5,-2.8,-1.5,.95],[-2.45,-16,1.5,.95],[2.45,-12.6,-1.6,.9],[-2.45,2.6,1.6,.95],[2.45,5.5,-1.4,.9],[-6.5,13,.6,.95],[-6.1,13.6,.9,.9],[3.2,15.2,-.4,.95]])
     model('ataud',MO({pos:[x,-1,z],s:s1,yaw:yw,n:12000,b0:.8,bs:2,sz:1.6,ea:.14,ke:.35}));
   // ---------- la plaza: la pira con la bestia crucificada, en llamas ----------
-  model('hoguera',{pos:FC,s:PS,yaw:.35,n:230000,b0:1,bs:3,gain:1.15,sz:1.8,ea:.16,edge:[1,.55,.22],light:{p:[FC[0],FC[1]+PS*.55,FC[2]-2.2],c:[1,.55,.2],i:3,r:2.8,a:.06}});
-  {const C=FC;GR=5;PA=1.6;BF=null;B=1.2;const shell=u=>PS*.4*(1-u)+.12;
-    for(let i=0;i<N(40000);i++){const u=Math.pow(R(),.8)*.8,q=R()*TAU,r=shell(u)+R()*.18;pt(add(C,[Math.cos(q)*r,PS*u*.42,Math.sin(q)*r]),u<.3?mix([1,.8,.35],[1,.95,.6],R()):mix([1,.3,.03],[1,.65,.18],R()),rr(2.6,5))}
-    for(let k=0;k<52;k++){const q=R()*TAU,u=R()*.6,b0=add(C,[Math.cos(q)*shell(u),PS*u*.42,Math.sin(q)*shell(u)]),ht=PS*rr(.18,.42),ox=Math.cos(q)*.25,oz=Math.sin(q)*.25;
-      for(let i=0;i<N(950);i++){const t=R(),w=(1-t)*.22;pt(add(b0,[rr(-w,w)+ox*t*(1-t)*2+Math.sin(t*6+k)*.1,t*ht,rr(-w,w)+oz*t*(1-t)*2]),mix([1,.6,.15],[1,.18,.02],t),rr(2.4,4.6))}}
-    PA=1.3;for(let i=0;i<N(1500);i++){const u=Math.pow(R(),.9)*.7,q=R()*TAU,r=shell(u)*rr(.75,1.1)+.1;gp(add(C,[Math.cos(q)*r,PS*u*.42+R()*.4,Math.sin(q)*r]),u<.35?[1,.66,.24]:[1,.34,.06],rr(25,60),rr(.15,.3))}
+  model('hoguera',{pos:FC,s:PS,yaw:.35,n:120000,b0:1,bs:3,gain:1.15,sz:1.5,ea:.16,edge:[1,.55,.22],light:{p:[FC[0],FC[1]+PS*.55,FC[2]-2.2*K],c:[1,.55,.2],i:3,r:2.8*K,a:.06}});
+  {const C=FC;GR=5;PA=1.6;BF=null;B=1.2;const shell=u=>PS*.4*(1-u)+.12*K;
+    for(let i=0;i<N(16000);i++){const u=Math.pow(R(),.8)*.8,q=R()*TAU,r=shell(u)+R()*.18*K;pt(add(C,[Math.cos(q)*r,PS*u*.42,Math.sin(q)*r]),u<.3?mix([1,.8,.35],[1,.95,.6],R()):mix([1,.3,.03],[1,.65,.18],R()),rr(1.8,3.2))}
+    for(let k=0;k<40;k++){const q=R()*TAU,u=R()*.6,b0=add(C,[Math.cos(q)*shell(u),PS*u*.42,Math.sin(q)*shell(u)]),ht=PS*rr(.18,.42),ox=Math.cos(q)*.25*K,oz=Math.sin(q)*.25*K;
+      for(let i=0;i<N(450);i++){const t=R(),w=(1-t)*.22*K;pt(add(b0,[rr(-w,w)+ox*t*(1-t)*2+Math.sin(t*6+k)*.1*K,t*ht,rr(-w,w)+oz*t*(1-t)*2]),mix([1,.6,.15],[1,.18,.02],t),rr(1.8,3))}}
+    PA=1.3;for(let i=0;i<N(700);i++){const u=Math.pow(R(),.9)*.7,q=R()*TAU,r=shell(u)*rr(.75,1.1)+.1*K;gp(add(C,[Math.cos(q)*r,PS*u*.42+R()*.4*K,Math.sin(q)*r]),u<.35?[1,.66,.24]:[1,.34,.06],rr(12,28),rr(.15,.3))}
     // la bestia arde: llamas que trepan por su cuerpo y la cruz
-    PA=1.8;for(let i=0;i<N(450);i++){const t=R(),q=R()*TAU,r=.45*(1-t*.6);gp(add(C,[Math.cos(q)*r,PS*(.36+t*.3),Math.sin(q)*r-.1]),[1,.4,.08],rr(25,60),.1)}PA=1.6;
-    for(let i=0;i<N(4500);i++){const t=R(),q=R()*TAU,r=.4*(1-t*.6)+R()*.14;pt(add(C,[Math.cos(q)*r,PS*(.4+t*.26),Math.sin(q)*r-.1]),mix([1,.5,.1],[.9,.15,.02],t),rr(2.4,4.2))}
+    PA=1.8;for(let i=0;i<N(220);i++){const t=R(),q=R()*TAU,r=.45*K*(1-t*.6);gp(add(C,[Math.cos(q)*r,PS*(.36+t*.3),Math.sin(q)*r-.1*K]),[1,.4,.08],rr(12,28),.1)}PA=1.6;
+    for(let i=0;i<N(2200);i++){const t=R(),q=R()*TAU,r=(.4*(1-t*.6)+R()*.14)*K;pt(add(C,[Math.cos(q)*r,PS*(.4+t*.26),Math.sin(q)*r-.1*K]),mix([1,.5,.1],[.9,.15,.02],t),rr(1.8,3))}
     // chispas y humo que suben entre las fachadas
-    GR=5;PA=9;for(let i=0;i<N(1600);i++)pt(add(C,[rr(-1.2,1.2),PS*.6+R()*2,rr(-1.2,1.2)]),mix([1,.7,.3],[1,.4,.1],R()),rr(1.6,2.6));
-    PA=14;for(let i=0;i<N(500);i++)gp(add(C,[rr(-1.5,1.5),PS*.8+R()*3,rr(-1.5,1.5)]),mix([.16,.14,.14],[.26,.22,.2],R()),rr(90,220),.035);
-    GR=0;PA=0;for(let i=0;i<N(120);i++)gp(add(C,[rr(-1.6,1.6),rr(.2,2.2),rr(-1.2,1.2)]),[1,.38,.08],rr(70,150),.05);
-    B=1.4;gp(add(C,[0,1,0]),[1,.45,.12],600,.07);B=0}
+    GR=5;PA=6;for(let i=0;i<N(700);i++)pt(add(C,[rr(-.6,.6),PS*.6+R()*1.2,rr(-.6,.6)]),mix([1,.7,.3],[1,.4,.1],R()),rr(1.6,2.6));
+    PA=10;for(let i=0;i<N(260);i++)gp(add(C,[rr(-.8,.8),PS*.8+R()*1.6,rr(-.8,.8)]),mix([.16,.14,.14],[.26,.22,.2],R()),rr(50,120),.035);
+    GR=0;PA=0;for(let i=0;i<N(60);i++)gp(add(C,[rr(-.7,.7),rr(.1,1),rr(-.5,.5)]),[1,.38,.08],rr(35,75),.05);
+    B=1.4;gp(add(C,[0,.5,0]),[1,.45,.12],300,.06);B=0}
   // a la izquierda, una iglesia; a la derecha, una escalinata que sube a otra altura de la ciudad
   model('iglesia',MO({pos:[-14.5,-1,16.5],s:13,yaw:0,front:.55,n:170000,sz:2}));
   model('torre',MO({pos:[-9.5,-1,11.6],s:34,yaw:Math.PI/2,front:.6,n:120000,sz:1.8}));
