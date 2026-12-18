@@ -500,12 +500,12 @@ const ACTS=[
   BF=byZ(1,3,-1,10,.4);for(let z=-.2;z<9;z+=1.5)for(const sd of[-1,1])lamp([sd*1.15,-.97,z+sd*.4],.8);
   B=0;BF=null;moon([.9,2.6,13],.5,[.8,.82,.9],4000)}},
 
-{n:'IV',title:'El cazador',sub:'Sierra y pólvora. La noche de la cacería.',dur:17,needs:['cazador','casa1','casa2','casa3','casa4','catedral','estatua','farola','ataud','carro','torre','reloj','iglesia'],
- cam:{yaw:-.03,yaw2:.06,sw:.04,p:.3,rp:-.2,d:10,push:-5,f:1.25,rf:.15,y:0,c:[0,3.3,8.5],c2:[.8,4.1,31.4],T:[.4,15.2]},sky:{top:[.02,.025,.04],bot:[.17,.18,.22]},glow:{p:[-95,150,330],r:22,c:[.42,.44,.52]},
- fog:{c:[.13,.14,.17],k:.006},wx:{v:[.1,-2.6,0],c:[.7,.72,.8],tu:0,la:.1,pa:0,ps:0},wind:0,ground:-1,tent:0,
+{n:'IV',title:'El cazador',sub:'Sierra y pólvora. La noche de la cacería.',dur:17,needs:['cazador','casa1','casa2','casa3','casa4','catedral','estatua','farola','ataud','carro','torre','reloj','iglesia','casav','casat','arco','escalinata','carromato','hoguera'],
+ cam:{yaw:-.03,yaw2:.04,sw:.03,p:.42,rp:-.12,d:10,push:-2,f:1,rf:.05,y:0,c:[-.2,3.83,-5.87],c2:[.4,3.55,13.96],T:[.4,15.2]},sky:{top:[.05,.06,.085],bot:[.15,.16,.2]},glow:{p:[-95,150,330],r:40,c:[.5,.52,.6]},
+ fog:{c:[.095,.1,.125],k:.006},wx:{v:[.1,-2.6,0],c:[.6,.62,.7],tu:0,la:.045,pa:0,ps:0},wind:0,ground:-1,tent:0,
  snd:{f:55,dg:.05,nf:2000,ng:.035,bell:.05},
  build(a){RIM=[.05,.05,.07];B=0;
-  const STO=()=>mix([.1,.1,.12],[.2,.2,.23],R()),STF=()=>mix([.17,.17,.2],[.32,.32,.36],R()),WARM=()=>mix([1,.58,.24],[1,.82,.5],R());
+  const STO=()=>mix([.1,.1,.12],[.2,.2,.23],R()),STF=()=>mix([.12,.12,.145],[.25,.25,.29],R()),WARM=()=>mix([1,.58,.24],[1,.82,.5],R());
   // ---------- edificio gótico procedural (para la ciudad lejana) ----------
   const gb=(x,z,y0,w,d,h,o={})=>{const far=cl((z-20)/260),dn=(o.dn??1)*lerp(8,2.2,Math.sqrt(far)),lit=o.lit??.13,sz=lerp(2.4,3.4,Math.sqrt(far)),
       wx=lerp(1.6,2.6,far),wy=lerp(2.6,4,far),ea=lerp(.16,.07,far),EC=[.4,.41,.48];
@@ -525,38 +525,86 @@ const ACTS=[
   // ---------- la luna, enorme, detrás de la colina de la catedral ----------
   GR=26;moon([-95,150,330],26,[1,.97,.92],36000,{sz:6,gs:220});B=1;gp([-95,150,329],[.75,.75,.85],900,.06);gp([-95,150,329],[.6,.6,.72],2000,.03);B=0;GR=0;
 
+  // ---------- luces: luna fría, la pira y las farolas; todo lo demás, oscuridad ----------
+  const HW=2.6,ZS=-18,ZE=10,ZT=22,FC=[-3.4,-1,17.6],PS=5.4;
+  const LM={p:[-95,150,330],c:[.4,.48,.75],i:.6,r:900,a:.03},LF={p:[FC[0],FC[1]+PS*.45,FC[2]],c:[1,.48,.16],i:3.4,r:6},LAMPS=[];
+  for(let i=0,z=ZS+1.5;z<ZE-2;i++,z+=4.4)LAMPS.push([(i%2?1:-1)*(HW-.4),z]);
+  const LT=[LM,LF,...LAMPS.map(([x,z])=>({p:[x,-1+3.6*.9,z],c:[1,.6,.3],i:1.3,r:1.7}))];
   // ---------- la calle: un cañón de fachadas altísimas ----------
-  const HW=2.6,ZE=14.5,ZT=22;
-  BF=byZ(0,1.5,-2,ZT,.5);ground(70000,[-HW,HW,-2,ZE],()=>-1,()=>R()<.06?[.38,.37,.42]:mix([.05,.05,.06],[.17,.16,.18],R()),1.9);
-  ground(70000,[-18,18,ZE,ZT],()=>-1,()=>R()<.05?[.36,.35,.4]:mix([.05,.05,.06],[.16,.15,.17],R()),1.9);
-  for(let z=-1.9;z<ZE;z+=.14)ln([-HW+.05,-.999,z],[HW-.05,-.999,z+.02],[.25,.24,.27],.045);
-  for(let z=ZE;z<ZT;z+=.16)ln([-17,-.999,z],[17,-.999,z+.02],[.22,.21,.24],.035);
-  for(const sx of[-1,1]){ln([sx*(HW-.05),-.995,-2],[sx*(HW-.05),-.995,ZE],[.35,.34,.38],.25);ln([sx*(HW-.55),-.996,-2],[sx*(HW-.55),-.996,ZE],[.22,.21,.25],.15)}
-  for(let i=0;i<N(2600);i++){const x=rr(-HW+.6,HW-.6),z=rr(-1,ZT-1);pt([x,-.998,z],[.55,.42,.3],1.6,1)}
-  for(let i=0;i<N(3000);i++){const z=rr(4,ZT),x=lerp(.4,2.4,(z-4)/(ZT-4))+(R()-.5)*(.3+z*.03);pt([x,-.998,z],[.42,.43,.5],1.8,1)}
-  for(let i=0;i<N(1200);i++){const an=R()*TAU,q=Math.pow(R(),2)*.4;pt([-.9+Math.cos(an)*q,-.997,4.5+Math.sin(an)*q*.6],mix([.25,0,.02],[.6,.02,.04],R()),2.4)}
-  const W={casa1:.554,casa2:.488,casa3:.51,casa4:.506,torre:.24},D={casa1:.163,casa2:.296,casa3:.26,casa4:.249,torre:.125},HN=['casa1','torre','casa3','casa2','torre','casa4'];
-  for(const side of[-1,1]){let z=side<0?-2.2:-1.4,k=side<0?0:3;
-    while(z<ZE-.6){const nm=HN[k%HN.length],tw=nm==='torre',h=tw?rr(20,25):rr(15,18.5),th=tw?.85:.72,w=W[nm]*h*th,zc=z+w/2;
-      model(nm,{pos:[side*(HW+D[nm]*h*th*.9),-1,zc],s:h,th,yaw:side*Math.PI/2,front:tw?.6:.5,n:tw?220000:240000,b0:.3,bs:2.5,gain:.8,sz:1.2,ea:.13,ke:.6,edge:[.5,.5,.56]});
+  BF=byZ(0,1.5,ZS,ZT,.5);const lit=(p,c)=>{let r=LM.a,g=LM.a,b=LM.a;for(const L of LT){const d=Math.hypot(p[0]-L.p[0],p[1]-L.p[1],p[2]-L.p[2]),k=L.i/(1+(d/L.r)*(d/L.r))*.5;r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[c[0]*r*1.6,c[1]*g*1.6,c[2]*b*1.6]};
+  const cob=()=>R()<.06?[.4,.39,.44]:mix([.08,.08,.09],[.24,.23,.26],R());
+  for(let i=0;i<N(90000);i++){const x=rr(-HW,HW),z=rr(ZS,ZE),p=[x,-1,z];pt(p,lit(p,cob()),1.9)}
+  for(let i=0;i<N(80000);i++){const x=rr(-15,15),z=rr(ZE-1,ZT),p=[x,-1,z];pt(p,lit(p,cob()),1.9)}
+  for(let i=0;i<N(30000);i++){const x=(R()<.5?-1:1)*rr(HW,15),z=rr(ZS,ZE),p=[x,-1,z];pt(p,lit(p,cob()),2)}
+  for(let z=ZS+.1;z<ZE;z+=.14)ln([-HW+.05,-.999,z],[HW-.05,-.999,z+.02],[.2,.19,.22],.04);
+  for(let z=ZE;z<ZT;z+=.16)ln([-14.5,-.999,z],[14.5,-.999,z+.02],[.2,.19,.22],.03);
+  for(const sx of[-1,1]){ln([sx*(HW-.05),-.995,ZS],[sx*(HW-.05),-.995,ZE],[.3,.29,.33],.22);ln([sx*(HW-.55),-.996,ZS],[sx*(HW-.55),-.996,ZE],[.2,.19,.23],.14)}
+  for(let i=0;i<N(3000);i++){const z=rr(ZS+3,ZT),x=lerp(-.6,-2.2,(z-ZS)/(ZT-ZS))+(R()-.5)*(.3+(z-ZS)*.02);pt([x,-.998,z],[.36,.38,.46],1.8,1)}
+  for(let i=0;i<N(1200);i++){const an=R()*TAU,q=Math.pow(R(),2)*.45;pt([-.9+Math.cos(an)*q,-.997,-.5+Math.sin(an)*q*.6],mix([.25,0,.02],[.55,.02,.04],R()),2.4)}
+  // reflejo del fuego en el suelo mojado
+  for(let i=0;i<N(1800);i++){const t=Math.pow(R(),1.3),z=lerp(FC[2]-1.5,ZE-2,t),x=FC[0]*lerp(1,.5,t)+(R()-.5)*(.8+t*2.5);pt([x,-.998,z],sc(mix([1,.5,.15],[.7,.25,.06],t),.55*(1-t*.6)),1.8,1)}
+  const W={casa1:.554,casa2:.488,casa3:.51,casa4:.506,torre:.24,casav:.386,casat:.418,reloj:.26},D={casa1:.163,casa2:.296,casa3:.26,casa4:.249,torre:.125,casav:.212,casat:.247,reloj:.13};
+  const HN=['casav','casa1','torre','casat','casa3','casav','casa2','torre','casat','casa4'],HH={casav:[25,31],casat:[27,33],torre:[30,36],reloj:[38,44]};
+  const MO=(o)=>({b0:.3,bs:2.5,gain:.95,sz:1.1,ea:.09,ke:.45,edge:[.55,.55,.6],light:LT,...o});
+  for(const side of[-1,1]){let z=side<0?ZS-.4:ZS+.6,k=side<0?0:5;
+    while(z<ZE-3.2){const nm=HN[k%HN.length],hr=HH[nm],h=hr?rr(hr[0],hr[1]):rr(19,23),th=hr?.85:.72,w=W[nm]*h*th,zc=z+w/2;
+      model(nm,MO({pos:[side*(HW+D[nm]*h*th*.9),-1,zc],s:h,th,yaw:side*Math.PI/2,front:.5,n:hr?100000:92000,sz:.95}));
       z+=w*.97;k++}}
-  // pasarelas de piedra que cruzan la calle muy arriba
-  for(const[z,y,wd]of[[3.2,8.5,1.1],[8.4,12.6,.9],[12.2,6.2,1.3]]){BF=()=>.8+R()*.6;
-    box([0,y,z],[HW+.6,.28,wd/2],STO,26,{edge:[.4,.4,.46],ea:.2,nobot:false});
-    for(let i=0;i<N(2600);i++){const u=rr(-1,1),ay=y-.28-1.4*Math.sqrt(Math.max(0,1-u*u))*.9,t=R();pt([u*(HW+.2),lerp(ay,y-.28,t*t*.6),z+rr(-wd/2,wd/2)],shade(STO(),[0,-1,0]),2)}
-    for(const sz of[-1,1]){ln([-HW-.6,y+.75,z+sz*wd/2],[HW+.6,y+.75,z+sz*wd/2],[.42,.42,.48],.3);for(let x=-HW;x<=HW;x+=.32)ln([x,y+.28,z+sz*wd/2],[x,y+.75,z+sz*wd/2],[.32,.32,.37],.2)}}
+  // muro de fondo para que no se vea el cielo entre los puntos de las fachadas
+  for(const side of[-1,1])for(let i=0;i<N(40000);i++){const p=[side*(HW+rr(1.2,2.2)),-1+Math.pow(R(),1.5)*20,rr(ZS,ZE-2.5)];pt(p,lit(p,mix([.05,.05,.06],[.1,.1,.11],R())),2.4)}
+  // una segunda fila de torres que asoma por encima de la calle
+  for(const side of[-1,1])for(let z=ZS+2+R()*3;z<ZE+4;z+=rr(5,8)){const nm=pick(['torre','reloj','casat','casav']),s=rr(40,52),x=side*(HW+11+rr(0,4));
+    model(nm,MO({pos:[x,-1,z],s,th:.9,yaw:side*Math.PI/2+rr(-.2,.2),front:.6,n:60000,sz:1.8,ea:.08,ke:.25}))}
+  // pasarelas de piedra que cruzan la calle muy arriba, a distintas alturas
+  for(const[z,y,wd]of[[-14,13,1],[-5,15,1.1],[-1.5,19.5,.9],[5,24,1],[7,16,1.2]]){BF=()=>.8+R()*.6;
+    for(let i=0;i<N(6000);i++){const p=[rr(-HW-.6,HW+.6),y+rr(-.28,.28),z+rr(-wd/2,wd/2)];pt(p,lit(p,STO()),1.8)}
+    for(let i=0;i<N(2600);i++){const u=rr(-1,1),ay=y-.28-1.4*Math.sqrt(Math.max(0,1-u*u))*.9,t=R(),p=[u*(HW+.2),lerp(ay,y-.28,t*t*.6),z+rr(-wd/2,wd/2)];pt(p,lit(p,STO()),1.8)}
+    for(const sz of[-1,1]){ln([-HW-.6,y+.75,z+sz*wd/2],[HW+.6,y+.75,z+sz*wd/2],[.42,.42,.48],.28);for(let x=-HW;x<=HW;x+=.32)ln([x,y+.28,z+sz*wd/2],[x,y+.75,z+sz*wd/2],[.3,.3,.35],.18)}
+    for(const sx of[-.7,.7]){const lc=[sx*HW,y+.9,z];B=2;gp(lc,[1,.6,.28],26,.2);pt(lc,WARM(),2.4);B=0}}
   BF=null;
-  // ---------- la plaza y la terraza sobre el abismo ----------
-  for(const side of[-1,1]){
-    model('iglesia',{pos:[side*13.2,-1,ZE+1.8],s:12.5,yaw:side>0?Math.PI:0,front:.55,n:160000,b0:.6,bs:2.5,gain:.8,sz:2.2,ea:.12,ke:.6,edge:[.5,.5,.56]});
-  }
+  // la gran puerta gótica que cruza la calle
+  model('arco',MO({pos:[0,-1,-9.6],s:17,yaw:0,front:1,n:160000,sz:1.4}));
+  // farolas de la calle
+  for(const[x,z]of LAMPS){const fh=3.6;model('farola',MO({pos:[x,-1,z],s:fh,th:.55,n:16000,b0:.5,bs:2,sz:2,ea:.14,ke:.45}));
+    const lc=[x,-1+fh*.9,z];B=2.2;gp(lc,[1,.62,.28],50,.2);gp(lc,[1,.6,.3],200,.05);for(let i=0;i<N(180);i++)pt(add(lc,jit(.09)),WARM(),2.2);B=0;
+    for(let i=0;i<N(700);i++){const an=R()*TAU,q=Math.sqrt(R())*1.3;pt([x+Math.cos(an)*q,-.997,z+Math.sin(an)*q],[.35,.22,.11],2,1)}}
+  // carros abandonados, ataúdes contra las fachadas
+  model('carromato',MO({pos:[-1.75,-1,-3.2],s:1.9,yaw:.12,n:110000,sz:1,b0:.6}));
+  model('carro',MO({pos:[1.75,-1,-1.2],s:1.8,yaw:Math.PI-.08,n:60000,sz:1,b0:.6}));
+  model('carromato',MO({pos:[1.6,-1,-15.5],s:1.8,yaw:Math.PI+.2,n:60000,sz:1.3,b0:.4}));
+  model('carromato',MO({pos:[4.6,-1,13.6],s:1.85,yaw:-.7,n:80000,sz:1.6,b0:.8}));
+  for(const[x,z,yw,s1]of[[-2.45,-6.5,1.4,.95],[2.5,-2.8,-1.5,.95],[-2.45,-16,1.5,.95],[2.45,-12.6,-1.6,.9],[-2.45,2.6,1.6,.95],[2.45,5.5,-1.4,.9],[-6.5,13,.6,.95],[-6.1,13.6,.9,.9],[3.2,15.2,-.4,.95]])
+    model('ataud',MO({pos:[x,-1,z],s:s1,yaw:yw,n:12000,b0:.8,bs:2,sz:1.6,ea:.14,ke:.35}));
+  // ---------- la plaza: la pira con la bestia crucificada, en llamas ----------
+  model('hoguera',{pos:FC,s:PS,yaw:.35,n:230000,b0:1,bs:3,gain:1.15,sz:1.8,ea:.16,edge:[1,.55,.22],light:{p:[FC[0],FC[1]+PS*.55,FC[2]-2.2],c:[1,.55,.2],i:3,r:2.8,a:.06}});
+  {const C=FC;GR=5;PA=1.6;BF=null;B=1.2;const shell=u=>PS*.4*(1-u)+.12;
+    for(let i=0;i<N(40000);i++){const u=Math.pow(R(),.8)*.8,q=R()*TAU,r=shell(u)+R()*.18;pt(add(C,[Math.cos(q)*r,PS*u*.42,Math.sin(q)*r]),u<.3?mix([1,.8,.35],[1,.95,.6],R()):mix([1,.3,.03],[1,.65,.18],R()),rr(2.6,5))}
+    for(let k=0;k<52;k++){const q=R()*TAU,u=R()*.6,b0=add(C,[Math.cos(q)*shell(u),PS*u*.42,Math.sin(q)*shell(u)]),ht=PS*rr(.18,.42),ox=Math.cos(q)*.25,oz=Math.sin(q)*.25;
+      for(let i=0;i<N(950);i++){const t=R(),w=(1-t)*.22;pt(add(b0,[rr(-w,w)+ox*t*(1-t)*2+Math.sin(t*6+k)*.1,t*ht,rr(-w,w)+oz*t*(1-t)*2]),mix([1,.6,.15],[1,.18,.02],t),rr(2.4,4.6))}}
+    PA=1.3;for(let i=0;i<N(1500);i++){const u=Math.pow(R(),.9)*.7,q=R()*TAU,r=shell(u)*rr(.75,1.1)+.1;gp(add(C,[Math.cos(q)*r,PS*u*.42+R()*.4,Math.sin(q)*r]),u<.35?[1,.66,.24]:[1,.34,.06],rr(25,60),rr(.15,.3))}
+    // la bestia arde: llamas que trepan por su cuerpo y la cruz
+    PA=1.8;for(let i=0;i<N(450);i++){const t=R(),q=R()*TAU,r=.45*(1-t*.6);gp(add(C,[Math.cos(q)*r,PS*(.36+t*.3),Math.sin(q)*r-.1]),[1,.4,.08],rr(25,60),.1)}PA=1.6;
+    for(let i=0;i<N(4500);i++){const t=R(),q=R()*TAU,r=.4*(1-t*.6)+R()*.14;pt(add(C,[Math.cos(q)*r,PS*(.4+t*.26),Math.sin(q)*r-.1]),mix([1,.5,.1],[.9,.15,.02],t),rr(2.4,4.2))}
+    // chispas y humo que suben entre las fachadas
+    GR=5;PA=9;for(let i=0;i<N(1600);i++)pt(add(C,[rr(-1.2,1.2),PS*.6+R()*2,rr(-1.2,1.2)]),mix([1,.7,.3],[1,.4,.1],R()),rr(1.6,2.6));
+    PA=14;for(let i=0;i<N(500);i++)gp(add(C,[rr(-1.5,1.5),PS*.8+R()*3,rr(-1.5,1.5)]),mix([.16,.14,.14],[.26,.22,.2],R()),rr(90,220),.035);
+    GR=0;PA=0;for(let i=0;i<N(120);i++)gp(add(C,[rr(-1.6,1.6),rr(.2,2.2),rr(-1.2,1.2)]),[1,.38,.08],rr(70,150),.05);
+    B=1.4;gp(add(C,[0,1,0]),[1,.45,.12],600,.07);B=0}
+  // a la izquierda, una iglesia; a la derecha, una escalinata que sube a otra altura de la ciudad
+  model('iglesia',MO({pos:[-14.5,-1,16.5],s:13,yaw:0,front:.55,n:170000,sz:2}));
+  model('torre',MO({pos:[-9.5,-1,11.6],s:34,yaw:Math.PI/2,front:.6,n:120000,sz:1.8}));
+  const UY=7.2;model('escalinata',MO({pos:[11.4,-1,16],s:8.2,yaw:Math.PI/2,n:180000,sz:1.6}));
+  for(let i=0;i<N(40000);i++){const p=[rr(15.4,32),UY,rr(8,26)];pt(p,lit(p,cob()),2)}
+  for(let i=0;i<N(9000);i++){const p=[15.4,rr(-1,UY),rr(8,26)];if(Math.abs(p[2]-16)<4.1)continue;pt(p,lit(p,STO()),2)}
+  for(const[nm,x,z,s,yw]of[['casav',19,10.5,27,-Math.PI/2],['casat',19.5,22,30,-Math.PI/2],['torre',27,16,36,-Math.PI/2]])model(nm,MO({pos:[x,UY,z],s,yaw:yw,front:.6,n:100000,sz:1.9}));
+  for(const z of[10,22]){const lc=[15.9,UY+3.2,z];model('farola',MO({pos:[15.9,UY,z],s:3.6,th:.55,n:12000,sz:2}));B=2.2;gp(lc,[1,.62,.28],50,.2);gp(lc,[1,.6,.3],200,.05);B=0}
   // balaustrada de la terraza con la entrada al puente
   BF=()=>1.4+R()*.5;
-  for(const sx of[-1,1]){const x0=sx*2.4,x1=sx*17;
+  for(const sx of[-1,1]){const x0=sx*2.4,x1=sx*15;
     box([(x0+x1)/2,-.55,ZT],[Math.abs(x1-x0)/2,.07,.18],STO,40,{edge:[.45,.45,.5],ea:.25});box([(x0+x1)/2,-.93,ZT],[Math.abs(x1-x0)/2,.07,.2],STO,30);
     for(let x=Math.min(x0,x1)+.15;x<Math.max(x0,x1);x+=.24){for(let i=0;i<N(60);i++){const t=R(),r=.05+.035*Math.sin(t*Math.PI);const an=R()*TAU;pt([x+Math.cos(an)*r,-.86+t*.25,ZT+Math.sin(an)*r],shade(STO(),[Math.cos(an),0,Math.sin(an)]),1.8)}}
     box([x0,-.2,ZT],[.28,.8,.28],STO,40,{edge:[.5,.5,.56],ea:.3});spire([x0,.6,ZT],.22,.7,STO,60,{edge:[.5,.5,.56],ea:.3});
-    model('estatua',{pos:[x0,.6,ZT],s:2.2,yaw:Math.PI,n:30000,b0:1,bs:2,gain:.85,sz:2,ea:.12,ke:.6})}
+    model('estatua',MO({pos:[x0,.6,ZT],s:2.2,yaw:Math.PI,n:30000,b0:1,bs:2,sz:2,ea:.12,ke:.6}))}
   B=0;
   // ---------- el gran puente sobre el abismo ----------
   const BW=2.4,B0=ZT,B1=92,PZ=[28,40,52,64,76,88];
@@ -581,13 +629,6 @@ const ACTS=[
     const lc=[x,-1+fh*.9,z];B=2.2;gp(lc,[1,.62,.28],40,.2);gp(lc,[1,.6,.3],170,.05);for(let i=0;i<N(140);i++)pt(add(lc,jit(.09)),WARM(),2.2);
     for(let i=0;i<N(500);i++){const an=R()*TAU,q=Math.sqrt(R())*1.1;pt([x+Math.cos(an)*q,-.997,z+Math.sin(an)*q],[.33,.21,.11],2,1)}}
   B=0;
-  // carro y ataúdes en la plaza
-  model('carro',{pos:[3.8,-1,ZE+2.5],s:1.75,yaw:.5,n:30000,b0:.6,bs:2.5,gain:.8,ea:.14,ke:.5});
-  for(const[x,z,yw,s1]of[[-2.5,3,1.4,.95],[2.5,6.5,-1.5,.95],[-2.45,10.5,1.6,.95],[-6.5,ZE+1.5,.6,.95],[-6.1,ZE+2.1,.9,.9]])
-    model('ataud',{pos:[x,-1,z],s:s1,yaw:yw,n:9000,b0:.8,bs:2,gain:.8,ea:.14,ke:.35});
-  for(let i=0,z=.8;z<ZE;i++,z+=4.6){const x=(i%2?1:-1)*(HW-.4),fh=3.6;model('farola',{pos:[x,-1,z],s:fh,th:.55,n:16000,b0:.5,bs:2,gain:.9,sz:2,ea:.14,ke:.45});
-    const lc=[x,-1+fh*.9,z];B=2.2;gp(lc,[1,.62,.28],50,.2);gp(lc,[1,.6,.3],200,.05);for(let i=0;i<N(180);i++)pt(add(lc,jit(.09)),WARM(),2.2);B=0;
-    for(let i=0;i<N(700);i++){const an=R()*TAU,q=Math.sqrt(R())*1.3;pt([x+Math.cos(an)*q,-.997,z+Math.sin(an)*q],[.35,.22,.11],2,1)}}
 
   // ---------- la ciudad: barrios que suben desde el abismo hasta la catedral ----------
   // 1) a ambos lados del puente, edificios que nacen en el fondo del barranco
@@ -596,15 +637,15 @@ const ACTS=[
   for(const side of[-1,1])for(let row=0;row<3;row++){let z=27+row*4+R()*3,k=Math.floor(R()*8);const far0=row/2;
     while(z<104-row*6){const nm=MN[k%MN.length],m=MW[nm],tall=nm==='torre'||nm==='reloj',s=tall?rr(44,56)+row*9:rr(34,44)+row*8,th=m[2]*(tall?1:.9),w=m[0]*s*th,y0=-52+row*5+rr(-2,2),
       xx=side*(BW+5+m[1]*s*th+row*15+rr(0,3)),zc=z+w/2,far=cl((zc-25)/80*.6+far0*.4);
-      model(nm,{pos:[xx,y0,zc],s,th,yaw:side*Math.PI/2+rr(-.08,.08),front:.55,n:Math.round(lerp(55000,18000,far)),tint:(c,lp)=>{if(lp[1]>.15&&lp[1]<.8&&R()<.007)return WARM();const m=Math.pow(1-cl((lp[1]-.05)/.55),2)*.7;return mix(c,[.17,.18,.23],m)},hot:c=>c[0]>.9&&c[2]<.6&&c[1]>.5,b0:1.2+row*.4,bs:2.5,gain:.85,sz:lerp(2.4,3.2,far),ea:.1,ke:.35,edge:[.45,.45,.52]});
+      model(nm,{pos:[xx,y0,zc],s,th,yaw:side*Math.PI/2+rr(-.08,.08),front:.55,n:Math.round(lerp(26000,9000,far)),tint:(c,lp)=>{if(lp[1]>.15&&lp[1]<.8&&R()<.007)return WARM();const m=Math.pow(1-cl((lp[1]-.05)/.55),2)*.7;return mix(c,[.17,.18,.23],m)},hot:c=>c[0]>.9&&c[2]<.6&&c[1]>.5,b0:1.2+row*.4,bs:2.5,gain:.85,sz:lerp(2.4,3.2,far),ea:.1,ke:.35,edge:[.45,.45,.52]});
       z+=w*.98+rr(1.2,4.5);k++}}
   // 2) la colina: terrazas de casas, torres y agujas que suben hacia la catedral
-  for(let i=0;i<N(260);i++){const z=rr(96,250),t=(z-96)/154,x=rr(-1,1)*lerp(70,150,t),y0=lerp(-30,22,Math.pow(t,.8))+rr(-4,2)-Math.abs(x)*.06;
+  for(let i=0;i<N(210);i++){const z=rr(96,250),t=(z-96)/154,x=rr(-1,1)*lerp(70,150,t),y0=lerp(-30,22,Math.pow(t,.8))+rr(-4,2)-Math.abs(x)*.06;
     if(Math.abs(x)<lerp(6,20,t)&&z>200)continue;
     const w=rr(4,10),d=rr(4,9),h=rr(12,34)*(1+.5*(1-t));gb(x,z,y0,w,d,h,{lit:.08,dn:.9})}
   // torres del reloj y grandes iglesias repartidas por la ciudad
   for(const[nm,x,z,y0,s,yw]of[['reloj',-26,70,-44,84,.3],['reloj',48,170,-6,60,-.4],['iglesia',34,118,-22,34,-.5],['iglesia',-52,150,-10,36,.6],['iglesia',-18,205,6,30,.2],['torre',22,95,-38,58,-.2],['torre',-40,112,-24,50,.4]])
-    model(nm,{pos:[x,y0,z],s,yaw:yw,n:Math.round(lerp(150000,60000,cl((z-60)/150))),b0:1.8,bs:2.5,gain:.85,sz:lerp(2.8,4.2,cl((z-60)/150)),ea:.12,ke:.4,edge:[.45,.45,.52]});
+    model(nm,{pos:[x,y0,z],s,yaw:yw,n:Math.round(lerp(110000,45000,cl((z-60)/150))),b0:1.8,bs:2.5,gain:.85,sz:lerp(2.8,4.2,cl((z-60)/150)),ea:.12,ke:.4,edge:[.45,.45,.52]});
   GR=0;
   // 3) en lo alto, la catedral gigantesca
   GR=27;model('catedral',{pos:[6,20,236],s:118,yaw:0,front:.4,n:380000,b0:2,bs:2,gain:.55,sz:4,ea:.09,ke:.8,edge:[.45,.45,.52]});GR=0;
@@ -620,7 +661,7 @@ const ACTS=[
   GR=27;for(let i=0;i<N(900);i++){const z=rr(24,280),t=cl((z-96)/154),x=rr(-1,1)*lerp(60,170,t),y=lerp(-34,14,t)+rr(-4,5);BF=()=>1+R();gp([x,y,z],mix([.24,.26,.31],[.36,.38,.44],R()),rr(300,800),.012)}
   for(const zb of[40,70,110,150,195]){const t=cl((zb-96)/154),yb=lerp(-30,16,t);for(let i=0;i<N(260);i++){BF=()=>1+R();gp([rr(-1,1)*lerp(70,170,t),yb+rr(-3,3),zb+rr(-8,8)],[.34,.36,.42],rr(400,900),.015)}}GR=0;BF=null;
   // ---------- el cazador, diminuto en la terraza, mirando la ciudad ----------
-  RIM=[.16,.15,.2];model('cazador',{pos:[-.25,-1,ZT+2.4],s:1.15,th:.82,yaw:Math.PI+.08,n:90000,b0:1,bs:4,cloth:[.1,.62,.8],gain:1,ea:.07,edge:[.7,.62,.55]});
+  RIM=[.16,.15,.2];model('cazador',{pos:[.7,-1,12.4],s:1.15,th:.82,yaw:Math.PI+.2,n:110000,b0:1,bs:4,cloth:[.1,.62,.8],gain:1.3,ea:.07,edge:[.7,.62,.55],light:LT});
   B=0;GR=0;PA=0}},
 {n:'V',title:'La plaga de las bestias',sub:'Antorchas, horcas y fuego en las calles.',dur:18,
  needs:['hoguera','bestia_corre','bestia_retro','bestia_agazap','vecino','vecino2','vecino_empuja','vecino_horca','vecino_alza','vecino2_alza','casa1','casa2','casa3','casa4','carro','ataud','estatua','farola'],

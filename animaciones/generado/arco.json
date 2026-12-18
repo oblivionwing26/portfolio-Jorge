@@ -1,0 +1,23 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab6e4a4/f1uooQhJmMpJT-zimKMLi_6G8WQAEh.png",
+   "content_type": "image/png",
+   "file_name": "f1uooQhJmMpJT-zimKMLi_6G8WQAEh.png",
+   "file_size": null,
+   "width": 2400,
+   "height": 1792
+  },
+  {
+   "url": "https://v3b.fal.media/files/b/0ab6e4a4/ZHfJqNsrFi8htbZpmMLFy_LgpciNp8.png",
+   "content_type": "image/png",
+   "file_name": "ZHfJqNsrFi8htbZpmMLFy_LgpciNp8.png",
+   "file_size": null,
+   "width": 2400,
+   "height": 1792
+  }
+ ],
+ "description": "",
+ "conversations": [],
+ "grounding_metadata": []
+}
