@@ -100,13 +100,14 @@ print('bbox', mn, mx, 'points', len(P))
 H = mx[1] - mn[1]
 c = np.array([(mn[0] + mx[0]) / 2, mn[1], (mn[2] + mx[2]) / 2])
 Q = (P - c) / H  # height 1, feet at 0
-q = np.clip(np.round(Q * 32767 / 1.0), -32767, 32767).astype(np.int16)
-eq = np.clip(np.round((EV - c) / H * 32767), -32767, 32767).astype('<i2')
+K = max(1.0, float(np.abs(Q).max()))  # models longer than tall (PTS3): quantize over the full extent
+q = np.clip(np.round(Q * 32767 / K), -32767, 32767).astype(np.int16)
+eq = np.clip(np.round((EV - c) / H * 32767 / K), -32767, 32767).astype('<i2')
 nq = np.clip(np.round(Nn * 127), -127, 127).astype(np.int8)
 rec = np.zeros(len(P), dtype=[('p', '<i2', 3), ('c', 'u1', 3), ('n', 'i1', 3)])
 rec['p'] = q; rec['c'] = C; rec['n'] = nq
 with open(dst, 'wb') as f:
-    f.write(b'PTS2'); f.write(struct.pack('<I', len(P)))
+    f.write(b'PTS3' if K > 1 else b'PTS2'); f.write(struct.pack('<I', len(P)))
     f.write(struct.pack('<6f', *(Q.min(0)), *(Q.max(0))))
     f.write(rec.tobytes())
     f.write(struct.pack('<I', len(eq))); f.write(eq.tobytes())

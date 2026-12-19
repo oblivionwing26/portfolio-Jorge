@@ -132,3 +132,8 @@
 {"endpoint": "fal-ai/trellis-2", "input": {"image_url": "https://v3b.fal.media/files/b/0ab716e0/nCTem4nZc-gt4maA3KNlp_3le5oI73.png"}, "request_id": "01a28fee-c3f7-79a3-9380-d7f169d294fa", "name": "pozo3d", "secs": 92}
 {"endpoint": "fal-ai/trellis-2", "input": {"image_url": "https://v3b.fal.media/files/b/0ab716e0/BjcucmBSdZOEm_WmYiD9l_zKIEuHoU.png"}, "request_id": "01a28fee-c442-72f1-8800-9be4e1c17f60", "name": "barca3d", "secs": 108}
 {"endpoint": "fal-ai/trellis-2", "input": {"image_url": "https://v3b.fal.media/files/b/0ab716e3/92D3snaTwMgob1VF1ABQO_OZUctVg2.png"}, "request_id": "01a28fee-c408-7e30-9f03-40c0f8e7b823", "name": "casapesca3d", "secs": 121}
+{"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<local file>"}, "request_id": "01a29012-a31f-7c33-80c3-c0d270927aad", "name": "huerfano_j23d", "secs": 34}
+{"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<local file>"}, "request_id": "01a29012-a283-7690-a797-6abcca2fa155", "name": "kos_j23d", "secs": 46}
+{"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<local file>"}, "request_id": "01a29012-a29b-7963-a48f-bd8005e7032f", "name": "huerfano_j3d", "secs": 46}
+{"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<local file>"}, "request_id": "01a29012-a2b3-7690-aaf0-9f4ee5e79971", "name": "kos_j3d", "secs": 83}
+{"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<local file>"}, "request_id": "01a29016-4173-7203-9f64-88007776ec8e", "name": "kos_j33d", "secs": 42}
