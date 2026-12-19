@@ -1646,7 +1646,7 @@ const ACTS=[
   for(let i=0;i<N(1800);i++){const x=rr(-HW,HW),z=rr(-9,ZB+3),y=R()*R()*1.2,pl=Math.min(1,poolAt(x,z)*2);gp([x,y,z],mix([.4,.45,.55],[.78,.84,.96],pl),rr(60,180),.012+.014*pl)}
   GR=0;PA=0;BF=null;RIM=[0,0,0]}},
 
-{n:'',title:'Lo cósmico',sub:'Al fondo de la cueva, bajo un techo de estrellas.',dur:22,needs:['ebrietas','cazador','caliz','caidos','cadaveres','risco','risco2','lapidas'],
+{n:'',title:'Lo cósmico',sub:'Al fondo de la cueva, bajo un techo de estrellas.',dur:22,needs:['ebrietas','cazador','caliz','risco','risco2','lapidas'],
  cam:{yaw:0,yaw2:.02,sw:.012,p:-.01,rp:.24,d:18,push:0,f:1.1,rf:.2,y:0,c:[0,3,16],c2:[0,12,50],T:[2.5,20]},
  sky:{top:[.003,.004,.01],bot:[.01,.012,.022]},glow:{p:[0,60,80],r:30,c:[.2,.24,.36]},
  fog:{c:[.035,.042,.065],k:.0065},wx:{v:[0,0,0],c:[.7,.6,1],tu:0,la:0,pa:0,ps:0},wind:0,ground:-1,tent:.6,
@@ -1655,7 +1655,7 @@ const ACTS=[
   // Lo cósmico: el cazador cruza la boca de roca de una cueva inundada de sangre. Las paredes son riscos escarpados con tumbas en
   // sus salientes; al fondo, bajo la única columna de luz que cae del techo, la hija del cosmos, y detrás de ella un altar con el
   // cáliz. La cámara entra tras él; la bóveda se enciende y resulta ser un cielo.
-  const rotYp=v=>{const a=EY+Math.PI,c=Math.cos(a),s=Math.sin(a);return[E[0]+c*v[0]+s*v[2],v[1],E[2]-s*v[0]+c*v[2]]},T=t=>t/SLOW,EY=.95,E=[-5,-1,80],ES=21,HEAD=rotYp([0,-1+.5*ES,.45*ES]),CZ=[2,24,116],CS=16,HU=[-1.2,-1,8.5];a.piv=HEAD;a.piv2=HEAD;
+  const rotYp=v=>{const a=EY+Math.PI,c=Math.cos(a),s=Math.sin(a);return[E[0]+c*v[0]+s*v[2],v[1],E[2]-s*v[0]+c*v[2]]},T=t=>t/SLOW,EY=0,E=[-5,-1,80],ES=21,HEAD=rotYp([0,-1+.5*ES,.45*ES]),CZ=[2,24,116],CS=16,HU=[-1.2,-1,8.5];a.piv=HEAD;a.piv2=HEAD;
   const LB={p:[-5,58,82],c:[.66,.76,1],i:1.5,r:34,a:.03},LC={p:[2,60,116],c:[.85,.9,1],i:1.4,r:22},LV={p:[0,60,70],c:[.42,.46,.8],i:.5,r:150},
     LE={p:[0,10,70],c:[.3,.85,.8],i:.4,r:9},LH={p:[HU[0]+.4,-.2,HU[2]],c:[1,.6,.25],i:.9,r:3.2};
   const LS=[{p:[-26,42,58],c:[.5,.6,.9],i:.9,r:30},{p:[27,42,64],c:[.5,.6,.9],i:.9,r:30},{p:[-24,40,104],c:[.5,.6,.9],i:.8,r:28},{p:[25,40,108],c:[.5,.6,.9],i:.8,r:28}];
@@ -1710,13 +1710,6 @@ const ACTS=[
   GR=12;for(let i=0;i<N(5000);i++){const x=rr(-34,34),z=rr(MZ,132);if(!inCave(x,z))continue;PA=R();BF=()=>T(rr(.5,3));pt([x,-.98,z],mix([.55,.62,.85],[.95,.97,1],R()),rr(1,1.8),rr(.3,.8))}GR=0;PA=0;
   // niebla baja que se arrastra hacia el fondo
   GR=26;for(let i=0;i<N(700);i++){const z=rr(30,136),x=rr(-1,1)*W(z),k=.4+.6*cl(Math.abs(x)/W(z))*cl((z-30)/40);BF=()=>T(rr(.5,3));gp([x,rr(-.5,2.5),z],[.45,.52,.72],rr(180,420),.014*k)}GR=0;BF=null;
-  // los cuerpos: cazadores caídos en la sangre a lo largo del camino, y montones de huesos al fondo
-  const BLD=(c,lp)=>{const l=(c[0]+c[1]+c[2])/3;return l>.5?mix(c,[.8,.72,.68],.4):lp[1]<.22?mix(c,[.26,.02,.03],.65):mix(c,[.07,.06,.07],.45)};
-  for(const[x,z,s1,yw]of[[-4.5,18,1.1,.4],[4.6,22,1.2,2.1],[-6.5,27,1.3,1.3],[8.5,31,1.3,2.8],[-3,34,1.2,.9],[3.6,38,1.4,2.4],[-10,40,1.6,.2],[11,44,1.6,1.7],[-6,47,1.5,2.6],[6.5,51,1.7,.6],
-     [-15,52,1.9,1.9],[16,56,1.9,3.1],[-9,59,1.8,.8],[10,62,1.8,2.2],[-19,66,2.2,1.4],[20,70,2.2,.1],[-13,74,2,2.9],[14,77,2,1.1],[-2,28,1,1.6],[1.5,44,1.3,.3],[-22,88,2.4,2],[21,92,2.3,.7]])
-    model('caidos',{pos:[x,-1.08,z],s:s1,yaw:yw,n:Math.round(24000+s1*8000),b0:0,bs:.6,gain:1.35,sz:1.25,ea:.04,ke:.3,edge:[.3,.2,.22],light:LT,nolit:true,tint:BLD});
-  for(const[x,z,s1,yw]of[[-17,104,4,2.2],[18,106,3.8,.8]])
-    model('cadaveres',{pos:[x,-1.15,z],s:s1,yaw:yw,n:26000,b0:.6,bs:2,gain:.85,sz:2,ea:.08,ke:.4,edge:[.4,.2,.22],light:LT,nolit:true,tint:BLD});
   // ---------- la hija del cosmos ----------
   const EYE_T=c=>c[2]>.5&&c[2]>c[0]*1.3&&c[1]>.3,EYE_R=c=>c[0]>.5&&c[1]<.2&&c[2]<.24;
   const wfn=l=>cl((l[1]-.55)/.3)*cl((Math.abs(l[0])-.04)/.3);
