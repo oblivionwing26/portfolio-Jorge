@@ -1646,18 +1646,18 @@ const ACTS=[
   for(let i=0;i<N(1800);i++){const x=rr(-HW,HW),z=rr(-9,ZB+3),y=R()*R()*1.2,pl=Math.min(1,poolAt(x,z)*2);gp([x,y,z],mix([.4,.45,.55],[.78,.84,.96],pl),rr(60,180),.012+.014*pl)}
   GR=0;PA=0;BF=null;RIM=[0,0,0]}},
 
-{n:'',title:'Lo cósmico',sub:'Bajo un techo de estrellas, la hija del cosmos.',dur:22,needs:['ebrietas','cazador','altar','columna','escalinata','ruina'],
+{n:'',title:'Lo cósmico',sub:'Sangre bajo un techo de estrellas.',dur:22,needs:['ebrietas','cazador','caliz','caidos','cadaveres','columna','escalinata','ruina'],
  cam:{yaw:-.04,yaw2:.05,sw:.02,p:.07,rp:.48,d:12,push:-34,f:1.35,rf:-.1,y:0,c:[0,3,26],c2:[0,24,36],T:[2.5,20.5]},
  sky:{top:[.004,.005,.012],bot:[.012,.014,.025]},glow:{p:[0,60,40],r:30,c:[.2,.22,.35]},
- fog:{c:[.035,.04,.065],k:.012},wx:{v:[0,0,0],c:[.7,.6,1],tu:0,la:0,pa:0,ps:0},wind:0,ground:-1,tent:.6,
+ fog:{c:[.04,.03,.05],k:.011},wx:{v:[0,0,0],c:[.7,.6,1],tu:0,la:0,pa:0,ps:0},wind:0,ground:-1,tent:.6,
  snd:{f:36.7,dg:.06,nf:300,ng:.02,bell:.06},
  build(a){RIM=[0,0,0];B=0;
-  // Lo cósmico: una cueva inundada bajo la catedral. En el centro, sobre el agua, una criatura del cosmos se recoge junto a un altar,
-  // con alas de tubos y una flor de tubos por cabeza. Del techo bajan columnas de luz; poco a poco la bóveda se enciende y descubre
-  // que es un cielo: nebulosas, una galaxia y estrellas pintadas sobre la roca. El cazador la mira desde el agua.
-  const T=t=>t/SLOW,E=[0,-1,37],ES=20,HEAD=[0,-1+.6*ES,37-.3*ES];a.piv=HEAD;a.piv2=HEAD;
-  const LB={p:[0,60,38],c:[.62,.72,1],i:1.5,r:42,a:.035},LV={p:[0,70,20],c:[.45,.36,.85],i:.55,r:160},LE={p:[0,10,30],c:[.3,.9,.85],i:.5,r:9};
-  const LT=[LB,LV,LE],ROCK=()=>mix([.06,.065,.08],[.16,.17,.2],R());
+  // Lo cósmico: una cueva bajo la catedral cuyo suelo es un charco de sangre sembrado de cuerpos. En el centro se agazapa una criatura
+  // de las estrellas: cuerpo de babosa, flor de tubos de hueso con un pozo rojo de ojos por cabeza, alas de coral muerto. Tras ella,
+  // un cáliz de piedra gigantesco recibe la única luz que cae del techo. La bóveda se enciende y descubre que es un cielo.
+  const T=t=>t/SLOW,E=[0,-1,37],ES=20,HEAD=[0,-1+.45*ES,37-.42*ES],CZ=[0,7,64],CS=36;a.piv=HEAD;a.piv2=HEAD;
+  const LB={p:[0,60,38],c:[.62,.72,1],i:1.1,r:40,a:.03},LC={p:[0,48,64],c:[.85,.9,1],i:2.4,r:30},LR={p:[0,1,30],c:[1,.2,.15],i:.5,r:14},LV={p:[0,70,20],c:[.45,.36,.85],i:.55,r:160},LE={p:[0,10,30],c:[.3,.9,.85],i:.5,r:9};
+  const LT=[LB,LV,LE,LR],ROCK=()=>mix([.06,.065,.08],[.16,.17,.2],R());
   const vault=(x,z)=>58-(x*x/(68*68)+(z-38)*(z-38)/(62*62))*34;
   // ---------- la bóveda: roca que se vuelve cielo ----------
   const GC=[0,0,40],neb=(x,z)=>.5+.25*Math.sin(x*.07+Math.sin(z*.05)*2)+.25*Math.sin(z*.09-x*.04+Math.cos(x*.03)*3);
@@ -1677,37 +1677,62 @@ const ACTS=[
   for(let i=0;i<N(260000);i++){const an=rr(-.15,1.15)*Math.PI,x=-Math.cos(an)*66,z=38+Math.sin(an)*60,nx=-Math.cos(an),nz=Math.sin(an);
     const y=rr(-1,vault(x*.97,(z-38)*.97+38)),j=Math.sin(y*.6+an*20)*1.4+Math.sin(y*1.7-an*41)*.6,p=[x-nx*(j-1),y,z-nz*(j-1)];if(z<-22)continue;
     BF=()=>T(.3+R());pt(p,shade(ROCK(),[-nx,0,-nz]),2.6)}BF=null;
-  // ---------- agua y piedra ----------
-  const lit=(p,c)=>{let r=.25,g=.27,b=.36;for(const L of[LB,LE]){const d=Math.hypot(L.p[0]-p[0],L.p[1]-p[1],L.p[2]-p[2]),k=L.i/(1+(d/(L.r*1.4))**2);r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[c[0]*r,c[1]*g,c[2]*b]};
-  for(let i=0;i<N(300000);i++){const x=rr(-60,60),z=rr(-6,96);if(Math.hypot(x,(z-38)*1.1)>64)continue;const p=[x,-1,z],slab=z<24&&((x/2.4%1+1)%1<.05||((z/1.7)%1+1)%1<.05);
-    const dry=z<20&&Math.sin(x*.4)+Math.sin(z*.5)>.4;GR=dry?0:15;PA=.35;pt(p,lit(p,slab?[.02,.02,.03]:dry?mix([.1,.1,.12],[.2,.2,.24],R()):mix([.05,.07,.11],[.12,.15,.22],R())),1.9)}GR=0;PA=0;
-  GR=15;PA=.5;for(let i=0;i<N(4000);i++){const x=rr(-5,5),z=rr(24,60),p=[x,-.99,z];pt(p,mix([.5,.6,.85],[.85,.9,1],R()),rr(1.2,2.2),rr(.3,.9))}GR=0;PA=0;
+  // ---------- el suelo: sangre ----------
+  const lit=(p,c)=>{let r=.42,g=.3,b=.36;for(const L of[LB,LC,LE,LR]){const d=Math.hypot(L.p[0]-p[0],L.p[1]-p[1],L.p[2]-p[2]),k=L.i/(1+(d/(L.r*1.4))**2);r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[c[0]*r,c[1]*g,c[2]*b]};
+  for(let i=0;i<N(320000);i++){const x=rr(-60,60),z=rr(-6,96);if(Math.hypot(x,(z-38)*1.1)>64)continue;const p=[x,-1,z],clot=Math.sin(x*.5+Math.sin(z*.3))+Math.sin(z*.6-x*.2)>1.1;
+    GR=clot?0:15;PA=.22;pt(p,lit(p,clot?mix([.1,.015,.02],[.2,.03,.035],R()):sc(mix([.17,.02,.026],[.26,.03,.04],R()),.35+.65*cl((z-12)/16))),1.9)}GR=0;PA=0;
+  // cerca del cazador la sangre es más densa y lisa
+  GR=15;PA=.18;for(let i=0;i<N(220000);i++){const x=rr(-22,22),z=rr(8,40),p=[x,-1.005,z];pt(p,lit(p,sc(mix([.16,.018,.025],[.23,.028,.036],R()),.4+.6*cl((z-12)/16))),1.35)}GR=0;PA=0;
+  // brillos de la sangre bajo la luz
+  GR=15;PA=.4;for(let i=0;i<N(2600);i++){const x=rr(-14,14),z=rr(22,70),p=[x,-.99,z],k=Math.max(cl(1-Math.hypot(x,z-64)/16),cl(1-Math.hypot(x*1.5,z-36)/14)*.4);if(R()>k)continue;
+    pt(p,mix([.35,.04,.06],[.7,.25,.25],R()),rr(1,1.8),rr(.2,.55))}GR=0;PA=0;
+  // los cuerpos: cazadores caídos amontonados en la sangre, y montones de huesos al fondo
+  const BLD=(c,lp)=>{const l=(c[0]+c[1]+c[2])/3;return l>.5?mix(c,[.8,.72,.68],.4):lp[1]<.22?mix(c,[.26,.02,.03],.65):mix(c,[.07,.06,.07],.45)};
+  for(const[x,z,s1,yw]of[[-2.6,23,1.25,.4],[3.4,21.5,1.1,2.1],[-6.5,19,1.2,1.3],[6.8,25,1.35,2.8],[-4.5,28,1.4,.9],[1.2,27.5,1.2,2.4],[-9,25.5,1.5,.2],
+     [9.5,30,1.6,1.7],[-12,31,1.7,2.6],[12.6,34,1.8,.6],[-8,35,1.6,1.9],[7.5,40,1.7,3.1],[-15,40,2,.8],[16,43,2,2.2],[-10.5,47,2,1.4],[11,50,2.1,.1],
+     [-17,52,2.3,2.9],[18,55,2.3,1.1],[-6,56,2,2.5],[6.5,58,2.1,.7],[-2,31,1.3,1.6],[4,33.5,1.4,.3]])
+    model('caidos',{pos:[x,-1.08,z],s:s1,yaw:yw,n:Math.round(26000+s1*9000),b0:.6,bs:2,gain:1.35,sz:1.25,ea:.04,ke:.3,edge:[.3,.2,.22],light:LT,nolit:true,tint:BLD});
+  for(const[x,z,s1,yw]of[[-26,38,5,2.2],[27,36,4.6,.8],[-21,60,5,.2],[22,63,4.8,1.7]])
+    model('cadaveres',{pos:[x,-1.15,z],s:s1,yaw:yw,n:30000,b0:.6,bs:2,gain:.85,sz:2,ea:.08,ke:.4,edge:[.4,.2,.22],light:LT,nolit:true,tint:BLD});
   // ---------- la criatura ----------
-  const EYE_T=c=>c[1]>.45&&c[1]>c[2]*1.05&&c[0]<c[1]*.6,EYE_R=c=>c[0]>.55&&c[1]<.25&&c[2]<.3;
+  const EYE_T=c=>c[1]>.45&&c[1]>c[2]*1.05&&c[0]<c[1]*.6,EYE_R=c=>c[0]>.5&&c[1]<.22&&c[2]<.25;
   const wfn=l=>cl((Math.abs(l[0])-.18)/.45)*cl((l[1]-.1)/.5);
-  model('ebrietas',{pos:E,s:ES,yaw:0,n:350000,gain:.95,sz:2.2,ea:.1,ke:.8,edge:[.5,.58,.72],light:LT,nolit:true,hot:c=>EYE_T(c)||EYE_R(c),
+  model('ebrietas',{pos:E,s:ES,yaw:0,n:350000,gain:.9,sz:2.1,ea:.1,ke:.8,edge:[.45,.5,.62],light:LT,nolit:true,hot:c=>EYE_T(c)||EYE_R(c),tint:c=>c[0]>.42&&c[0]>c[2]*1.15&&c[1]>.28?mix(c,[.95,.9,.8],.4):c,
     bf:p=>T(.8+R()*1.4),grf:l=>{const w=wfn(l);return w>0?[3,w*.999]:[0,0]},
     each:(c0,lp)=>{if(!(EYE_T(c0)||EYE_R(c0))||R()>.15)return;const b0=BF,g0=GR,p0=PA;BF=()=>T(rr(4,9));GR=12;PA=R();gp(lp,EYE_T(c0)?[.3,1,.85]:[1,.25,.2],rr(16,40),.14);BF=b0;GR=g0;PA=p0}});
   // su reflejo en el agua
-  GR=15;PA=1;model('ebrietas',{pos:E,s:ES,yaw:0,fy:true,n:120000,gain:.32,sz:2.4,edge:false,light:LT,nolit:true,bf:p=>T(1.2+R()*1.4),tint:c=>mix(c,[.05,.08,.13],.45)});GR=0;PA=0;
-  model('altar',{pos:[14,-1,42],s:5,yaw:-.5,nolit:true,n:90000,b0:.5,bs:1.5,gain:.9,sz:2,ea:.12,ke:.6,edge:[.45,.5,.6],light:LT});
+  GR=15;PA=.6;model('ebrietas',{pos:E,s:ES,yaw:0,fy:true,n:110000,gain:.26,sz:2.4,edge:false,light:LT,nolit:true,bf:p=>T(1.2+R()*1.4),tint:c=>mix(c,[.2,.02,.03],.55)});
+  model('caliz',{pos:CZ,s:CS,yaw:0,fy:true,n:60000,gain:.22,sz:2.6,edge:false,light:[LC],nolit:true,tint:c=>mix(c,[.22,.02,.03],.5)});GR=0;PA=0;
+  // ---------- el estrado escalonado del cáliz, manchado de sangre ----------
+  {const oct=(x,z)=>{const q=Math.atan2(z,x),k=Math.cos(Math.PI/8)/Math.cos(((q%(TAU/8))+TAU/8)%(TAU/8)-Math.PI/8);return Math.hypot(x,z)/k};
+   const STEP=[[23,-1,1.67],[19,1.67,4.33],[15.5,4.33,7]];BF=()=>T(.6+R());
+   for(const[rad,y0,y1]of STEP){for(let i=0;i<N(Math.round(rad*rad*70));i++){const x=rr(-rad,rad),z=rr(-rad,rad),o=oct(x,z);if(o>rad)continue;const p=[CZ[0]+x,y1,CZ[2]+z];
+       const bl=Math.sin(x*.7)+Math.sin(z*.9+x*.2)>1.2||(z<0&&Math.abs(x)<4&&R()<.6);pt(p,lit(p,bl?[.35,.03,.04]:mix([.1,.1,.12],[.22,.21,.24],R())),2)}
+     for(let i=0;i<N(Math.round(rad*(y1-y0)*260));i++){const q=R()*TAU,x=Math.cos(q)*rad,z=Math.sin(q)*rad,o=oct(x,z),xx=x*rad/o,zz=z*rad/o,p=[CZ[0]+xx,rr(y0,y1),CZ[2]+zz];
+       const run=Math.abs(xx)<4&&zz<0;pt(p,shade(run?[.3,.03,.04]:mix([.07,.07,.09],[.16,.16,.19],R()),[Math.cos(q)*.5,.3,Math.sin(q)*.5]),2)}}BF=null}
+  // ---------- el cáliz: un altar gigante, iluminado desde arriba ----------
+  model('caliz',{pos:CZ,s:CS,yaw:0,nolit:true,n:200000,b0:.2,bs:2,gain:1.05,sz:2.1,ea:.12,ke:.7,edge:[.6,.62,.7],light:[{...LC,a:.04},{p:[0,20,52],c:[.4,.35,.6],i:.5,r:30}]});
+  // la sangre que rebosa de la copa y la luz que la toca
+  const RIM2=CZ[1]+CS*.98;BF=()=>T(2+R()*2);for(let i=0;i<N(3000);i++){const q=R()*TAU,r=Math.sqrt(R())*CS*.36;pt([CZ[0]+Math.cos(q)*r,RIM2-.4,CZ[2]+Math.sin(q)*r],mix([.35,.03,.04],[.75,.12,.12],R()),2)}
+  gp([CZ[0],RIM2+2,CZ[2]],[.8,.85,1],700,.035);gp([CZ[0],RIM2,CZ[2]],[1,.3,.25],380,.04);
+  for(let k=0;k<N(26);k++){const q=rr(-.5,.5)+(R()<.5?0:Math.PI),r=CS*.39,x=CZ[0]+Math.sin(q)*r,z=CZ[2]-Math.cos(q)*r,len=rr(2,CS*.25);
+    for(let i=0;i<N(40);i++){const t=R();pt([x,RIM2-1-t*len,z],[.45,.04,.05],1.6,.8)}}BF=null;
   // ---------- ruinas y columnas ----------
   for(const sx of[-1,1])model('columna',{pos:[sx*18,-1,16],s:34,yaw:sx*Math.PI/2,nolit:true,n:140000,b0:.2,bs:1.5,gain:.55,sz:1.6,ea:.12,ke:.6,edge:[.4,.44,.55],light:LT});
   for(const[x,z,s]of[[-24,34,22],[25,30,20],[-32,58,26],[32,60,24]])model('columna',{pos:[x,-1,z],s,yaw:R()*TAU,nolit:true,n:60000,b0:.4,bs:1.5,gain:.75,sz:2.2,ea:.1,ke:.4,edge:[.4,.44,.55],light:LT});
   model('escalinata',{pos:[27,-1,50],s:12,yaw:-Math.PI/2+.3,n:110000,b0:.4,bs:1.5,gain:.75,sz:2.2,ea:.1,ke:.5,edge:[.4,.44,.55],light:LT});
   model('ruina',{pos:[-26,-1,46],s:12,yaw:.9,n:90000,b0:.4,bs:1.5,gain:.75,sz:2.2,ea:.1,ke:.5,edge:[.4,.44,.55],light:LT});
   // ---------- columnas de luz ----------
-  GR=26;for(const[x0,z0,x1,z1,w]of[[-2,38,-1,35,4],[4,42,3,38,3],[-8,32,-6,30,2.2],[7.5,34,6,33,1.8]]){const top=[x0,vault(x0,z0),z0],bot=[x1,-1,z1];
-    BF=()=>T(.5+R()*2);for(let i=0;i<N(220);i++){const t=R();gp(add(mix(top,bot,t),[rr(-w,w)*.5,0,rr(-w,w)*.5]),[.55,.65,.95],rr(120,300)*w/3,.012+.012*t)}
-    for(let i=0;i<N(60);i++){const ox=rr(-w,w)*.5,oz=rr(-w,w)*.5;ln(add(top,[ox,0,oz]),add(bot,[ox*.8,0,oz*.8]),[.6,.7,1],.05)}}
-  GR=39;for(let i=0;i<N(3000);i++){PA=R();BF=()=>T(rr(1,4));pt([rr(-6,6),rr(0,40),rr(32,46)],[.75,.82,1],rr(1.2,2),rr(.3,.8))}GR=0;PA=0;BF=null;
+  GR=26;for(const[x0,z0,x1,z1,w]of[[0,64,0,64,12],[-2,38,-1,35,2.6],[-8,32,-6,30,1.6],[7.5,34,6,33,1.4]]){const top=[x0,vault(x0,z0),z0],bot=[x1,w>8?-1+CS:-1,z1];
+    BF=()=>T(.5+R()*2);for(let i=0;i<N(220);i++){const t=R();gp(add(mix(top,bot,t),sc([rr(-w,w)*.5,0,rr(-w,w)*.5],.6+t*.4)),[.6,.68,.95],rr(120,300)*Math.min(w,5)/3,(.012+.012*t)*(w>8?1.3:1))}
+    for(let i=0;i<N(60);i++){const ox=rr(-w,w)*.5,oz=rr(-w,w)*.5;ln(add(top,[ox,0,oz]),add(bot,[ox*.8,0,oz*.8]),[.6,.7,1],w>8?.04:.022)}}
+  GR=39;for(let i=0;i<N(3000);i++){PA=R();BF=()=>T(rr(1,4));const m=R()<.6;pt(m?[rr(-8,8),rr(CS,52),rr(58,72)]:[rr(-6,6),rr(0,40),rr(32,46)],[.75,.82,1],rr(1.2,2),rr(.3,.8))}GR=0;PA=0;BF=null;
   // ---------- el cazador ----------
   RIM=[.25,.3,.5];model('cazador',{pos:[.9,-1,20],s:1.15,th:.82,yaw:Math.PI+.05,n:110000,b0:.3,bs:1,cloth:[.1,.62,.8],gain:1.05,sz:.9,ea:.07,edge:[.55,.6,.7],light:[{...LB,a:.05},LV,{p:[.9,6,28],c:[.6,.7,1],i:.6,r:8}]});RIM=[0,0,0];
   
   // ---------- su llamada: un estallido de estrellas ----------
   GR=40;PA=15;B=T(15);for(let i=0;i<N(9000);i++){const d=sphere();pt(add(HEAD,sc(d,rr(6,40))),mix([.55,.75,1],[1,1,1],R()),rr(1.6,3.2))}
-  for(let i=0;i<N(220);i++){const d=sphere();gp(add(HEAD,sc(d,rr(6,34))),[.45,.65,1],rr(30,90),.12)}GR=0;PA=0;B=0}}
-,{n:'',title:'Lucidez',sub:'El sueño se abre. La sangre recuerda.',dur:45,fin:1,
+  for(let i=0;i<N(220);i++){const d=sphere();gp(add(HEAD,sc(d,rr(6,34))),[.45,.65,1],rr(30,90),.12)}GR=0;PA=0;B=0}},{n:'',title:'Lucidez',sub:'El sueño se abre. La sangre recuerda.',dur:45,fin:1,
  cam:{yaw:0,sw:.06,p:-.04,d:3.4,f:1.75,y:.3,push:1.4,rp:.04,ry:-2.45,rf:1.25,T:[14,37]},
  sky:{top:[.02,.02,.03],bot:[.1,.1,.12]},sky2:{top:[.05,0,.01],bot:[.2,.03,.03]},skyT:[14,30],sky3:{top:[0,0,0],bot:[.01,0,0]},skyT3:[37,42],
  glow:{p:[0,2.15,4.5],r:1.1,c:[.06,.06,.07],c2:[.42,.1,.04],c3:[.12,0,0]},
