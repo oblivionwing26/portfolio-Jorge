@@ -1655,11 +1655,11 @@ const ACTS=[
   // Lo cósmico: el cazador cruza la boca de roca de una cueva inundada de sangre. Las paredes son riscos escarpados con tumbas en
   // sus salientes; al fondo, bajo la única columna de luz que cae del techo, la hija del cosmos, y detrás de ella un altar con el
   // cáliz. La cámara entra tras él; la bóveda se enciende y resulta ser un cielo.
-  const rotYp=v=>{const a=EY+Math.PI,c=Math.cos(a),s=Math.sin(a);return[E[0]+c*v[0]+s*v[2],v[1],E[2]-s*v[0]+c*v[2]]},T=t=>t/SLOW,EY=0,E=[-5,-1,80],ES=21,HEAD=rotYp([0,-1+.5*ES,.45*ES]),CZ=[2,24,116],CS=16,HU=[-1.2,-1,8.5];a.piv=HEAD;a.piv2=HEAD;
-  const LB={p:[-5,58,82],c:[.66,.76,1],i:1.5,r:34,a:.03},LC={p:[2,60,116],c:[.85,.9,1],i:1.4,r:22},LV={p:[0,60,70],c:[.42,.46,.8],i:.5,r:150},
+  const rotYp=v=>{const a=EY+Math.PI,c=Math.cos(a),s=Math.sin(a);return[E[0]+c*v[0]+s*v[2],v[1],E[2]-s*v[0]+c*v[2]]},T=t=>t/SLOW,EY=0,E=[0,-1,80],ES=24,HEAD=rotYp([0,-1+.6*ES,.38*ES]),CZ=[0,24,116],CS=16,HU=[-1.2,-1,8.5];a.piv=HEAD;a.piv2=HEAD;
+  const LB={p:[0,58,82],c:[.66,.76,1],i:1.5,r:34,a:.03},LC={p:[0,60,116],c:[.85,.9,1],i:1.4,r:22},LV={p:[0,60,70],c:[.42,.46,.8],i:.5,r:150},
     LE={p:[0,10,70],c:[.3,.85,.8],i:.4,r:9},LH={p:[HU[0]+.4,-.2,HU[2]],c:[1,.6,.25],i:.9,r:3.2};
   const LS=[{p:[-26,42,58],c:[.5,.6,.9],i:.9,r:30},{p:[27,42,64],c:[.5,.6,.9],i:.9,r:30},{p:[-24,40,104],c:[.5,.6,.9],i:.8,r:28},{p:[25,40,108],c:[.5,.6,.9],i:.8,r:28}];
-  const LA={p:[2,42,102],c:[.75,.82,1],i:1.3,r:16};
+  const LA={p:[0,42,102],c:[.75,.82,1],i:1.3,r:16};
   const LT=[LB,LC,LV,LE],ROCK=()=>mix([.05,.055,.07],[.15,.16,.19],R());
   // la planta: la boca en z=12, luego la cueva se abre hasta 34 de ancho a cada lado y se cierra al fondo
   const MZ=12,W=z=>8+26*ss(9,40,z)-10*ss(112,134,z),inCave=(x,z)=>z>MZ-3&&z<136&&Math.abs(x)<W(z);
@@ -1705,7 +1705,7 @@ const ACTS=[
   GR=15;PA=.18;for(let i=0;i<N(200000);i++){const x=rr(-12,12),z=rr(MZ-2,46),p=[x,-1.005,z];if(Math.abs(x)>W(z))continue;pt(p,lit(p,sc(mix([.11,.013,.018],[.18,.022,.03],R()),.4+.6*cl((z-4)/18))),1.35)}
   // el reflejo de la columna de luz en la sangre, hacia la boca
   PA=.35;for(let i=0;i<N(9000);i++){const z=rr(26,80),w=1.2+(80-z)*.05,x=rr(-w,w)*Math.pow(R(),.6),k=cl((z-26)/54)*(1-Math.abs(x)/w);if(R()>k+.1)continue;pt([x,-.99,z],mix([.55,.25,.3],[.95,.85,.9],R()*k),rr(1,1.9),rr(.15,.6)*(k+.2))}
-  PA=.4;for(let i=0;i<N(3000);i++){const x=rr(-16,16),z=rr(58,124),p=[x,-.99,z],k=Math.max(cl(1-Math.hypot(x-2,z-116)/12),cl(1-Math.hypot(x,z-80)/14));if(R()>k)continue;pt(p,mix([.4,.05,.07],[.8,.3,.3],R()),rr(1,1.8),rr(.25,.6))}
+  PA=.4;for(let i=0;i<N(3000);i++){const x=rr(-16,16),z=rr(58,124),p=[x,-.99,z],k=Math.max(cl(1-Math.hypot(x,z-116)/12),cl(1-Math.hypot(x,z-80)/14));if(R()>k)continue;pt(p,mix([.4,.05,.07],[.8,.3,.3],R()),rr(1,1.8),rr(.25,.6))}
   // destellos fríos sobre la superficie, como en un lago de noche
   GR=12;for(let i=0;i<N(5000);i++){const x=rr(-34,34),z=rr(MZ,132);if(!inCave(x,z))continue;PA=R();BF=()=>T(rr(.5,3));pt([x,-.98,z],mix([.55,.62,.85],[.95,.97,1],R()),rr(1,1.8),rr(.3,.8))}GR=0;PA=0;
   // niebla baja que se arrastra hacia el fondo
@@ -1713,7 +1713,7 @@ const ACTS=[
   // ---------- la hija del cosmos ----------
   const EYE_T=c=>c[2]>.5&&c[2]>c[0]*1.3&&c[1]>.3,EYE_R=c=>c[0]>.5&&c[1]<.2&&c[2]<.24;
   const wfn=l=>cl((l[1]-.55)/.3)*cl((Math.abs(l[0])-.04)/.3);
-  model('ebrietas',{pos:E,s:ES,yaw:EY,n:380000,gain:1,sz:3,ea:.12,ke:.8,edge:[.45,.48,.6],light:[...LT,{p:[-5,30,76],c:[.7,.78,1],i:1.2,r:15}],nolit:true,hot:c=>EYE_T(c)||EYE_R(c),
+  model('ebrietas',{pos:E,s:ES,yaw:EY,n:380000,gain:1,sz:3,ea:.12,ke:.8,edge:[.45,.48,.6],light:[...LT,{p:[0,30,74],c:[.7,.78,1],i:1.2,r:17}],nolit:true,hot:c=>EYE_T(c)||EYE_R(c),
     tint:c=>c[0]>.42&&c[0]>c[2]*1.15&&c[1]>.3?mix(c,[.92,.88,.78],.3):c,
     bf:p=>T(.8+R()*1.4),grf:l=>{const w=wfn(l);return w>0?[3,w*.999]:[0,0]},
     each:(c0,lp)=>{if(!(EYE_T(c0)||EYE_R(c0))||R()>.08)return;const b0=BF,g0=GR,p0=PA;BF=()=>T(rr(4,9));GR=12;PA=R();gp(lp,EYE_T(c0)?[.4,.8,1]:[1,.22,.18],rr(14,34),.12);BF=b0;GR=g0;PA=p0}});
@@ -1728,15 +1728,15 @@ const ACTS=[
        const bl=Math.sin(x*1.1)+Math.sin(z*1.3+x*.3)>1.2||(z<0&&Math.abs(x)<2.5&&R()<.6);pt(p,lit(p,bl?[.35,.03,.04]:mix([.1,.1,.12],[.22,.21,.24],R())),2)}
      for(let i=0;i<N(Math.round(rad*(y1-y0)*300));i++){const q=R()*TAU,x=Math.cos(q)*rad,z=Math.sin(q)*rad,o=oct(x,z),xx=x*rad/o,zz=z*rad/o,p=[CZ[0]+xx,rr(y0,y1),CZ[2]+zz];
        const run=Math.abs(xx)<2.5&&zz<0;pt(p,shade(run?[.17,.02,.028]:mix([.07,.07,.09],[.16,.16,.19],R()),[Math.cos(q)*.5,.3,Math.sin(q)*.5]),2)}}BF=null}
-  model('caliz',{pos:CZ,s:CS,yaw:0,nolit:true,n:200000,b0:.2,bs:2,gain:1.3,sz:1.9,ea:.12,ke:.7,edge:[.6,.62,.7],light:[{...LC,a:.03},{p:[2,40,104],c:[.8,.85,1],i:1.1,r:9}]});
+  model('caliz',{pos:CZ,s:CS,yaw:0,nolit:true,n:200000,b0:.2,bs:2,gain:1.3,sz:1.9,ea:.12,ke:.7,edge:[.6,.62,.7],light:[{...LC,a:.03},{p:[0,40,104],c:[.8,.85,1],i:1.1,r:9}]});
   const RIM2=CZ[1]+CS*.98;BF=()=>T(2+R()*2);for(let i=0;i<N(2000);i++){const q=R()*TAU,r=Math.sqrt(R())*CS*.36;pt([CZ[0]+Math.cos(q)*r,RIM2-.3,CZ[2]+Math.sin(q)*r],mix([.35,.03,.04],[.75,.12,.12],R()),2)}
   for(let k=0;k<N(22);k++){const q=rr(-.5,.5)+(R()<.5?0:Math.PI),r=CS*.39,x=CZ[0]+Math.sin(q)*r,z=CZ[2]-Math.cos(q)*r,len=rr(1.5,CS*.25);
     for(let i=0;i<N(30);i++){const t=R();pt([x,RIM2-.6-t*len,z],[.45,.04,.05],1.6,.8)}}BF=null;
   // ---------- las columnas de luz ----------
-  GR=26;for(const[x0,z0,x1,z1,w,yb]of[[-4,82,-5,80,7,-1],[2,116,2,116,5,RIM2],[-10,58,-8,60,2,-1],[9,66,7.5,68,1.6,-1]]){const top=[x0,vault(x0,z0),z0],bot=[x1,yb,z1];
+  GR=26;for(const[x0,z0,x1,z1,w,yb]of[[0,82,0,80,8,-1],[0,116,0,116,5,RIM2],[-10,58,-8,60,2,-1],[9,66,7.5,68,1.6,-1]]){const top=[x0,vault(x0,z0),z0],bot=[x1,yb,z1];
     BF=()=>T(.5+R()*2);for(let i=0;i<N(220);i++){const t=R();gp(add(mix(top,bot,t),sc([rr(-w,w)*.5,0,rr(-w,w)*.5],.6+t*.4)),[.6,.68,.95],rr(120,300)*Math.min(w,5)/3,(.008+.009*t)*(yb>0?.45+.5*(1-t):w>6?1.2:1))}
     for(let i=0;i<N(60);i++){const ox=rr(-w,w)*.5,oz=rr(-w,w)*.5;ln(add(top,[ox,0,oz]),add(bot,[ox*.8,0,oz*.8]),[.6,.7,1],w>6?.04:.022)}}
-  GR=39;for(let i=0;i<N(3500);i++){PA=R();BF=()=>T(rr(1,4));const m=R()<.55;pt(m?[rr(-13,3),rr(0,50),rr(72,90)]:[rr(-5,5),rr(RIM2,52),rr(111,121)],[.75,.82,1],rr(1.2,2),rr(.3,.8))}GR=0;PA=0;BF=null;
+  GR=39;for(let i=0;i<N(3500);i++){PA=R();BF=()=>T(rr(1,4));const m=R()<.55;pt(m?[rr(-9,9),rr(0,50),rr(72,90)]:[rr(-5,5),rr(RIM2,52),rr(111,121)],[.75,.82,1],rr(1.2,2),rr(.3,.8))}GR=0;PA=0;BF=null;
   // ---------- el cazador cruza la boca, con su farol ----------
   RIM=[.3,.34,.5];model('cazador',{pos:HU,s:1.15,th:.82,yaw:Math.PI+.06,n:110000,b0:.3,bs:1,cloth:[.1,.62,.8],gain:1.1,sz:.55,ea:.07,edge:[.55,.6,.7],light:[{...LB,a:.05},LV,LH]});RIM=[0,0,0];
   B=.6;gp(LH.p,[1,.6,.25],70,.16);gp(LH.p,[1,.5,.2],260,.04);for(let i=0;i<N(120);i++)pt(add(LH.p,sc(sphere(),.07)),[1,.8,.45],1.2);B=0;
