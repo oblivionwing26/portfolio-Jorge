@@ -83,6 +83,15 @@ if proj:
     mask = binary_erosion(mask, iterations=6)
     X, Y = px(False); w = np.clip((Nn[:, 2] - .15) / .5, 0, 1) * mask[Y, X]; w = w[:, None]
     C = (C * (1 - w) + im[Y, X] * w).astype(np.uint8)
+# ROLL=grados: tumba el modelo girándolo sobre su eje largo (z), p. ej. para un cuerpo varado de costado
+import os
+ROLL = float(os.environ.get('ROLL', '0'))
+if ROLL:
+    ca, sa = np.cos(np.radians(ROLL)), np.sin(np.radians(ROLL))
+    Rz = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]])
+    P = P @ Rz.T; Nn = Nn @ Rz.T
+    if FACES > 0: EV = EV @ Rz.T
+    mn, mx = P.min(0), P.max(0)
 # normalise brightness: 95th percentile of luma -> 205
 luma = C.astype(float) @ [.3, .59, .11]
 g = min(1.6, max(1, 175 / max(1, np.percentile(luma, 95)))); print('gain %.2f' % g)

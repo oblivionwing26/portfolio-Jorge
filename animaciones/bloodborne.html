@@ -1311,21 +1311,136 @@ const ACTS=[
   B=1;gp(LP.p,[1,.62,.28],12,.25);gp(LP.p,[1,.6,.3],60,.06);for(let i=0;i<N(300);i++)pt(add(LP.p,jit(.09)),[1,.75,.45],.6);B=0;
   RIM=[.3,.2,.46];model('cazador',{pos:[1.1,-1,9.5],s:1.15,th:.82,yaw:Math.PI+.1,n:110000,b0:.6,bs:2,cloth:[.1,.62,.8],gain:1.1,sz:.45,ea:.07,edge:[.6,.55,.62],light:[{p:LP.p,c:LP.c,i:1.1,r:2.6,a:.05}]});RIM=[0,0,0];
   a.piv=HEAD;a.piv2=HEAD}},
-{n:'XI',title:'La Pesadilla',sub:'Un mar gris y un cuerpo enorme en la orilla.',dur:18,
- cam:{yaw:-.2,sw:.2,p:-.08,d:3.6,f:2.1,y:-.1,push:.55},sky:{top:[.04,.05,.06],bot:[.2,.22,.24]},glow:{p:[1,1.6,9],r:1.2,c:[.25,.27,.3]},
- fog:{c:[.18,.2,.22],k:.1},wx:{v:[-.2,-3,0],c:[.75,.8,.85],tu:0,la:.16,pa:0,ps:0},wind:0,ground:-1,tent:.08,
+{n:'XI',title:'La Pesadilla',sub:'De la aldea pesquera, por la cueva de las larvas, hasta la playa.',dur:36,needs:['casapesca','torrepesca','barca','pozo','kos','huerfano','cazador','farola','risco','risco2'],
+ cam:{sw:.03,path:[
+  {t:0,c:[0,2.5,17],yaw:.18,p:-.06,d:14,f:1.25},
+  {t:5,c:[2,3,31],yaw:-.38,p:-.08,d:15,f:1.25},
+  {t:9.5,c:[-2,3.5,45],yaw:.42,p:-.03,d:15,f:1.25},
+  {t:13.5,c:[0,2.2,72],yaw:0,p:-.1,d:14,f:1.25},
+  {t:17.5,c:[0,1.4,100],yaw:.12,p:-.2,d:13,f:1.25},
+  {t:21.5,c:[0,2.4,128],yaw:0,p:-.05,d:14,f:1.2},
+  {t:26.5,c:[-2,3.5,180],yaw:-.02,p:.03,d:16,f:1.2},
+  {t:31.5,c:[1,7,196],yaw:-.05,p:.1,d:22,f:1.15},
+  {t:36,c:[1,8.5,199],yaw:-.05,p:.13,d:24,f:1.15}]},
+ sky:{top:[.01,.016,.02],bot:[.04,.06,.065]},glow:{p:[0,20,60],r:20,c:[.1,.16,.17]},
+ sky2:{top:[.03,.04,.035],bot:[.13,.15,.12]},skyT:[20,26],fog2:{c:[.13,.16,.14],k:.0075},
+ fog:{c:[.05,.08,.09],k:.016},wx:{v:[-.3,-4,0],c:[.7,.78,.8],tu:0,la:.11,pa:0,ps:0,s:7},wind:.05,ground:-1,tent:.3,
  snd:{f:43.7,dg:.05,nf:600,ng:.06,swell:1},
- build(){RIM=[.35,.37,.4];BF=byZ(0,1.5,-1.5,10,.5);
-  ground(12000,[-4,4,-1.5,1.3],(x,z)=>-1+.04*(1.3-z),()=>mix([.18,.17,.16],[.35,.33,.31],R()),2.5);
-  GR=15;PA=1;ground(24000,[-7,7,1.2,11],()=>-1,()=>R()<.05?[.5,.52,.55]:mix([.08,.1,.12],[.2,.24,.27],R()),2.5);
-  for(let i=0;i<N(700);i++){const x=rr(-6,6),z=rr(1.15,1.6);ln([x,-.995,z],[x+rr(.1,.4),-.995,z+rr(-.02,.02)],[.85,.88,.9],.1)}GR=0;PA=0;
-  const spine=bez([[-2.6,-.72,1.45],[-.5,-.6,1.25],[1.2,-.7,1.35],[2.2,-.8,1.6]],30);BF=p=>1+(p[0]+2.6)*.6+R()*.5;
-  tube(spine,()=>.09,3000,[.62,.6,.55],2.2,{line:[.7,.68,.62],la:.2});
-  for(let k=0;k<7;k++)ell(add(spine[k*3+1],[0,-.05,.1]),[rr(.35,.5),rr(.2,.3),rr(.4,.55)],2500,()=>mix([.3,.3,.28],[.52,.5,.46],R()),2.3);
-  for(let k=0;k<13;k++){const c=spine[9+k];for(const s2 of[-1,1])tube(bez([c,add(c,[.05,.55,s2*.25]),add(c,[.12,.45,s2*.65]),[c[0]+.15,-1,c[2]+s2*.7]],14),t=>.03-.012*t,700,[.72,.7,.63],2,{line:[.8,.78,.7],la:.22})}
-  const HE=spine[30];ell(add(HE,[.2,0,0]),[.45,.35,.4],3500,()=>mix([.3,.3,.28],[.52,.5,.46],R()),2.3);
-  GR=3;for(let k=0;k<10;k++){const st=add(HE,add([.3,rr(-.1,.2),0],jit(.4)));tube(walk(st,[rr(.2,1),rr(-.5,.1),rr(-.6,.6)],rr(.6,1.2),14,d=>add(d,[0,-.12,0])),t=>.03*(1-t*.8),600,[.25,.25,.23],2,{par:t=>k+t*.999})}GR=0;PA=0;
-  figure({pos:[-1.3,-.95,-.3],s:.6,yaw:Math.PI-.5,hat:'tricorn',coat:[.3,.25,.22],hair:[.14,.12,.11],b0:4,bs:1.5,dens:.5})}},
+ build(a){RIM=[0,0,0];B=0;BF=null;
+  // La Pesadilla: el cazador despierta en una aldea de pescadores inundada, con un pozo en la plaza, casas sobre pilotes y redes
+  // tendidas por encima; cruza una cueva cuyo suelo es un hervidero de larvas blancas y sale a una playa gris donde yace un ser
+  // marino colosal. Junto al cadáver espera su huérfano, con su arma de carne roja, bajo una luna amarilla y rota.
+  const T=t=>t/SLOW,ROCK=()=>mix([.05,.06,.065],[.14,.16,.17],R()),WOOD=()=>mix([.07,.06,.05],[.17,.15,.12],R());
+  const LV={p:[0,30,30],c:[.5,.64,.68],i:1.3,r:60,a:.07},LW={p:[-17,18,34],c:[1,.6,.3],i:1.2,r:10},LS={p:[-2.6,2.6,7],c:[1,.62,.3],i:1,r:5},
+    LK={p:[0,9,100],c:[.4,.55,.7],i:.7,r:24},LX={p:[0,6,134],c:[.6,.72,.75],i:1.2,r:16},LM={p:[-10,60,290],c:[.9,.85,.65],i:1,r:140,a:.04},LB={p:[0,40,190],c:[.55,.62,.6],i:1.1,r:75,a:.06};
+  const LT=[LV,LW,LS,LK,LX,LM,LB],LCV=[LK,LX],LAL=[LV,LW,LS,LX],LBE=[LB,LM,LX];
+  const lit=(p,c,amb=.22,LL=p[2]<64?LAL:p[2]<134?LCV:LBE)=>{let r=amb,g=amb*1.1,b=amb*1.15;for(const L of LL){const d=Math.hypot(L.p[0]-p[0],L.p[1]-p[1],L.p[2]-p[2]),k=L.i/(1+(d/(L.r*1.3))**2);r+=k*L.c[0];g+=k*L.c[1];b+=k*L.c[2]}return[c[0]*r,c[1]*g,c[2]*b]};
+  const RT=c=>{const l=(c[0]+c[1]+c[2])/3;return mix(c,[l*.85,l*.98,l*1.05],.6)};
+  const WT=c=>{const l=(c[0]+c[1]+c[2])/3;return mix(c,[l*.95,l*.95,l*.9],.4)};
+  const candle=(p,s=1)=>{const b0=B;B=Math.max(B,.4);gp(p,[1,.62,.28],40*s,.2);gp(p,[1,.5,.2],180*s,.05);for(let i=0;i<N(40);i++)pt(add(p,sc(sphere(),.05*s)),[1,.85,.5],1.2);B=b0};
+  // la red: un paño colgado entre dos puntos, con su comba y algo de viento (GR3)
+  const net=(p0,p1,w,drop,nu,nv,col=[.3,.32,.3],al=.13)=>{const dx=sub(p1,p0),L=Math.hypot(dx[0],dx[2]),pp=[-dx[2]/L,0,dx[0]/L],P=(u,v)=>add(add(p0,sc(dx,u)),add(sc(pp,(v-.5)*w),[Math.sin(u*31+v*17)*.12,-drop*4*u*(1-u)-drop*.6*Math.sin(v*Math.PI)*.5+Math.sin(u*23-v*29)*.18,Math.cos(u*19+v*13)*.12]));
+    GR=3;for(let i=0;i<=nu;i++){PA=i/nu;let q=P(i/nu,0);for(let j=1;j<=nv;j++){const r=P(i/nu,j/nv);ln(q,r,col,al);q=r}}for(let j=0;j<=nv;j++){let q=P(0,j/nv);for(let i=1;i<=nu;i++){PA=i/nu;const r=P(i/nu,j/nv);ln(q,r,col,al);q=r}}GR=0;PA=0};
+  // ======================= I. LA ALDEA PESQUERA (z 0..62) =======================
+  BF=()=>T(R()*.8);
+  // el agua de la plaza inundada, con olas lentas
+  GR=15;PA=.08;for(let i=0;i<N(300000);i++){const x=rr(-30,30),z=rr(-14,64),p=[x,-1,z],k=cl(1-Math.abs(x)/30);pt(p,mix([.018,.03,.036],[.05,.075,.085],R()*k),1.8)}
+  // los reflejos: la ventana de la torre, el farol del despertar y la luz que llega de la cueva
+  PA=.3;for(const[cx,cz,w,col]of[[-14,34,2.2,[1,.62,.3]],[-2.6,7,1.2,[1,.62,.3]],[0,62,3,[.6,.75,.8]]])for(let i=0;i<N(3500);i++){const z=rr(cz-16,cz+1),t=cl((cz-z)/16),x=cx+rr(-1,1)*w*(1-t*.6)*Math.pow(R(),.7);if(R()>1-t*.7)continue;pt([x,-.99,z],sc(col,rr(.3,.9)*(1-t)),rr(1,1.8),rr(.3,.8))}
+  GR=12;for(let i=0;i<N(3000);i++){PA=R();pt([rr(-26,26),-.98,rr(-8,62)],[.6,.7,.72],rr(1,1.6),rr(.2,.6))}GR=0;PA=0;
+  // las orillas de barro y piedra bajo las casas
+  for(const sx of[-1,1])for(let i=0;i<N(70000);i++){const z=rr(-14,64),x=sx*rr(10,30),y=-1+cl((Math.abs(x)-10)/8)*1.4+Math.sin(z*.4+x)*.15,p=[x,y,z];pt(p,lit(p,mix([.05,.055,.05],[.12,.12,.1],R())),2)}
+  // los riscos detrás de las casas y el fondo de la aldea
+  for(const sx of[-1,1])for(const[z,s1,nm]of[[-6,30,'risco'],[24,36,'risco2'],[48,34,'risco']])model(nm,{pos:[sx*36,-1.6,z+(sx>0?6:0)],s:s1,yaw:sx*Math.PI/2+rr(-.2,.2),n:70000,b0:0,bs:.8,gain:.9,sz:2.6,ea:.1,ke:.5,edge:[.3,.35,.38],light:LAL,nolit:true,tint:RT});
+  // la pared de roca del fondo con la boca de la cueva
+  const MZ=64,OW=y=>{const t=cl((y+1)/14);return 8*Math.sqrt(Math.max(0,1-t*t))+Math.sin(y*1.7)*.4},inOpen=(x,y)=>y<13&&Math.abs(x)<OW(y);
+  for(let i=0;i<N(220000);i++){const x=rr(-40,40),y=rr(-1,36);if(inOpen(x,y))continue;const j=Math.sin(x*.6+y*.5)*1.2+Math.sin(y*1.7-x*1.1)*.5,p=[x,y,MZ+j],ed=Math.abs(x)-OW(y),rim=y<13?cl(1-ed/2):cl(1-(y-13)/2)*cl(1-Math.abs(x)/8);
+    pt(p,add(lit(p,shade(ROCK(),[0,.2,-1])),sc([.08,.12,.13],rim*rim)),2.3)}
+  // las casas de los pescadores, sobre pilotes, y las torres con su ventana encendida
+  const H=[['casapesca',-16,-1.4,12,14,-1.35],['torrepesca',-18,-1.2,34,22,-1.5],['casapesca',-15.5,-1.4,52,13,-1.85],['casapesca',16,-1.4,8,13,1.6],['casapesca',18,-1.4,28,15,1.3],['torrepesca',17.5,-1.2,49,19,1.75],['casapesca',-25,-1.4,0,12,-1],['casapesca',26,-1.4,60,12,2]];
+  for(const[nm,x,y,z,s1,yw]of H)model(nm,{pos:[x,y,z],s:s1,yaw:yw,n:nm=='casapesca'?120000:110000,b0:0,bs:1,gain:1.05,sz:2,ea:.12,ke:.6,edge:[.32,.34,.32],light:[...LAL,{p:[x*.6,10,z],c:[.5,.62,.66],i:.7,r:12}],nolit:true,tint:WT,
+    hot:c=>c[0]>.6&&c[1]>.35&&c[2]<.3&&c[0]>c[2]*2});
+  // la ventana encendida de cada torre
+  for(const[nm,x,y,z,s1,yw]of H)if(nm=='torrepesca'){const w=[x-Math.sin(yw)*s1*.12,y+s1*.78,z-Math.cos(yw)*s1*.12];gp(w,[1,.62,.3],120,.12);gp(w,[1,.5,.2],600,.025)}
+  // el pozo en el centro de la plaza, con su brillo frío
+  model('pozo',{pos:[0,-1.1,30],s:3.4,yaw:.3,n:60000,b0:0,bs:.6,gain:1.1,sz:1.6,ea:.1,ke:.6,edge:[.35,.4,.38],light:[...LAL,{p:[0,4,26],c:[.55,.8,.95],i:1,r:5}],nolit:true});
+  GR=12;for(let i=0;i<N(40);i++){PA=R();gp([rr(-1.2,1.2),-.6+rr(0,.6),30+rr(-1.2,1.2)],[.45,.75,1],rr(60,160),.03)}GR=0;PA=0;
+  // las barcas: una con un cuerpo envuelto y una vela
+  for(const[x,z,yw,s1,c]of[[-7,20,.5,1.25,1],[8,42,2,1.2,0],[-6.5,49,-.8,1.1,0],[9,13,-.4,1.15,0]]){GR=15;PA=.04;model('barca',{pos:[x,-1.25,z],s:s1,yaw:yw,n:40000,b0:0,bs:.5,gain:1.1,sz:1.5,ea:.1,ke:.6,edge:[.3,.3,.28],light:LAL,nolit:true,tint:WT});GR=0;PA=0;
+    if(c){const ax=[Math.sin(yw),0,Math.cos(yw)];for(let i=0;i<N(5000);i++){const t=rr(-.9,.9),q=R()*TAU,r=.32*(1-Math.abs(t)**4*.6);const p=[x+ax[0]*t*s1*1.1+Math.cos(q)*r*ax[2],-.35+Math.sin(q)*r*.6+.15,z+ax[2]*t*s1*1.1-Math.cos(q)*r*ax[0]];pt(p,lit(p,mix([.32,.36,.38],[.5,.55,.56],R())),1.4)}
+      candle([x-ax[0]*1.7,-.3,z-ax[2]*1.7],1)}}
+  // pilotes, postes con cuerdas y montones de piedras en el agua
+  for(let k=0;k<N(34);k++){const x=(R()<.5?-1:1)*rr(5,13),z=rr(-6,60),h=rr(1.5,4.5),c0=WOOD();for(let i=0;i<N(Math.round(h*160));i++){const q=R()*TAU,y=rr(-1.3,-1+h),p=[x+Math.cos(q)*.16,y,z+Math.sin(q)*.16];pt(p,lit(p,shade(c0,[Math.cos(q),0,Math.sin(q)])),1.6)}
+    if(R()<.4){const top=[x,-1+h,z];ln(top,[x+rr(-3,3),-.9,z+rr(-3,3)],[.25,.24,.2],.4)}}
+  for(const[x,z]of[[-4,9],[4.5,23],[-9,38],[6,55],[-3,58]]){let y=-1;for(let k=0;k<5;k++){const r=.55-k*.08,h=r*.7;for(let i=0;i<N(220);i++){const d=sphere();pt([x+d[0]*r,y+h*.5+d[1]*h*.5,z+d[2]*r],lit([x,y,z],shade(ROCK(),d)),1.5)}y+=h*.9}}
+  // redes tendidas de casa a casa por encima de la calle, y otras colgando de los aleros
+  net([-13,11,38],[13,10,42],6,3.6,48,14);net([-12,8.5,55],[12,9,57],4,2.6,38,10);
+  for(const[x,z,yw]of[[-11,12,0],[11.5,28,0],[-12,50,0],[12,8,0]]){const sx=Math.sign(x);net([x,7,z-2],[x,7,z+2],3,0,8,10,[.32,.33,.3],.16)}
+  // árboles secos de ramas desnudas
+  const tree=(b,h,sd)=>{const br=(p,d,l,lv)=>{const q=add(p,sc(d,l));ln(p,q,[.15,.14,.12],.5);for(let i=0;i<N(Math.round(l*30));i++)pt(mix(p,q,R()),lit(p,[.1,.09,.08]),1.3);if(lv>3)return;for(let k=0;k<3;k++){const nd=nrm(add(d,[rr(-.8,.8),rr(-.1,.6),rr(-.8,.8)]));br(q,nd,l*rr(.5,.75),lv+1)}};br(b,[0,1,0],h*.45,0)};
+  for(const[x,z]of[[10,20],[-9,28],[11,46],[-10,6]])tree([x,-1,z],rr(5,7));
+  // el despertar: el cazador junto a un farol
+  model('farola',{pos:[-2.8,-1,7],s:4.2,yaw:.4,n:30000,b0:0,bs:.4,gain:1,sz:1.4,ea:.1,ke:.5,edge:[.4,.36,.3],light:[...LAL],nolit:true});
+  candle(LS.p,1.3);
+  RIM=[.25,.32,.36];model('cazador',{pos:[-1.2,-1,8.5],s:1.15,th:.82,yaw:Math.PI+.15,n:90000,b0:0,bs:.6,cloth:[.1,.62,.8],gain:1.1,sz:.55,ea:.07,edge:[.5,.58,.6],light:[{...LV,a:.05},LS]});RIM=[0,0,0];
+  // ======================= II. LA CUEVA DE LAS LARVAS (z 64..134) =======================
+  const CR=z=>9+2*Math.sin(z*.11)+1.2*Math.sin(z*.27),CX=z=>Math.sin((z-64)*.05)*3;
+  BF=p=>T(cl((p[2]-40)/30)*4+R()*.8);
+  // la bóveda: roca húmeda, con raíces y goteos
+  for(let i=0;i<N(420000);i++){const z=rr(MZ,136),q=rr(-.1,Math.PI+.1),r=CR(z)*(1+.08*Math.sin(q*9+z*.7)+.05*Math.sin(q*23-z*1.3)),p=[CX(z)+Math.cos(q)*r*1.1,-1+Math.sin(q)*r*1.15,z];if(p[1]<-1.2)continue;
+    pt(p,lit(p,shade(ROCK(),[-Math.cos(q),-Math.sin(q),0]),.12,LCV),2)}
+  for(let k=0;k<N(120);k++){const z=rr(66,132),x=CX(z)+rr(-6,6),y0=-1+CR(z)*1.1*Math.sqrt(Math.max(0,1-((x-CX(z))/(CR(z)*1.1))**2)),h=rr(.8,4);for(let i=0;i<N(Math.round(h*60));i++){const t=R(),p=[x+rr(-.12,.12)*(1-t),y0-t*h,z+rr(-.12,.12)*(1-t)];pt(p,lit(p,ROCK(),.15,LCV),1.4)}}
+  // el suelo: un hervidero de larvas blancas, amontonadas
+  const heap=(x,z)=>.25*Math.max(0,Math.sin(x*.45+z*.31))+.2*Math.max(0,Math.sin(z*.53-x*.27+1))+.12;
+  GR=15;PA=.05;for(let k=0;k<N(42000);k++){const z=rr(MZ,136),x=CX(z)+rr(-1,1)*CR(z)*1.05,y=-1+heap(x,z)*cl(1-Math.abs(x-CX(z))/(CR(z)*1.1))*1.2+rr(0,.12),q=R()*TAU,d=[Math.cos(q),rr(-.2,.2),Math.sin(q)],pp=[-d[2],0,d[0]],L=rr(.5,1),cu=rr(-1.2,1.2);
+    const c0=mix([.3,.33,.36],[.55,.58,.6],R()),gl=R()<.02;for(let i=0;i<9;i++){const t=i/8-.5,p=add([x,y,z],add(sc(d,t*L),sc(pp,Math.sin(t*Math.PI*1.4)*cu*.1))),th=1-Math.abs(t)*1.2;pt(p,gl?[.85,.9,.95]:lit(p,c0,.2,LCV),1.1+th*.5)}}GR=0;PA=0;
+  GR=12;for(let i=0;i<N(150);i++){const z=rr(66,134),x=CX(z)+rr(-6,6);PA=R();gp([x,-.5,z],[.6,.72,.85],rr(15,35),.02)}GR=0;PA=0;
+  // las pasarelas de tablas sobre las larvas, con barandas, postes y cuencos con velas
+  {let z=MZ+1,x=CX(z);while(z<132){const nz=z+rr(5,9),nx=CX(nz)+rr(-2.5,2.5),dx=nx-x,dz=nz-z,L=Math.hypot(dx,dz),ax=[dx/L,0,dz/L],pp=[-ax[2],0,ax[0]];
+    for(let b=0;b<L/.35;b++){const t=b*.35,c0=WOOD(),off=rr(-.06,.06);for(let i=0;i<N(60);i++){const u=rr(-.75,.75),p=add([x,-.3+off+Math.sin(t)*.05,z],add(sc(ax,t+rr(0,.3)),sc(pp,u)));pt(p,lit(p,c0,.22,LCV),1.5)}}
+    if(R()<.6)for(const s of[-1,1]){const a0=add([x,-.3,z],sc(pp,s*.8)),a1=add([nx,-.3,nz],sc(pp,s*.8));ln(add(a0,[0,.9,0]),add(a1,[0,.9,0]),[.2,.17,.13],.5);ln(a0,add(a0,[0,.9,0]),[.2,.17,.13],.5)}
+    if(R()<.75){const s=R()<.5?-1:1,pb=add([x,-.3,z],sc(pp,s*1.1));for(let i=0;i<N(160);i++){const p=add(pb,[rr(-.06,.06),rr(0,1.8),rr(-.06,.06)]);pt(p,lit(p,WOOD(),.22,LCV),1.3)}candle(add(pb,[0,1.9,0]),.9)}
+    x=nx;z=nz}}
+  // redes colgando de las paredes de la cueva
+  for(let k=0;k<10;k++){const z=70+k*6.4,s=k%2?1:-1,x0=CX(z)+s*CR(z)*.85;net([x0,6+rr(0,2),z-2.5],[x0-s*1.5,5+rr(0,2),z+2.5],4,1.6,7,10,[.28,.3,.3],.14)}
+  // la boca de salida, con la luz gris de la playa
+  for(let i=0;i<N(90000);i++){const x=rr(-30,30),y=rr(-1,30),r=CR(134)*1.05;if(Math.hypot(x-CX(134),Math.max(0,y+1)*.9)<r)continue;const p=[x,y,134+Math.sin(x*.5+y*.4)];pt(p,lit(p,shade(ROCK(),[0,.1,1]),.12,LCV),2.2)}
+  BF=()=>T(rr(12,15));GR=26;for(let i=0;i<N(160);i++){const t=R();gp([CX(134)+rr(-6,6),-1+rr(0,10)*(1-t*.5),134-t*10],[.55,.68,.72],rr(150,350),.012)}GR=0;
+  // ======================= III. LA PLAYA (z 134..260) =======================
+  BF=p=>T(cl((p[2]-110)/40)*6+8+R()*1.5);
+  // arena gris con conchas y charcos que brillan
+  for(let i=0;i<N(520000);i++){const x=rr(-70,70),z=rr(134,262);if(z<140&&Math.abs(x)<CR(134))continue;const y=-1+.25*Math.sin(x*.13+z*.07)+.15*Math.sin(z*.21-x*.05),p=[x,y,z];
+    const shell=R()<.025,pud=Math.sin(x*.21+Math.sin(z*.13)*2)+Math.sin(z*.17-x*.09)>1.3;GR=pud?15:0;PA=.05;pt(p,shell?sc([.42,.45,.44],rr(.5,1)):lit(p,pud?mix([.06,.075,.075],[.12,.14,.14],R()):mix([.07,.075,.07],[.17,.17,.15],R()),.2),shell?1.2:1.9)}GR=0;PA=0;
+  GR=12;for(let i=0;i<N(5000);i++){PA=R();pt([rr(-60,60),-.8,rr(140,250)],[.8,.82,.78],rr(1,1.5),rr(.3,.7))}GR=0;PA=0;
+  // el mar, con la rompiente
+  GR=15;PA=.5;for(let i=0;i<N(260000);i++){const x=rr(-140,140),z=rr(250,330),p=[x,-1.2,z];pt(p,mix([.05,.07,.07],[.14,.17,.16],R()),2.6)}
+  PA=.25;for(let k=0;k<5;k++){const z0=246+k*4.5;for(let i=0;i<N(5000);i++){const x=rr(-120,120),z=z0+Math.sin(x*.07+k)*1.6;pt([x,-1.05,z],[.55,.6,.58],rr(1.2,2),rr(.2,.6)*(1-k*.15))}}GR=0;PA=0;
+  // el acantilado a la izquierda
+  for(const[z,s1,nm]of[[150,38,'risco2'],[185,44,'risco'],[220,40,'risco2'],[250,46,'risco']])model(nm,{pos:[-52,-1.6,z],s:s1,yaw:-Math.PI/2+rr(-.25,.25),n:80000,b0:8,bs:1.5,gain:.9,sz:2.8,ea:.1,ke:.5,edge:[.3,.34,.33],light:LBE,nolit:true,tint:RT});
+  // en el horizonte: torres en ruinas, mástiles de barcos hundidos y un muelle
+  GR=26;const spire=(x,z,h,w)=>{for(let i=0;i<N(Math.round(h*w*70));i++){const t=Math.pow(R(),.8),y=-1+t*h,r=w*(t<.75?1:(1-t)/.25*.9+.1)*(1+(t>.7&&t<.74?.4:0)),q=R()*TAU;pt([x+Math.cos(q)*r,y,z+Math.sin(q)*r],mix([.04,.05,.05],[.09,.1,.1],R()),2.4)}};
+  for(const[x,z,h,w]of[[-60,292,48,3],[-28,300,36,2.4],[30,296,42,2.8],[66,288,52,3.2],[8,310,30,2]])spire(x,z,h,w);
+  for(let k=0;k<12;k++){const x=rr(-90,90),z=rr(270,300),h=rr(14,30),tl=rr(-.15,.15),top=[x+tl*h,h-1,z];ln([x,-1,z],top,[.08,.09,.09],.7);ln(add(top,[-4,-h*.25,0]),add(top,[4,-h*.25,0]),[.08,.09,.09],.6);
+    for(let j=0;j<6;j++){const sx=x+tl*h*.75+rr(-3.5,3.5),sy=h*.75-1;ln([sx,sy,z],[sx+rr(-.5,.5),sy-rr(3,9),z],[.1,.11,.1],.35)}}
+  for(let i=0;i<N(220);i++){const x=-110+i;ln([x,-1.2,285],[x,3,285],[.07,.08,.08],.5)}ln([-110,2.5,285],[110,2.5,285],[.07,.08,.08],.6);GR=0;
+  // la luna amarilla, rota en celdas oscuras
+  {const MC=[-8,58,292],MR=18,cells=[];for(let k=0;k<26;k++){const q=R()*TAU,r=Math.sqrt(R())*.95;cells.push([Math.cos(q)*r,Math.sin(q)*r*(r<.3?.6:1)])}
+   BF=()=>T(rr(20,23));GR=26;for(let i=0;i<N(70000);i++){const q=R()*TAU,r=Math.sqrt(R()),u=Math.cos(q)*r,v=Math.sin(q)*r;let d1=9,d2=9;for(const c of cells){const d=Math.hypot(u-c[0],v-c[1]);if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d}
+     const vein=cl(1-(d2-d1)/.09),core=Math.pow(cl(1-Math.hypot(u,v+.15)/.55),1.5),l=.3+.55*vein+.6*core-.15*r*r;pt([MC[0]+u*MR,MC[1]+v*MR,MC[2]+Math.sqrt(1-r*r)*-2],sc(mix([1,.72,.3],[1,.95,.75],core),cl(l)*1.1),rr(2.6,3.6))}
+   gp(MC,[1,.8,.4],MR*95,.06);gp(MC,[1,.7,.35],MR*230,.03);gp(add(MC,[0,-3,0]),[1,.95,.7],MR*40,.08);GR=0}
+  // la lluvia de luz bajo la luna y la neblina sobre la arena
+  BF=()=>T(rr(18,24));GR=26;for(let i=0;i<N(500);i++){gp([rr(-80,80),rr(-.5,3),rr(150,280)],[.4,.48,.44],rr(250,600),.012)}GR=0;
+  // el ser marino, muerto en la orilla
+  BF=p=>T(19+R()*2);RIM=[.45,.5,.5];
+  model('kos',{pos:[5,-1.3,208],s:10,yaw:Math.PI/2+.05,n:220000,gain:1.15,sz:2.2,ea:.12,ke:.8,edge:[.65,.7,.72],light:[...LBE,{p:[2,16,194],c:[.75,.82,.85],i:1.2,r:26}],nolit:true,
+    tint:c=>{const l=(c[0]+c[1]+c[2])/3;return mix(c,[l*1.02,l*1.06,l*1.1],.5)}});
+  RIM=[0,0,0];
+  // su huérfano, de pie junto a la cabeza, con su arma de carne
+  RIM=[.4,.42,.36];model('huerfano',{pos:[-1.5,-1,194],s:4.2,yaw:.1,n:160000,b0:T(18.5),bs:1.2,gain:1.15,sz:1,ea:.1,ke:.8,edge:[.55,.58,.55],light:[...LBE,{p:[-1.5,7,189],c:[.8,.85,.8],i:1,r:6}],nolit:true,
+    tint:(c,lp)=>{const red=c[0]>c[1]*1.4&&c[0]>.25;return red&&lp[0]<.04?mix(c,[.78,.78,.74],.85):red?mix(c,[.6,.06,.08],.3):mix(c,[.8,.82,.8],.15)}});RIM=[0,0,0];
+  // y el cazador que llega a la playa, de espaldas
+  RIM=[.35,.38,.33];model('cazador',{pos:[-2.6,-1,186],s:1.15,th:.82,yaw:Math.PI+.05,n:90000,b0:T(17),bs:1,cloth:[.1,.62,.8],gain:1.1,sz:.55,ea:.07,edge:[.5,.55,.5],light:[{...LB,a:.05},LM]});RIM=[0,0,0];
+  B=0;BF=null}},
 
 {n:'XII',title:'La Presencia de la Luna',sub:'Frente a la luna, algo abre los brazos.',dur:19,
  cam:{yaw:0,sw:.2,p:.06,d:3.7,f:2.05,y:-.3,push:.55},sky:{top:[.06,0,.01],bot:[.26,.06,.05]},glow:{p:[0,1,9],r:2,c:[.7,.14,.07]},
@@ -1816,14 +1931,14 @@ const ACTS=[
 ];
 const ORDER=['Transfusión','Yharnam','La Iglesia de la Sanación','El cazador','La plaga de las bestias','La espada de luz de luna','El Sueño del Cazador','El primer cazador','La torre del reloj','Yharnam, la Reina','Lo arcano','Lo cósmico','La Pesadilla','Luna de sangre','La Presencia de la Luna','Amanecer','Lucidez'];
 ACTS.sort((a,b)=>ORDER.indexOf(a.title)-ORDER.indexOf(b.title));
-const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],DUR=[22,20,20,19,19,19,20,19,20,24,22,22,19,20,21,24,45];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],DUR=[22,20,20,19,19,19,20,19,20,24,22,22,36,20,21,24,45];
 ACTS.forEach((a,i)=>{a.n=ROM[i];a.dur=DUR[i]});ACTS[1].title='Yharnam, la ciudad';
 
 // ---------- GL ----------
 const vs=`precision highp float;
 attribute vec3 aP;attribute vec4 aC;attribute vec4 aX;attribute float aPar;
 uniform float uT,uOut,uYaw,uPitch,uAsp,uDpr,uF,uD,uCY,uFog,uWind,uGround,uTent,uMode,uFin;
-uniform vec3 uPiv,uPiv2,uFogC,uWv,uWc,uWo,uC;uniform vec4 uWp;varying vec4 vC;
+uniform vec3 uPiv,uPiv2,uFogC,uWv,uWc,uWo,uC;uniform vec4 uWp;uniform float uWs;varying vec4 vC;
 vec3 rz(vec3 p,vec3 c,float a){p-=c;float s=sin(a),k=cos(a);return c+vec3(k*p.x-s*p.y,s*p.x+k*p.y,p.z);}
 vec3 ry(vec3 p,vec3 c,float a){p-=c;float s=sin(a),k=cos(a);return c+vec3(k*p.x+s*p.z,p.y,-s*p.x+k*p.z);}
 void main(){
@@ -1840,7 +1955,7 @@ void main(){
  else if(gr<8.5){p=uPiv+(p-uPiv)*(1.+.03*sin(t*2.2));}
  else if(gr<9.5){float w=mod(pr,2.),id=floor(pr/2.);p.x=mod(p.x+t*(.25+.1*fract(id*.37))+5.,10.)-5.;p.y+=w*sin(t*9.+id*3.)*.035+sin(t*.7+id)*.05;al*=1.-smoothstep(3.6,5.,abs(p.x));}
  else if(gr<10.5){vec3 m=p+uWo+vec3(sin(t*.7+rn*30.),cos(t*.5+rn*20.),sin(t*.6+rn*11.))*uWp.x;
-   m.y=mod(m.y+1.3,3.8)-1.3;m.x=mod(m.x+3.,6.)-3.;m.z=mod(m.z+1.5,5.5)-1.5;if(pr>.5)m-=uWv*.06;p=m;col=uWc;
+   m.y=mod(m.y+1.3,3.8)-1.3;m.x=mod(m.x+3.,6.)-3.;m.z=mod(m.z+1.5,5.5)-1.5;if(pr>.5)m-=uWv*.06;p=m*uWs;col=uWc;
    al=uMode<.5?uWp.y:uWp.z*(.5+.5*sin(t*2.+rn*30.));sz=pr>.5?0.:uWp.w*(.6+.8*rn);g=1.;}
  else if(gr<11.5){g=1.;}
  else if(gr<12.5){al*=.3+.7*smoothstep(-.4,.6,sin(t*.9+pr*6.283));}
@@ -1896,7 +2011,7 @@ const mkProg=(v,f)=>{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));return p};
 const pg=mkProg(vs,fs),sp=mkProg(skyVs,skyFs);
 const U={},SU={};
-['uT','uOut','uYaw','uPitch','uAsp','uDpr','uF','uD','uCY','uFog','uWind','uGround','uTent','uMode','uFin','uPiv','uPiv2','uFogC','uWv','uWc','uWo','uWp','uPt','uC'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
+['uT','uOut','uYaw','uPitch','uAsp','uDpr','uF','uD','uCY','uFog','uWind','uGround','uTent','uMode','uFin','uPiv','uPiv2','uFogC','uWv','uWc','uWo','uWp','uPt','uC','uWs'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
 ['uTop','uBot','uGc','uGp','uGr','uAsp','uTm'].forEach(k=>SU[k]=gl.getUniformLocation(sp,k));
 const A=['aP','aC','aX','aPar'].map(k=>gl.getAttribLocation(pg,k)),aQ=gl.getAttribLocation(sp,'aQ');
 const mk=(data,dyn)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data instanceof Float32Array?data:new Float32Array(data),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);return b};
@@ -1980,7 +2095,11 @@ const resize=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;
 addEventListener('resize',resize);resize();
 gl.enable(gl.BLEND);gl.depthFunc(gl.LEQUAL);
 const proj=(p,c,asp,F)=>{let x=p[0]-c.c[0],y=p[1]-c.c[1]+c.y,z=p[2]-c.c[2];const cy=Math.cos(c.yaw),sy=Math.sin(c.yaw),x1=cy*x+sy*z,z1=-sy*x+cy*z,cp=Math.cos(c.pitch),sp2=Math.sin(c.pitch),y2=cp*y-sp2*z1,z2=sp2*y+cp*z1,w=Math.max(.3,z2+c.d);return[x1*F/asp/w,y2*F/w,w]};
-const camOf=v=>{const a=ACTS[v.i],c=a.cam,k=c.T?ss(c.T[0],c.T[1],v.lt):ss(0,1,v.lt/a.dur);return{yaw:(c.yaw2!==undefined?lerp(c.yaw,c.yaw2,k):c.yaw)+(c.sw||.2)*Math.sin(v.lt*.15+v.i),pitch:c.p+(c.rp||0)*k,d:c.d-(c.push||0)*k,f:c.f+(c.rf||0)*k,y:c.y+(c.ry||0)*k,c:c.c?mix(c.c,c.c2||c.c,k):[0,0,0]}};
+// recorrido de cámara por puntos de paso: Catmull-Rom sobre el objetivo, el giro, la inclinación, la distancia y el encuadre
+const crom=(a,b,c,d,u)=>.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u);
+const camPath=(K,lt,sw,i)=>{let j=0;while(j<K.length-2&&lt>K[j+1].t)j++;const A=K[Math.max(0,j-1)],P=K[j],Q=K[j+1],D=K[Math.min(K.length-1,j+2)],u=cl((lt-P.t)/(Q.t-P.t));
+  const f=k=>crom(A[k],P[k],Q[k],D[k],u);return{yaw:f('yaw')+sw*Math.sin(lt*.15+i),pitch:f('p'),d:f('d'),f:f('f'),y:0,c:[0,1,2].map(n=>crom(A.c[n],P.c[n],Q.c[n],D.c[n],u))}};
+const camOf=v=>{const a=ACTS[v.i],c=a.cam;if(c.path)return camPath(c.path,v.lt,c.sw||0,v.i);const k=c.T?ss(c.T[0],c.T[1],v.lt):ss(0,1,v.lt/a.dur);return{yaw:(c.yaw2!==undefined?lerp(c.yaw,c.yaw2,k):c.yaw)+(c.sw||.2)*Math.sin(v.lt*.15+v.i),pitch:c.p+(c.rp||0)*k,d:c.d-(c.push||0)*k,f:c.f+(c.rf||0)*k,y:c.y+(c.ry||0)*k,c:c.c?mix(c.c,c.c2||c.c,k):[0,0,0]}};
 const skyOf=v=>{const a=ACTS[v.i],k=a.sky2?ss(a.skyT[0],a.skyT[1],v.lt):0,s2=a.sky2||a.sky,f2=a.fog2||a.fog;
   const o={top:mix(a.sky.top,s2.top,k),bot:mix(a.sky.bot,s2.bot,k),gc:a.glow.c2?mix(a.glow.c,a.glow.c2,k):a.glow.c,fc:mix(a.fog.c,f2.c,k),fk:lerp(a.fog.k,f2.k,k)};
   if(a.sky3){const k3=ss(a.skyT3[0],a.skyT3[1],v.lt);o.top=mix(o.top,a.sky3.top,k3);o.bot=mix(o.bot,a.sky3.bot,k3);o.gc=mix(o.gc,a.glow.c3,k3);o.fc=mix(o.fc,a.fog3.c,k3);o.fk=lerp(o.fk,a.fog3.k,k3)}
@@ -2025,7 +2144,7 @@ function frame(now){
   for(const v of vis){const g=ACTS[v.i].gpu;if(!g)continue;actU(v);gl.uniform1f(U.uPt,0);bind(g.l);gl.drawArrays(gl.LINES,0,g.nl);gl.uniform1f(U.uPt,2);bind(g.g);gl.drawArrays(gl.POINTS,0,g.ng)}
   // ambiente
   const wv=mix(AA.wx.v,BB.wx.v,b),wa=AA.wx,wb=BB.wx;if(!paused&&!reduce)wOff=[(wOff[0]+wv[0]*dt)%6,(wOff[1]+wv[1]*dt)%3.8,(wOff[2]+wv[2]*dt)%5.5];
-  gl.uniform1f(U.uT,gT);gl.uniform1f(U.uOut,0);gl.uniform3fv(U.uWo,wOff);gl.uniform3fv(U.uWv,wv);gl.uniform3fv(U.uWc,mix(wa.c,wb.c,b));
+  gl.uniform1f(U.uT,gT);gl.uniform1f(U.uOut,0);gl.uniform3fv(U.uWo,wOff);gl.uniform3fv(U.uWv,wv);gl.uniform3fv(U.uWc,mix(wa.c,wb.c,b));gl.uniform1f(U.uWs,lerp(wa.s||1,wb.s||1,b));
   gl.uniform4f(U.uWp,lerp(wa.tu,wb.tu,b),lerp(wa.la,wb.la,b)*(reduce?.3:1),lerp(wa.pa,wb.pa,b)*(reduce?.3:1),lerp(wa.ps,wb.ps,b));
   gl.uniform1f(U.uFin,0);bind(wBuf);gl.uniform1f(U.uPt,0);gl.uniform1f(U.uMode,0);gl.drawArrays(gl.LINES,0,NW*2);gl.uniform1f(U.uPt,2);gl.uniform1f(U.uMode,1);gl.drawArrays(gl.POINTS,0,NW*2);
   // sangre del clic
