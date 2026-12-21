@@ -1567,7 +1567,7 @@ const ACTS=[
   RIM=[.35,.38,.33];model('cazador',{pos:[-3.6,-1,185],s:1.15,th:.82,yaw:Math.PI+.05,n:90000,b0:T(17),bs:1,cloth:[.1,.62,.8],gain:1.1,sz:.55,ea:.07,edge:[.5,.55,.5],light:[{...LB,a:.05},LM]});RIM=[0,0,0];
   B=0;BF=null}},
 
-{n:'XII',title:'La Presencia de la Luna',sub:'Entre las flores, el cazador le tiende la mano.',dur:19,needs:['presencia','cazador','arbol','lapidas'],
+{n:'XII',title:'La Presencia de la Luna',sub:'Entre las flores, el cazador le tiende la mano.',dur:19,needs:['presencia2','cazador','arbol','lapidas'],
  cam:{yaw:Math.PI,sw:.06,p:.1,d:6.8,f:1.35,y:0,push:.6,rp:.03,c:[-.6,8.25,17.6],c2:[-.6,8.35,17.1],T:[.5,18]},sky:{top:[.02,.014,.012],bot:[.13,.085,.065]},glow:{p:[-55,55,-75],r:40,c:[.2,.07,.035]},
  clouds:{a:.52,h:60,s:.012,v:[.02,.006],c:[.05,.038,.032],l:[.55,.3,.18],m:[-55,55,-75],mc:[1,.46,.22],fl:0,mr:32,st:1,hz:-.06,ry:.22},
  fog:{c:[.11,.085,.075],k:.022},wx:{v:[.25,-.02,.05],c:[1,.95,.9],tu:.25,la:0,pa:.6,ps:3},wind:.12,ground:-1,tent:0,
@@ -1592,22 +1592,16 @@ const ACTS=[
      tube([[x-1.1,y0+1.45,z+.1],[x+1.2,y0+1.75,z-.1]],()=>.07,2400,W,2.1);tube([[x+.4,y0+1.65,z],[x+.9,y0+1.1,z+.05]],()=>.04,700,W,2);
      for(let i=0;i<N(1500);i++){const u=rr(-1.1,1.2),p=[x+u,y0+1.5+.13*u-Math.pow(R(),2)*.7,z+rr(-.1,.1)];pt(p,lit(mix([.05,.09,.04],[.14,.2,.09],R()),p),2)}}
     // ruinas y torres en la niebla, ladera abajo
-    GR=26;for(const[x,z,w,hh]of[[-14,-16,2.4,26],[10,-22,3,32],[-30,-30,4,22],[24,-34,3.5,28],[-4,-40,2.6,34],[36,-18,3,18]]){const y0=Y(x,z)-1;
-      for(let i=0;i<N(Math.round(w*hh*55));i++){const t=R(),sd=R()<.5?1:-1,f=R()<.5,u=rr(-w/2,w/2),br=t>.8&&Math.abs(u)>w*(.5-(t-.8)*2)?1:0;if(br)continue;
-        pt([x+(f?u:sd*w/2),y0+t*hh,z+(f?sd*w/2:u)],mix([.07,.055,.05],[.17,.13,.11],R()),2.6)}}GR=0;
+    GR=26;for(const[x,z,w,hh]of[[-24,-46,3,20],[14,-52,3.6,26],[-40,-60,4.5,18],[30,-64,4,22],[4,-70,3,28],[46,-44,3.4,14]]){const y0=Y(x,z)-9;
+      for(let i=0;i<N(Math.round(w*hh*170));i++){const t=R(),sd=R()<.5?1:-1,f=R()<.5,u=rr(-w/2,w/2),br=t>.8&&Math.abs(u)>w*(.5-(t-.8)*2)?1:0;if(br)continue;
+        pt([x+(f?u:sd*w/2),y0+t*hh,z+(f?sd*w/2:u)],mix([.07,.05,.045],[.13,.095,.08],R()),3)}}GR=0;
     // el cazador, de espaldas, frente a la criatura
     RIM=[.7,.4,.3];model('cazador',{pos:[2.1,Y(2.1,19.6)-.05,19.6],s:1.85,th:.82,yaw:face(2.1,19.6,-3.5,14.2),n:170000,b0:.3,bs:.8,cloth:[.1,.62,.8],gain:1.6,sz:1,ea:.07,edge:[.7,.6,.55],
       light:[{p:[-55,55,-75],c:[1,.62,.5],i:1.5,r:170,a:.06},{p:[0,10,32],c:[.42,.43,.5],i:1,r:26}],tint:c=>{const l=(c[0]+c[1]+c[2])/3;return[l*1.35+.1,l*1.32+.1,l*1.3+.1]}});RIM=[0,0,0];
     // la Presencia (provisional: el modelo actual, de pie entre las flores, inclinada hacia el cazador)
-    const P0=[-3.5,Y(-3.5,14.2)+.1,14.2],S=8.5;BF=()=>.5+R()*1.2;RIM=[1,.35,.18];
-    model('presencia',{pos:P0,s:S,yaw:face(-3.5,14.2,2.1,19.6),n:200000,b0:.3,bs:1.2,gain:1.1,sz:1.9,ea:.1,ke:.6,edge:[.8,.32,.2],light:[{p:[-55,55,-75],c:[1,.5,.3],i:2,r:170,a:.06},{p:[0,10,32],c:[.35,.3,.32],i:.8,r:26}],nolit:true,
-      tint:c=>{const l=(c[0]+c[1]+c[2])/3;return c[0]>c[1]*1.25?[c[0]*1.1,c[1]*.6,c[2]*.6]:[l*.75,l*.62,l*.6]}});RIM=[0,0,0];
-    const TC=()=>R()<.15?mix([.4,.06,.05],[.62,.12,.08],R()):mix([.04,.025,.03],[.13,.07,.07],R());
-    const root=(o,d,L,r0,dep,cu=rr(.05,.13)*(R()<.5?-1:1))=>{const ph=rr(0,6),pts=walk(o,d,L,22,(v,t)=>add(v,[-v[1]*cu,v[0]*cu-.03*t,.03*Math.sin(t*5+ph)]));
-      GR=3;tube(pts,t=>r0*(1-.85*t),Math.round(800*L*r0/.04),TC,1.7,{par:t=>t,line:[.3,.07,.05],la:.2});GR=0;
-      if(dep<1)for(let k=0;k<2;k++){const j=Math.floor(rr(6,18)),q=pts[j];root(q,nrm(add(nrm(sub(pts[j+1],q)),[rr(-.5,.5),rr(-.3,.6),rr(-.3,.3)])),L*rr(.25,.4),r0*(1-.85*j/22)*.8,dep+1)}};
-    const SH=[P0[0],P0[1]+S*.74,P0[2]];
-    for(let k=0;k<7;k++){const o=add(SH,[rr(-.4,.2),-k*.35,rr(-.3,.3)]),d=[-rr(.5,1),rr(-.6,.8),rr(-.4,.4)];root(o,d,rr(4,7.5),rr(.05,.08),0)}
+    const P0=[-3.4,Y(-3.4,14.2)-.05,14.2],S=8.6;BF=()=>.5+R()*1.2;RIM=[1,.4,.2];
+    model('presencia2',{pos:P0,s:S,yaw:0,n:220000,b0:.3,bs:1.2,gain:1,sz:2.3,ea:.08,ke:.6,edge:[.85,.36,.22],light:[{p:[-55,55,-75],c:[1,.5,.3],i:.7,r:170,a:.06},{p:[0,10,32],c:[.5,.47,.52],i:1.1,r:26}],
+      tint:c=>[c[0]*.8,c[1]*.68,c[2]*.72]});RIM=[0,0,0];
     BF=null}})}},
 
 {n:'XIII',title:'Amanecer',sub:'El anciano duerme. El día casi llega.',dur:19,
