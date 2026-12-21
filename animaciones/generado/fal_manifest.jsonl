@@ -144,3 +144,4 @@
 {"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<local file>"}, "request_id": "01a2990f-25e0-7b32-a14c-f971b6d3a43d", "name": "presencia3d", "secs": 63}
 {"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<datauri>"}, "request_id": "01a29946-ad44-7f91-97cd-c2624bf80866", "name": "presenciaj3d", "secs": 42}
 {"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<datauri>"}, "request_id": "01a2994b-fd7e-7863-b95d-a6f0a98d5f4e", "name": "presenciaj2_3d", "secs": 42}
+{"endpoint": "fal-ai/trellis-2", "input": {"image_url": "<datauri>"}, "request_id": "01a29ab8-c5fe-78c3-bbd4-28382cbe9cf4", "name": "presencia4p_3d", "secs": 38}
