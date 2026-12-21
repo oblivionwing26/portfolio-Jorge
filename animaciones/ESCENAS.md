@@ -27,7 +27,7 @@ Las imágenes del juego valen como guía (B). Lo que acaba dentro de la página 
 | XI | Lo arcano | Criatura de muchos brazos sobre una torre, ojos en el cielo | A: la criatura · B: la catedral donde se agarra |
 | XII | Lo cósmico | El cazador cruza con su farol la boca de roca de una cueva inundada de sangre, con paredes de riscos y tumbas; al fondo, bajo una columna de luz, la hija del cosmos de frente, un altar con el cáliz detrás y una bóveda que se vuelve cielo | A: cerebro con ojos · C: nebulosa o galaxia · B: ambiente de la Pesadilla |
 | XIII | La Pesadilla | Un solo recorrido de cámara: aldea pesquera inundada con su pozo, cueva de larvas blancas y playa gris con el ser marino muerto, su huérfano y una luna amarilla | A: Kos y el huérfano · B: la aldea · C: la luna |
-| XIV | Luna de sangre | Luna roja que sube tras la ciudad, cuervos, cazador en una azotea | C: luna roja · A: cuervo |
+| XIV | Luna de sangre | En la ladera del primer cazador, bajo una luna roja enorme, la Presencia de la Luna desciende hasta las flores | A: la Presencia (hecha) |
 | XV | La Presencia de la Luna | Ser pálido con tentáculos ante la luna roja, campo de flores | A: la criatura de cuerpo entero |
 | XVI | Amanecer | De noche al alba, sol que sube, el anciano dormido en su silla de ruedas, tornado de pétalos | A: silla de ruedas antigua |
 | XVII | Lucidez (final) | Ver abajo | Hecha en código; no necesita assets |
@@ -78,3 +78,5 @@ Versión con historia (escena X, 24 s): la Reina está de espaldas, mirando la l
 - Sonido (el código base ya está, apagado).
 - Frases en pantalla, por ejemplo «Teme a la vieja sangre». Se pueden ver ya en pruebas con `?texto`.
 - Firma.
+
+Luna de sangre (rehecha): la misma ladera del primer cazador (la escena VIII es ahora una función, gehrmanArena, que esta escena reutiliza sin el anciano y sin la luna blanca), teñida por una luna roja anaranjada enorme, pintada en el shader del cielo: manchas rojas oscuras sobre naranja, un núcleo casi blanco abajo, el borde más rojo, un resplandor grande y el horizonte de la colina tapando su parte baja. De ella baja la Presencia de la Luna (shader GR43: desciende 10 unidades en 13 segundos y luego flota con un vaivén suave) y se queda flotando sobre las flores, recortada contra la luna, entre el árbol y el taller en llamas. El cuerpo sale de una imagen que generé con nano-banana-2 a partir de una descripción mía y pasé a 3D con trellis-2 (puntos/presencia.json, 200.000 puntos); los tentáculos que se curvan en arcos y se ramifican, y las hebras alrededor de la cabeza, son de código y ondean más cuanto más lejos del cuerpo.
