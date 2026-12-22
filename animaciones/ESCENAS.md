@@ -28,7 +28,7 @@ Las imágenes del juego valen como guía (B). Lo que acaba dentro de la página 
 | XII | Lo cósmico | El cazador cruza con su farol la boca de roca de una cueva inundada de sangre, con paredes de riscos y tumbas; al fondo, bajo una columna de luz, la hija del cosmos de frente, un altar con el cáliz detrás y una bóveda que se vuelve cielo | A: cerebro con ojos · C: nebulosa o galaxia · B: ambiente de la Pesadilla |
 | XIII | La Pesadilla | Un solo recorrido de cámara: aldea pesquera inundada con su pozo, cueva de larvas blancas y playa gris con el ser marino muerto, su huérfano y una luna amarilla | A: Kos y el huérfano · B: la aldea · C: la luna |
 | XIV | Luna de sangre | En la misma arena del primer cazador, sin él y bajo una luna de sangre, la Presencia de la Luna desciende hasta el cazador, se deshace y se rehace a cuatro patas con la mano tendida hacia él | A: la Presencia erguida y a cuatro patas (de Jorge) |
-| XV | Amanecer | De noche al alba, sol que sube, el anciano dormido en su silla de ruedas, tornado de pétalos | A: silla de ruedas antigua |
+| XV | Amanecer | En lo alto de la misma colina, al borde de un mar de nubes del que asoma Yharnam: el anciano duerme en su silla con la Muñeca al lado, sale el sol y el cazador despierta y se deshace en pétalos | A: el anciano dormido en su silla (hecho con fal a partir de `gehrman_e` y `silla`) |
 | XVI | Lucidez (final) | Ver abajo | Hecha en código; no necesita assets |
 
 ## Final: «Lucidez» (XVI, 45 s) · montado
@@ -41,7 +41,9 @@ Idea: el cazador despierta del todo. Mezcla lo divino, la sangre, la lucidez, la
 4. **El rosetón-ojo (28–38 s).** En el centro de la catedral se abre un rosetón enorme. Cada vidriera es un ojo que se abre. En el centro, un iris rojo con una pupila que late. Aparecen tentáculos finos alrededor del rosetón, como un halo divino y monstruoso a la vez.
 5. **Lucidez (38–45 s).** El cazador se disuelve en sangre y sube al ojo. Todo se apaga menos el iris, que se encoge hasta ser **una sola gota** que cae en la oscuridad: la misma gota del principio, y la animación vuelve a empezar.
 
-El XVI Amanecer queda como respiro justo antes, ahora con el anciano dormido en su silla de ruedas.
+El XV Amanecer queda como respiro justo antes.
+
+Amanecer (34 s), por dentro: usa `gehrmanArena` con `cliff` (la meseta cae por los bordes) y la cámara arriba, junto al árbol. El cielo es `dawn()` en el sombreador (`clouds.st:2`): degradado, estrellas que se apagan, nubes altas encendidas por debajo, sol con rayos y un mar de nubes con volumen. `actors()` manda la altura del frente de luz (`dn[1]`), que baja de la copa del árbol a las flores y barre la ladera, el avance del día (`dn[2]`) y el despertar del cazador (`dn[3]`). Grupos nuevos: 55 corriente de pétalos, 56 cuervos, 57 ciudad lejana, 58 cazador que se deshace, 59 anciano que respira. `cut:true` hace que entre y salga con fundido en vez de cruzar el escenario; `veil` es el color al que funde al salir (dorado). Modelos nuevos: `dormido`, `muneca_hd` y `arbol_hd`.
 
 ## Cómo se hacen los modelos
 
