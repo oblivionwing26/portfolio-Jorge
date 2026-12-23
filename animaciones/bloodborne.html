@@ -1611,29 +1611,36 @@ const ACTS=[
   RIM=[.35,.38,.33];model('cazador',{pos:[-3.6,-1,185],s:1.15,th:.82,yaw:Math.PI+.05,n:90000,b0:T(17),bs:1,cloth:[.1,.62,.8],gain:1.1,sz:.55,ea:.07,edge:[.5,.55,.5],light:[{...LB,a:.05},LM]});RIM=[0,0,0];
   B=0;BF=null}},
 
-{n:'XIII',title:'Amanecer',sub:'El anciano duerme. El día casi llega.',dur:34,cut:true,veil:'#f0cf9a',needs:['dormido','muneca_hd','cazador_hd','arbol_hd','taller','lapidas','orante','catedral','torre','iglesia'],
- cam:{sw:.012,path:[
-  {t:0,c:[-1.7,8.6,15.8],yaw:.1,p:-.03,d:10,f:1.35},
-  {t:7,c:[-1.4,8.1,15.8],yaw:-.06,p:-.03,d:6,f:1.35},
-  {t:13.5,c:[-1.45,7.55,15.8],yaw:-1.75,p:.0,d:3.4,f:1.35},
-  {t:18,c:[-1.4,7.6,15.75],yaw:-2.15,p:.03,d:3,f:1.4},
-  {t:25,c:[-.9,8.7,16.4],yaw:-.2,p:-.03,d:7.4,f:1.32},
-  {t:34,c:[-.9,10,17],yaw:-.02,p:-.05,d:9,f:1.3}]},
+{n:'XIII',title:'Amanecer',sub:'El anciano duerme. El cazador asciende y vuelve a nacer.',dur:54,cut:true,veil:'#f0cf9a',needs:['dormido','muneca2','cazador_hd','ascension','babosa','arbol_hd','taller','lapidas','orante','catedral','torre','iglesia'],
+ cam:{sw:.01,path:[
+  {t:0,c:[-.2,8.6,15.6],yaw:.1,p:-.03,d:10,f:1.35},
+  {t:7,c:[.9,8,15.2],yaw:-.25,p:0,d:5.5,f:1.35},
+  {t:14,c:[2.1,7.5,14.4],yaw:-1.55,p:0,d:2.7,f:1.6},
+  {t:18.5,c:[.9,7.75,16.6],yaw:-1.65,p:.04,d:4,f:1.6},
+  {t:23.5,c:[.3,8.5,17.2],yaw:-.75,p:.14,d:5.4,f:1.5},
+  {t:29,c:[.2,8.9,17.6],yaw:.145,p:.165,d:7.5,f:1.7},
+  {t:34.5,c:[.25,8.9,17.6],yaw:.12,p:.16,d:6.8,f:1.75},
+  {t:38,c:[.9,7.95,16.7],yaw:-.55,p:.03,d:3.2,f:1.7},
+  {t:42.5,c:[.95,7.92,16.75],yaw:-1.6,p:0,d:2.05,f:2.2},
+  {t:50,c:[.6,7.97,16.8],yaw:-.24,p:.03,d:2.8,f:2.6},
+  {t:54,c:[.6,7.98,16.8],yaw:-.21,p:.04,d:2.6,f:2.6}]},
  sky:{top:[.012,.02,.055],bot:[.1,.07,.13]},sky2:{top:[.09,.17,.36],bot:[.6,.42,.36]},skyT:[3,20],
  glow:{p:[-30,8,300],r:30,c:[0,0,0]},fog:{c:[.09,.075,.14],k:.006},fog2:{c:[.72,.48,.36],k:.007},
  clouds:{a:.5,h:80,s:.01,v:[0,0],c:[.1,.1,.1],l:[.5,.4,.3],m:[-30,8,300],mc:[1,.7,.36],fl:0,mr:21,st:2},gnd:{hill:2},
  wx:{v:[.1,.05,.12],c:[1,.93,.82],tu:.22,la:0,pa:.6,ps:2.6},wind:.12,ground:5,tent:0,
  snd:{f:65.4,dg:.03,nf:1000,ng:.02,bell:.15},
  // el sol sube; la luz baja del árbol al suelo y barre la ladera; el cazador despierta y se deshace en pétalos
- actors(t){const RD=Math.PI/180,el=lerp(-3.2,8.2,ss(-6,34,t))*RD,az=-7*RD,s=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],Z=[0,0,0,0],
-  fr=t<12.5?lerp(31,8.6,ss(4.5,13.5,t)):lerp(8.6-.4,-6,ss(12.5,22,t)),f0=lerp(31,8.6,ss(4.5,13.5,12.5));
-  return{A:Z,B:Z,q:Z,m:[0,0,0],dn:[1,t<12.5?fr:lerp(f0,-6,ss(11.5,23,t)),ss(1.5,21,t),cl((t-23.4)/6.8)],sd:[...s,1],sp:[-1+s[0]*300,8+s[1]*300,16+s[2]*300]}},
+ actors(t){const RD=Math.PI/180,el=lerp(-3.2,10.4,ss(-6,38,t))*RD,az=-7*RD,s=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],Z=[0,0,0,0],K=this.K;
+  const rise=1.7*ss(19,29.5,t)+.1*ss(29.5,33,t),sw=t<19?0:cl((t-19)/1.7),dn=[1,t<12.5?lerp(31,8.6,ss(4.5,13.5,t)):lerp(lerp(31,8.6,ss(4.5,13.5,12.5)),-6,ss(11.7,18.5,t)),ss(1.5,21,t),.35*Math.exp(-Math.pow((t-20)/.9,2))+Math.exp(-Math.pow((t-32.4)/1.5,2))+.16*ss(33,35,t)*(1-ss(40,43,t))];
+  if(!K)return{A:Z,B:Z,q:Z,m:[0,0,0],dn,sd:[...s,1],sp:[-1+s[0]*300,8+s[1]*300,16+s[2]*300]};
+  const g=ss(35,40,t),top=add(K.H,[0,rise+1.02,0]),pos=add(mix(top,K.arm,g),[.35*Math.sin(Math.PI*g),.12*Math.sin(t*1.1)*(1-g),0]);
+  return{A:[0,rise,0,0],B:[...pos,lerp(K.a+.9,K.a,ss(35,39.5,t))],q:[sw,cl((t-30)/3.6),cl((t-31.7)/3.4),0],m:t<35?top:pos,g:[ss(35.5,39.6,t),ss(37.2,40.6,t),K.a+Math.PI,0],dn,sd:[...s,1],sp:[-1+s[0]*300,8+s[1]*300,16+s[2]*300]}},
  build(act){const RD=Math.PI/180,az=-7*RD;
   gehrmanArena({cliff:true,noMoon:true,noG:true,noSilla:true,fire:.22,noOrante:true,tree:'arbol_hd',treeN:460000,treeS:3.6,wsN:420000,wsS:3.2,eyeY:8.4,gap:1.62,gapW:.62,pd:8,ps:4.6,pc:[[.12,.11,.17],[.34,.27,.3]],nz:60,nr:-1.25,
-   clear:(x,z)=>x>-8&&x<3.5&&z>11,camS:[[-2.7,5.8],[-1.3,10.2],[-4.8,14.6],[-4.6,17.6],[-3.6,17.6],[-2.6,9],[-1.4,7.4]],
+   clear:(x,z)=>x>-8&&x<4.5&&z>6,camS:[[-2.7,5.8],[-1.3,10.2],[-4.8,14.6],[-4.6,17.6],[-3.6,17.6],[-2.6,9],[1.3,10.1],[-.1,14.1],[-1,15.5]],
    LMn:{p:[-36,42,250],c:[1,.72,.42],i:1.9,r:600,a:.2},LF:{p:[-4,12,5],c:[.42,.44,.62],i:.8,r:20,a:0},LFi:{i:.5},
    after:({gy,lit,LMn,LF,nG,soil,flw,rock,stoneT,candles,fence,fern,camD,TP,BFz})=>{
-    const C=[-1.6,0,15.8];C[1]=gy(C[0],C[2])-.02;act.piv2=C;const HP=[1.75,0,17.7];HP[1]=gy(HP[0],HP[2])-.02;act.piv=HP;const DP=[-.3,0,15.75];DP[1]=gy(DP[0],DP[2])-.02;
+    const C=[2.3,0,14.3];C[1]=gy(C[0],C[2])-.02;const HP=[.2,0,17.6];HP[1]=gy(HP[0],HP[2])-.02;act.piv=HP;act.piv2=HP;const DP=[1.1,0,16.7];DP[1]=gy(DP[0],DP[2])-.02;
     const SUN={p:[-36,30,250],c:[1,.74,.45],i:2.5,r:700,a:.1},SKY={p:[-9,16,8],c:[.5,.5,.72],i:1.05,r:18},free=(x,z)=>Math.hypot(x-C[0],z-C[2])>.75&&Math.hypot(x-HP[0],z-HP[2])>.35&&Math.hypot(x-DP[0],z-DP[2])>.4;
     B=0;BF=()=>R()*1.2;
     // suelo y flores más densos en lo alto, donde está la cámara
@@ -1644,16 +1651,25 @@ const ACTS=[
     // el borde: rocas y una verja rota a contraluz
     for(let k=0;k<46;k++){const x=rr(-12,11),z=19+1.1*Math.sin(x*.5)+rr(-.5,.5),r=rr(.14,.5),an=R()*TAU;rock([x,gy(x,z)+r*.15,z],[Math.cos(an),0,Math.sin(an)],[-Math.sin(an),0,Math.cos(an)],r,r*.6,r*.8,stoneT(),.5,5200)}
     const FZ=x=>18.55+1.1*Math.sin(x*.5),FL=[];for(let x=-13;x<=12;x+=.8)FL.push([x,FZ(x)]);BF=BFz;fence(FL,.95,{skip:(x,z)=>x>-3.4&&x<2.2||Math.sin(x*2.3)>.9});
-    BF=null;candles(.75,14.9,6,.3);
+    BF=null;candles(2.5,16.1,7,.35);
+    model('lapidas',{pos:[3.7,gy(3.7,18)-.05,18],s:1.5,yaw:2.6,n:260000,b0:.2,bs:.6,gain:1.1,sz:3.4,ea:.12,ke:.6,edge:[1,.66,.36],light:[SUN,SKY]});
     model('orante',{pos:[-9.2,gy(-9.2,16.6),16.6],s:2.6,yaw:az-Math.PI+.5,n:120000,b0:.2,bs:.6,gain:1.2,sz:2.6,ea:.12,ke:.6,edge:[1,.66,.36],light:[SUN,SKY]});
     // el anciano dormido en su silla: respira, y los jirones de la capa se mecen
-    model('dormido',{pos:C,s:1.72,yaw:az-Math.PI,n:460000,b0:0,bs:.4,gain:1,sz:3.2,ea:.07,ke:.6,edge:[1,.66,.36],nolit:true,tint:c=>{const l=(c[0]+c[1]+c[2])/3;return c[0]>c[1]*1.35&&c[0]>c[2]*1.7?[c[0]*.62,c[1]*.68,c[2]*.75]:l>.3?sc(c,.3/l+.1):c},light:[{...SUN,i:2.1},SKY,{p:[-6,8.6,19.5],c:[1,.72,.5],i:.6,r:6}],
+    model('dormido',{pos:C,s:1.72,yaw:az-Math.PI-.62,n:460000,b0:0,bs:.4,gain:1.25,sz:4.4,ea:.07,ke:.6,edge:[1,.66,.36],nolit:true,tint:c=>{const l=(c[0]+c[1]+c[2])/3;return c[0]>c[1]*1.35&&c[0]>c[2]*1.7?[c[0]*.62,c[1]*.68,c[2]*.75]:l>.3?sc(c,.3/l+.1):c},light:[{...SUN,i:2.1},SKY,{p:[-.8,8.4,16],c:[1,.74,.5],i:1.5,r:4}],
      grf:q=>{const ax=Math.abs(q[0]);if(ax>.2&&q[1]>.08&&q[1]<.62&&q[2]<.12&&q[2]>-.22)return[59,1+cl((.62-q[1])/.5)*.8];return[59,ax<.2&&q[1]>.46&&q[2]<.3&&q[2]>-.2?ss(.44,.66,q[1])*.99:0]},
      each:(c0,lp,l,n)=>{if(n[1]>.55&&lp[1]>.3&&R()<.0016){const w=GR,pa=PA;for(let k=0;k<7;k++)pt([lp[0]+rr(-.011,.011),lp[1]+.006,lp[2]+rr(-.011,.011)],[.95*l[0]+.1,.9*l[1]+.1,.84*l[2]+.1],2.1);GR=w;PA=pa}}});
-    // la Muñeca, a su lado, mirando el alba
-    model('muneca_hd',{pos:DP,s:1.78,th:1,yaw:az-Math.PI+.1,n:260000,b0:.1,bs:.4,gain:.95,sz:3.2,tint:c=>{const l=(c[0]+c[1]+c[2])/3;return l>.4?sc(c,.4/l+.05):c},ea:.1,ke:.7,edge:[1,.66,.36],nolit:true,cloth:[.1,.5,.7],light:[SUN,SKY,{p:[-6,8.6,19.5],c:[1,.68,.42],i:.9,r:6}]});
-    // el cazador, al borde: cuando el sol lo alcanza, despierta
+    // la Muñeca, junto al cazador, vuelta hacia él y hacia el alba; alza los antebrazos para recibir a la criatura
+    const da=-70*RD,LD=[{...SUN,i:2.1},SKY,{p:[-4,8.6,18],c:[1,.72,.5],i:.7,r:6}],pal=(c,m)=>{const l=(c[0]+c[1]+c[2])/3;return l>m?sc(c,(m+(l-m)*.45)/l):c};
+    model('muneca2',{pos:DP,s:1.78,yaw:da-Math.PI,n:420000,b0:.1,bs:.4,gain:1.15,sz:4.4,ea:.06,ke:.6,edge:[1,.7,.42],nolit:true,tint:c=>{const g=(c[0]+c[1]+c[2])/3;return pal(mix(c,[g*.95,g,g*1.08],c[0]>c[1]*1.9?.52:.5),.3)},light:LD,
+     grf:q=>{const arm=ss(.05,.1,q[2])*ss(.5,.56,q[1])*(1-ss(.64,.7,q[1]))*(1-ss(.15,.2,Math.abs(q[0])));return arm>.05?[62,1+arm*.99]:[62,q[1]<.5&&q[1]>.12?.99*cl((.5-q[1])/.38):0]}});
+    // el cazador en pie y, después, con los brazos abiertos
     model('cazador_hd',{pos:HP,s:1.88,th:.9,yaw:az-Math.PI-.05,n:340000,b0:.1,bs:.4,gain:1,sz:3,ea:.07,ke:.7,edge:[1,.66,.36],nolit:true,light:[SUN,SKY],grf:q=>{const w=cl((.62-q[1])/.52)*cl((q[1]-.08)/.06);return[58,w*w]}});
+    model('ascension',{pos:HP,s:1.9,yaw:az-Math.PI-.05,n:420000,b0:.1,bs:.4,gain:1.1,sz:2.8,ea:.09,ke:.7,edge:[1,.72,.4],nolit:true,light:[SUN,SKY],grf:q=>{const w=cl((.72-q[1])/.5)*ss(.1,.34,Math.hypot(q[0],q[2]));return[60,w]}});
+    // la criatura, en su propio sistema: el cuerpo a lo largo de x
+    const sa=da+Math.PI;act.K={H:HP,a:sa,arm:add(DP,rotY([.02,1.19,.215],da))};const lc=L=>L.map(l=>({...l,p:rotY(sub(l.p,act.K.arm),-sa)}));
+    model('babosa',{pos:[0,-.17,0],s:.352,yaw:-Math.PI,n:260000,b0:0,bs:.1,gain:.62,sz:2.6,ea:.07,ke:.5,edge:[.8,.6,1],nolit:true,light:[...lc([{...SUN,i:3},SKY]),{p:[0,3,.8],c:[.75,.75,1],i:.9,r:5}],grf:()=>[61,0],each:(c0,lp,l,n)=>{const v=nrm([.1,.86,.5]),s=Math.pow(Math.max(0,n[0]*v[0]+n[1]*v[1]+n[2]*v[2]),26);if(s>.12&&R()<s*.8)pt([lp[0]+n[0]*.004,lp[1]+n[1]*.004,lp[2]+n[2]*.004],sc([1,.9,.92],.35+.65*s),2)}});
+    GR=63;PA=0;B=0;BF=null;gp([0,0,0],[1,.8,.5],420,.5);gp([0,0,0],[1,.62,.3],1100,.22);gp([0,0,0],[.7,.5,1],240,.4);
+    for(let i=0;i<60;i++){const v=sphere(),l=rr(.5,1.7);ln(sc(v,.15),sc(v,l),[1,.8,.55],.12)}
     GR=0;PA=0;
     // Yharnam, asomando del mar de nubes
     const city=(name,az2,D,s,y0,yw,n)=>{const A=ASSET[name];if(!A)return;const px=Math.sin(az2*RD)*D,pz=16+Math.cos(az2*RD)*D,m=N(n);GR=57;PA=0;for(let k=0;k<m;k++){const i=Math.floor(R()*A.n)*3,q=rotY([A.p[i]*s,A.p[i+1]*s,A.p[i+2]*s],yw),y=q[1]+y0;if(y<-9+R()*5)continue;const nn=rotY([A.nn[i],A.nn[i+1],A.nn[i+2]],yw),l=(A.c[i]+A.c[i+1]+A.c[i+2])/765;
@@ -1664,7 +1680,7 @@ const ACTS=[
     // bandada de cuervos que cruza el sol
     GR=56;BF=()=>2+R();for(let b=0;b<22;b++){const s=rr(.8,1.35);PA=b;for(let i=0;i<N(150);i++){const f=R();if(f<.7){const x=rr(-1,1)*1.5*s,c=(1-Math.abs(x)/(1.5*s))*.34*s+.06;pt([x,0,rr(-c,c)],[.1,.1,.1],2)}else pt([rr(-.12,.12)*s,rr(-.1,.1)*s,rr(-.6,.6)*s],[.1,.1,.1],2)}}
     // corriente de pétalos: nace de las flores, envuelve al anciano y vuela hacia el sol
-    BF=null;B=0;GR=55;for(let i=0;i<N(46000);i++){const a=R()*TAU,r=rr(1.2,7),x=C[0]+Math.cos(a)*r,z=Math.min(19,C[2]+Math.sin(a)*r);PA=Math.floor(R()*7)+R()*.999;pt([x,gy(x,z)+.15,z],R()<.8?mix([1,.84,.72],[1,.97,.92],R()):mix([1,.55,.3],[1,.75,.45],R()),rr(1.8,3.2))}
+    BF=null;B=0;GR=55;for(let i=0;i<N(46000);i++){const a=R()*TAU,r=rr(1.2,7),x=C[0]+Math.cos(a)*r,z=Math.min(19,C[2]+Math.sin(a)*r);PA=Math.floor(R()*7)+R()*.999;pt([x+1.2,gy(x+1.2,z)+.15,z],R()<.8?mix([1,.84,.72],[1,.97,.92],R()):mix([1,.55,.3],[1,.75,.45],R()),rr(1.8,3.2))}
     // bruma dorada a ras de suelo
     GR=39;for(let i=0;i<N(500);i++){const x=rr(-14,12),z=rr(6,19.5);PA=R();gp([x,gy(x,z)+rr(.05,.7),z],mix([.5,.3,.22],[.8,.5,.3],R()),rr(200,520),rr(.006,.014))}
     GR=0;PA=0;BF=null;B=0}})}}
@@ -2112,7 +2128,7 @@ const ACTS=[
 ];
 const ORDER=['Transfusión','Yharnam','La Iglesia de la Sanación','El cazador','La plaga de las bestias','La espada de luz de luna','El Sueño del Cazador','El primer cazador','La torre del reloj','Yharnam, la Reina','Lo arcano','Lo cósmico','La Pesadilla','Luna de sangre','Amanecer','Lucidez'];
 ACTS.sort((a,b)=>ORDER.indexOf(a.title)-ORDER.indexOf(b.title));
-const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],DUR=[22,20,20,19,19,19,20,19,20,24,22,22,36,31,34,45];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'],DUR=[22,20,20,19,19,19,20,19,20,24,22,22,36,31,54,45];
 ACTS.forEach((a,i)=>{a.n=ROM[i];a.dur=DUR[i]});ACTS[1].title='Yharnam, la ciudad';
 
 // ---------- GL ----------
@@ -2168,13 +2184,24 @@ void main(){
  // 55: corriente de pétalos; 56: pájaros; 57: ciudad lejana; 58: cazador que despierta; 59: anciano que respira
  else if(gr>54.5&&gr<55.5){float id=floor(pr),k=fract(fract(pr)+t*(.042+.012*rn)),e=smoothstep(0.,.3,k),a=id*.898+k*(9.+2.*rn)+t*.12+rn*.55,r=mix(4.5,1.5+2.4*k,e)*(.86+.28*fract(rn*17.3));
    vec3 ax=uPiv2+vec3(0.,.4+9.5*pow(k,1.25),0.)+uSd.xyz*(34.*k*k*k);p=mix(p,ax+vec3(cos(a)*r,.35*sin(a*2.+id)+(rn-.5)*.5,sin(a)*r),e);p+=vec3(sin(t*2.3+rn*50.),cos(t*1.9+rn*41.),sin(t*2.1+rn*33.))*.07;
-   al*=smoothstep(0.,.05,k)*(1.-smoothstep(.72,1.,k))*smoothstep(.35*rn,.35*rn+.3,smoothstep(12.,25.,t));col*=.75+.5*abs(sin(t*4.+rn*60.));}
+   al*=smoothstep(0.,.05,k)*(1.-smoothstep(.72,1.,k))*smoothstep(.35*rn,.35*rn+.3,smoothstep(17.,28.,t));col*=.75+.5*abs(sin(t*4.+rn*60.));}
  else if(gr>55.5&&gr<56.5){float id=floor(pr),wg=abs(p.x),fl=sin(t*(6.5+fract(id*.37)*2.)+id*2.)*smoothstep(-.5,.3,sin(t*.7+id*1.3));p.y+=wg*(.25+.75*fl);p.z-=wg*.25;
    float u=t*(3.1+.25*fract(id*.61));p+=vec3(-58.+u+12.*sin(id*2.4),19.+5.*sin(id*1.7)+1.5*sin(t*.35+id),128.+16.*cos(id*3.1));}
  else if(gr>56.5&&gr<57.5){}
- else if(gr>57.5&&gr<58.5){p.x+=sin(t*1.3+p.y*4.)*.045*pr;p.z+=cos(t*1.1+p.y*3.+p.x*2.)*.06*pr;float hh=(p.y-uPiv.y)/1.9,k=clamp(uDn.w*2.1-rn*.5-.6*(1.-hh),0.,1.),e=k*k;
-   p+=e*(uSd.xyz*(3.+7.*fract(rn*7.7))+vec3(sin(rn*931.+t*1.1)*1.3,.6+2.6*fract(rn*431.7),cos(rn*677.+t*.9)));p+=vec3(sin(p.y*4.+t*2.),cos(p.x*4.+t*1.6),sin(p.z*4.+t*1.8))*.1*sin(3.1416*k);
-   col=mix(col,mix(vec3(1.,.62,.26),vec3(1.,.95,.86),step(.55,fract(rn*17.))),smoothstep(0.,.35,k));sz*=1.+.5*sin(3.1416*k);al*=1.-smoothstep(.6,1.,k);}
+ // 58: cazador en pie; 60: el mismo con los brazos abiertos, que asciende (uAc) y se recoge en luz; 61: la criatura (uBc: sitio y giro; uGw.y: cuánto se amolda a los brazos); 62: la Muñeca (uGw.x: alza los brazos); 63: resplandor
+ else if(gr>57.5&&gr<58.5){p.x+=sin(t*1.3+p.y*4.)*.045*pr;p.z+=cos(t*1.1+p.y*3.+p.x*2.)*.06*pr;p+=uAc.xyz;al*=step(uQ.x,rn);col=mix(col,vec3(1.,.86,.6),exp(-abs(rn-uQ.x)*14.)*step(.001,uQ.x));}
+ else if(gr>59.5&&gr<60.5){p.x+=sin(t*1.25+p.y*4.+p.z*2.)*.08*pr;p.z+=cos(t*1.05+p.y*3.+p.x*3.)*.10*pr;p.y+=sin(t*1.6+p.x*5.)*.05*pr;p=ry(p,uPiv,.12*sin(t*.5));p+=uAc.xyz+vec3(0.,.035*sin(t*1.1),0.);al*=step(rn,uQ.x-.0005);col=mix(col,vec3(1.,.86,.6),exp(-abs(rn-uQ.x)*14.)*(1.-step(1.,uQ.x)));
+   if(uQ.y>0.){float d=min(length(p-uMi)/1.15,1.),k=clamp(uQ.y*1.9-.6*d*0.-.55*(1.-d)-rn*.35,0.,1.),e=k*k*(3.-2.*k),a=rn*251.+t*2.2+e*5.,r=.36*pow(fract(rn*377.7),.45),yy=fract(rn*913.)*2.-1.;
+     p=mix(p,uMi+r*vec3(cos(a)*sqrt(1.-yy*yy),yy,sin(a)*sqrt(1.-yy*yy)),e)+vec3(sin(p.y*7.+t*3.),cos(p.x*7.+t*2.6),sin(p.z*7.+t*2.8))*.17*sin(3.1416*k);
+     col=mix(col,mix(vec3(1.,.74,.38),vec3(.62,.42,.95),step(.62,fract(rn*171.))),smoothstep(0.,.55,k))*(1.+.7*k);al*=step(smoothstep(.55,.95,uQ.y)*1.01,fract(rn*53.));}}
+ else if(gr>60.5&&gr<61.5){float u=p.x/.47,tl=max(0.,-u-.1),hd=max(0.,u-.42),dr=uGw.y,lv=1.-.72*dr;
+   p.z+=(.05*sin(u*3.2-t*2.1)+.03*tl*sin(t*1.7))*lv;p.y+=.035*sin(u*2.8-t*1.8+1.)*lv;
+   p+=hd*vec3(.05*sin(t*1.3+rn*.4),.20*sin(t*1.9+p.z*22.+p.y*9.),.20*cos(t*1.6+p.y*20.));
+   p.y-=dr*.36*tl*tl;p.x+=dr*.17*tl*tl;p.z-=dr*.07*tl;float ca=cos(.34*dr),sa=sin(.34*dr);p.xy=vec2(ca*p.x-sa*p.y,sa*p.x+ca*p.y);
+   p=ry(p,vec3(0.),uBc.w)+uBc.xyz;float k=1.-clamp(uQ.z*1.7-rn*.7,0.,1.),e=k*k*(3.-2.*k),a=rn*251.+t*2.2+e*5.,r=.36*pow(fract(rn*377.7),.45),yy=fract(rn*913.)*2.-1.;
+   p=mix(p,uMi+r*vec3(cos(a)*sqrt(1.-yy*yy),yy,sin(a)*sqrt(1.-yy*yy)),e);col=mix(col,mix(vec3(1.,.74,.38),vec3(.62,.42,.95),step(.62,fract(rn*171.))),smoothstep(0.,.6,k));al*=step(fract(rn*53.),uQ.z*2.8-.001);}
+ else if(gr>61.5&&gr<62.5){if(pr<1.){p.x+=sin(t*1.1+p.y*4.)*.028*pr;p.z+=cos(t*.9+p.y*3.+p.x*2.)*.032*pr;}else{float w=pr-1.;p.y+=w*.10*uGw.x;p+=vec3(sin(uGw.z),0.,cos(uGw.z))*.115*w*uGw.x;}p.y+=.004*sin(t*1.3)*step(7.4,p.y);}
+ else if(gr>62.5&&gr<63.5){p+=uMi;al*=uDn.w;}
  else if(gr>58.5&&gr<59.5){if(pr<1.){float b=sin(t*1.25);p.y+=.011*b*pr;p.z+=.007*b*pr;}else{float w=pr-1.;p.x+=sin(t*1.2+p.y*4.+p.z*2.)*.05*w;p.z+=cos(t*.95+p.y*3.)*.04*w;}}
  else if(gr>46.5&&gr<47.5){p+=uMi+vec3(sin(t*.6+pr*9.),cos(t*.5+pr*7.),sin(t*.4+pr*5.))*.35;al*=uQ.w;}
  else if(gr>41.5&&gr<42.5){float k=fract(t*.8+pr),a=rn*6.2832;p.x+=cos(a)*k*.45;p.z+=sin(a)*k*.45;al*=(1.-k)*smoothstep(0.,.1,k);}
@@ -2223,8 +2250,8 @@ void main(){
  float tw=.85+.15*sin(t*1.7+rn*6.283);
  col=mix(col,uFogC,clamp((w-uD)*uFog,0.,.85)*(abs(gr-26.)<.5||abs(gr-44.)<.5||abs(gr-48.)<.5||abs(gr-53.)<.5||abs(gr-56.)<.5||abs(gr-57.)<.5||abs(gr-55.)<.5||abs(gr-32.)<.5||abs(gr-30.)<.5||abs(gr-35.)<.5||abs(gr-38.)<.5?.12:abs(gr-27.)<.5||abs(gr-34.)<.5||abs(gr-37.)<.5?.45:1.))+(1.-g)*vec3(.6,.4,.4);
  vC=vec4(col,al*tw*g);}`;
-const fs=`precision mediump float;varying vec4 vC;uniform float uPt;
-void main(){float a=1.;if(uPt>1.5){float d=length(gl_PointCoord-.5);a=max(0.,1.-d*2.);a*=a;}else if(uPt>.5){float d=length(gl_PointCoord-.5);if(d>.5)discard;a=smoothstep(.5,.3,d);}
+const fs=`precision mediump float;varying vec4 vC;uniform float uPt,uCr;
+void main(){float a=1.;if(uPt>1.5){float d=length(gl_PointCoord-.5);a=max(0.,1.-d*2.);a*=a;}else if(uPt>.5){float d=length(gl_PointCoord-.5);if(d>.5)discard;a=smoothstep(.5,mix(.3,.46,uCr),d);}
 if(vC.a*a<.004)discard;gl_FragColor=vec4(vC.rgb,vC.a*a);}`;
 const skyVs=`attribute vec2 aQ;varying vec2 vU;void main(){vU=aQ;gl_Position=vec4(aQ,0.,1.);}`;
 const skyFs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -2352,7 +2379,7 @@ const mkProg=(v,f)=>{const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));return p};
 const pg=mkProg(vs,fs),sp=mkProg(skyVs,skyFs);
 const U={},SU={};
-['uT','uOut','uYaw','uPitch','uAsp','uDpr','uF','uD','uCY','uFog','uWind','uGround','uTent','uMode','uFin','uPiv','uPiv2','uFogC','uWv','uWc','uWo','uWp','uPt','uC','uWs','uAc','uBc','uQ','uMi','uLd','uIm','uGw','uBd','uMn','uDn','uSd'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
+['uT','uOut','uYaw','uPitch','uAsp','uDpr','uF','uD','uCY','uFog','uWind','uGround','uTent','uMode','uFin','uPiv','uPiv2','uFogC','uWv','uWc','uWo','uWp','uPt','uC','uWs','uAc','uBc','uQ','uMi','uLd','uIm','uGw','uBd','uMn','uDn','uSd','uCr'].forEach(k=>U[k]=gl.getUniformLocation(pg,k));
 ['uMw','uMs','uHz','uRy','uLs','uIs','uBs','uDw','uGd','uSh','uFc','uFk','uDd','uTop','uBot','uGc','uGp','uGr','uAsp','uTm','uCl','uCc','uCh','uMp','uMc','uFl','uEye','uCv','uYw','uPt','uFf','uCs'].forEach(k=>SU[k]=gl.getUniformLocation(sp,k));
 const A=['aP','aC','aX','aPar'].map(k=>gl.getAttribLocation(pg,k)),aQ=gl.getAttribLocation(sp,'aQ');
 const mk=(data,dyn)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data instanceof Float32Array?data:new Float32Array(data),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);return b};
@@ -2498,7 +2525,7 @@ function frame(now){
   const actU=v=>{const a=ACTS[v.i],lt=reduce?Math.min(v.lt,a.dur-XF-.3):v.lt;gl.uniform1f(U.uT,lt);gl.uniform1f(U.uOut,a.veil?0:cl((v.lt-(a.dur-XF))/XF));
     gl.uniform3fv(U.uPiv,a.piv);gl.uniform3fv(U.uPiv2,a.piv2);gl.uniform1f(U.uWind,a.wind);gl.uniform1f(U.uGround,a.ground);gl.uniform1f(U.uTent,a.tent);gl.uniform1f(U.uFin,a.fin?1:0);
     const q=a.actors?a.actors(lt):null;gl.uniform4fv(U.uAc,q?q.A:[0,0,0,0]);gl.uniform4fv(U.uBc,q?q.B:[0,0,0,0]);gl.uniform4fv(U.uQ,q?q.q:[0,0,0,0]);gl.uniform3fv(U.uMi,q?q.m:[0,0,0]);
-    const Z=[0,0,0,0];gl.uniform4fv(U.uLd,q&&q.L||Z);gl.uniform4fv(U.uIm,q&&q.I||[0,0,-1,0]);gl.uniform4fv(U.uGw,q&&q.g||Z);gl.uniform3fv(U.uBd,q&&q.bd||[0,0,0]);gl.uniform3fv(U.uMn,q&&q.mn||[0,1,0]);gl.uniform4fv(U.uDn,q&&q.dn||Z);gl.uniform4fv(U.uSd,q&&q.sd||Z)};
+    const Z=[0,0,0,0];gl.uniform4fv(U.uLd,q&&q.L||Z);gl.uniform4fv(U.uIm,q&&q.I||[0,0,-1,0]);gl.uniform4fv(U.uGw,q&&q.g||Z);gl.uniform3fv(U.uBd,q&&q.bd||[0,0,0]);gl.uniform3fv(U.uMn,q&&q.mn||[0,1,0]);gl.uniform4fv(U.uDn,q&&q.dn||Z);gl.uniform1f(U.uCr,q&&q.dn?1:0);gl.uniform4fv(U.uSd,q&&q.sd||Z)};
   gl.depthMask(true);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U.uPt,1);
   for(const v of visD){const g=ACTS[v.i].gpu;if(!g)continue;actU(v);bind(g.s);gl.drawArrays(gl.POINTS,0,g.ns)}
   gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
